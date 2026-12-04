@@ -46,10 +46,10 @@
   },
   {
     "id": "history",
-    "path": "assets/screenshot/beanzen-history-261204-v2-ios-en.png",
+    "path": "assets/screenshot/beanzen-history-261204-v3-ios-en.png",
     "home": true,
-    "width": 1320,
-    "height": 2868,
+    "width": 1290,
+    "height": 2796,
     "en": {
       "caption": "Brewing history",
       "alt": "Brewing journal showing five filter and espresso records with cover photos, measurements and tasting ratings."

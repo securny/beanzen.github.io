@@ -185,19 +185,19 @@
     },
     {
       "scenario": "Five actual journal entries with coffee photos, yield, duration and ratings. Includes a The Welder Catherine filter brew and the Uganda espresso shown on the homepage.",
-      "filename": "beanzen-history-261204-v2-ios-en.png",
-      "sha256": "b066985c4371e22bc36dd9e85a5dac0063a541d279d636fe74f769d6844b5e3d",
+      "filename": "beanzen-history-261204-v3-ios-en.png",
+      "sha256": "1f9b5a7db46ebcf204484d469828b1a061785dfb8f64e2bb62ed94fdc1e3537f",
       "dimensions": [
-        1320,
-        2868
+        1290,
+        2796
       ],
-      "platform": "iPhone 17 Pro Max Simulator, iOS 26.4",
+      "platform": "iPhone 15 Pro Max Simulator, iOS 27.0",
       "capture_date": "2026-12-04",
-      "build": "26120406 Debug with the shared Brew and Share footer",
-      "capture_method": "Unedited native XCTest PNG of the Brews (5) list, loaded from a privacy-filtered journal copy. Native row truncation remains visible.",
+      "build": "26120410 Debug",
+      "capture_method": "Unedited native XCTest PNG of the Brews (5) list, loaded from the same privacy-filtered journal copy as the previous asset.",
       "data_source": "Authorized iPhone journal backup. The original measurements and thumbnails were preserved. The Kurlovich brew and photo were excluded.",
       "visual_review": {
-        "image_sha256": "b066985c4371e22bc36dd9e85a5dac0063a541d279d636fe74f769d6844b5e3d",
+        "image_sha256": "1f9b5a7db46ebcf204484d469828b1a061785dfb8f64e2bb62ed94fdc1e3537f",
         "visible_features": [
           "five_brew_rows",
           "brew_count",
@@ -213,7 +213,7 @@
           "welder_catherine_duration": "4:28",
           "welder_catherine_rating": 8.6
         },
-        "method": "Inspected the complete native PNG, including the status bar and bottom controls.",
+        "method": "Inspected the complete native PNG, including the five entries, the status bar, the filter capsule and the Search control.",
         "website_review": {
           "engine": "Chromium",
           "viewports_px": [
@@ -228,6 +228,13 @@
           ],
           "native_dimensions_preserved": true,
           "horizontal_overflow": false
+        },
+        "history_controls": {
+          "height_pt": 70,
+          "bottom_gap_pt": 16,
+          "previous_capture_bottom_gap_pt": 50,
+          "physical_iphone_bottom_gap_pt": 16,
+          "physical_reference": "iPhone 15 Pro Max, iOS 27.2.1, build 26120410"
         }
       }
     },
