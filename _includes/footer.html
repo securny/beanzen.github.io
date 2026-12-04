@@ -4,8 +4,10 @@
     <a href="{{ prefix | append: '/support/' | relative_url }}">{{ t.support }}</a>
     <a href="{{ prefix | append: '/roasters/' | relative_url }}">{{ t.roasters }}</a>
     <a href="{{ prefix | append: '/privacy/' | relative_url }}">{{ t.privacy }}</a>
+    <a href="{{ prefix | append: '/privacy/#website-analytics' | relative_url }}">{{ t.analytics.settings }}</a>
     <a href="{{ prefix | append: '/delete-data/' | relative_url }}">{{ t.delete_data }}</a>
     <a href="{{ prefix | append: '/terms/' | relative_url }}">{{ t.terms }}</a>
   </nav>
   <small class="footerCopyright">© {{ 'now' | date: '%Y' }} {{ site.your_name }}</small>
 </footer>
+{% include analytics-consent.html %}

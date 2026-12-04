@@ -1,4 +1,13 @@
 {
+  "analytics": {
+    "settings": "Analytics settings",
+    "message": "With your permission, Yandex Metrica measures visits and clicks on this site.",
+    "details": "Learn more",
+    "decline": "Decline",
+    "allow": "Allow",
+    "enable": "Allow analytics",
+    "revoke": "Withdraw consent"
+  },
   "roasters": "For roasters",
   "home": "Home",
   "navigation": "Main navigation",

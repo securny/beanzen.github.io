@@ -1,0 +1,5 @@
+{% assign analytics = site.data.locales[page.lang].analytics %}
+<div class="analyticsConsentActions" id="analytics-settings-controls" hidden>
+  <button type="button" data-analytics-choice="allow">{{ analytics.enable }}</button>
+  <button type="button" data-analytics-choice="decline">{{ analytics.revoke }}</button>
+</div>

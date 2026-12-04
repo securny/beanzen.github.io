@@ -1,0 +1,8 @@
+<section class="analyticsConsent" id="analytics-consent" aria-labelledby="analytics-consent-text" hidden>
+  <p id="analytics-consent-text">{{ t.analytics.message }} <a href="{{ prefix | append: '/privacy/#website-analytics' | relative_url }}">{{ t.analytics.details }}</a></p>
+  <div class="analyticsConsentActions">
+    <button type="button" data-analytics-choice="decline">{{ t.analytics.decline }}</button>
+    <button type="button" data-analytics-choice="allow">{{ t.analytics.allow }}</button>
+  </div>
+</section>
+<script type="module" src="{{ '/assets/js/analytics-consent.js' | relative_url }}"></script>

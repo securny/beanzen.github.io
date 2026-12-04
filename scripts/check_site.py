@@ -95,6 +95,10 @@ def main():
         for image in document.images:
             check("alt" in image, f"{relative}: missing image alternative")
         check("mailto:hello@beanzen.ru" in text, f"{relative}: no public contact")
+        check("analytics-consent" in document.ids
+              and document.links.count(f"{base}/assets/js/analytics-consent.js") == 1,
+              f"{relative}: expected one analytics consent module")
+        check("mc.yandex.ru/" not in text, f"{relative}: Metrica must load through consent only")
 
     required = ("", "features/", "scales/", "guide/", "support/", "privacy/", "delete-data/", "terms/", "roasters/", "roasters/profile-builder/")
     expected_sitemap = {}
@@ -149,7 +153,8 @@ def main():
                 check("Dmitry Berezkin" in text and "Xiaomi" in text and "GitHub" in text,
                       f"{relative}: missing operator or integration disclosure")
                 policy_sections = {"about", "local-data", "integrations", "permissions", "website",
-                                   "legal-bases", "retention", "international", "rights", "children", "changes"}
+                                   "legal-bases", "retention", "international", "rights", "children", "changes",
+                                   "website-analytics", "analytics-settings-controls"}
                 check(policy_sections <= document.ids, f"{relative}: missing privacy sections")
                 check("Gmail" in text and ("Russia" in text if lang == "en" else "России" in text),
                       f"{relative}: missing support provider or operator country")

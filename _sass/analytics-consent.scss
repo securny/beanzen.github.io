@@ -1,0 +1,51 @@
+.analyticsConsent {
+  position: fixed;
+  z-index: 4;
+  inset-inline: 16px;
+  inset-block-end: max(16px, env(safe-area-inset-bottom));
+  max-width: 620px;
+  max-height: calc(100% - 32px);
+  overflow: auto;
+  margin-inline: auto;
+  padding: 16px 20px;
+  background: #fff;
+  border: 1px solid #d1d1d6;
+  border-radius: 12px;
+  color: #1c1c1e;
+  font-size: 1.5rem;
+  line-height: 1.5;
+}
+
+.analyticsConsent p {
+  margin: 0 0 12px;
+}
+
+.analyticsConsent a {
+  white-space: nowrap;
+}
+
+.analyticsConsentActions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.analyticsConsent .analyticsConsentActions {
+  justify-content: flex-end;
+}
+
+.analyticsConsentActions button {
+  min-height: 44px;
+  padding: 8px 14px;
+  border: 1px solid #d1d1d6;
+  border-radius: 8px;
+  background: #fff;
+  color: #005fcc;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.analyticsConsentActions button:hover {
+  background: #f2f2f7;
+}

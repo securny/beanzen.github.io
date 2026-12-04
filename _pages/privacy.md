@@ -7,7 +7,7 @@ lang: en
 key: privacy
 permalink: /privacy/
 policy: true
-policy_date: "2026-11-26"
+policy_date: "2026-12-04"
 sections:
   - id: about
     title: "Who is responsible"
@@ -115,9 +115,17 @@ Support mail is handled through **Google's Gmail service**. Google processes mai
 
 **GitHub Pages** hosts this site. GitHub records visitors' IP addresses for security purposes. See [GitHub Pages data collection](https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages#data-collection) and the [GitHub Privacy Statement](https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement) for its processing and retention practices.
 
-This website adds no analytics, advertising trackers, cookies or browser storage. Fonts, icons and images are hosted with the site. Following a download or other external link takes you to that provider, whose privacy practices apply there.
+Fonts, icons and images are hosted with the site. When you follow a download or other external link, the destination provider's privacy practices apply.
 
 The coffee profile builder processes your form entries in your browser. If you publish the generated HTML, the information in it is available in the source of your page.
+
+### Website analytics {#website-analytics}
+
+If you agree, the website loads **Yandex Metrica** to measure visits and understand which pages and links people use. Yandex receives page and referrer URLs, visit and click information, and technical details such as your IP address, browser and device. It can use cookies and browser storage to recognize a browser. See [Yandex's Privacy Policy](https://yandex.com/legal/confidential/) and [Metrica's cookie documentation](https://yandex.ru/support/metrica/en/general/cookie-usage).
+
+Your browser stores your choice for this site. You can withdraw consent here, which stops Metrica on the site in this browser. Withdrawal does not erase data already collected. You can remove stored cookies and site data in your browser settings.
+
+{% include analytics-settings.html %}
 
 ## Purposes and legal bases {#legal-bases}
 
