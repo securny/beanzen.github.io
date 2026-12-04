@@ -73,9 +73,6 @@ $profile-placeholder-color: #727279;
   min-height: 44px;
   padding: 5px 12px;
 }
-.profileRows > :is(.profileField, .profileMore, .profileStep, .profileTextButton):not(:first-child) {
-  border-top: 1px solid #d1d1d6;
-}
 .profileField label {
   display: flex;
   align-items: start;
