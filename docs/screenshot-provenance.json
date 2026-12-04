@@ -27,16 +27,6 @@
   },
   "selected_screenshots": [
     {
-      "scenario": "Actual physical iPhone primary main screen in disconnected Bluetooth scale mode, captured read-only without app launch/install or data writes.",
-      "platform": "iPhone 15 Pro Max, physical iOS device",
-      "filename": "beanzen-main-iphone-idle-en.png",
-      "sha256": "9ebdcc8af86ad60fbd8e322ae4c14086cf9516a862219d16d891f39b8519ddad",
-      "dimensions": [
-        1290,
-        2796
-      ]
-    },
-    {
       "scenario": "Ordinary scale brewing paused after replaying the same espresso shown on the homepage share image.",
       "filename": "beanzen-main-scale-flow-261204-ios-en.png",
       "sha256": "1dc11e1b7a3b894c3bb2fc03959d774833ff7a3ceb68eaecde82e5703dcb57a8",
@@ -187,13 +177,43 @@
       }
     },
     {
-      "scenario": "Actual journal history feed with original product names, measured brews, and coffee-only photos.",
-      "filename": "beanzen-real-history-ios-en.png",
-      "sha256": "05574a70f0e652ffa25826a54417fb0b55f921548d897ecfaf589e45a256d920",
+      "scenario": "Brews tab with five saved brews, including the same Tasty Coffee Uganda espresso featured on the homepage.",
+      "filename": "beanzen-history-261204-ios-en.png",
+      "sha256": "f567e5a5532ed5c3e14f4be9516fc3b4d3834453a3d3b1c3939b494a1994ea12",
       "dimensions": [
         1206,
         2622
-      ]
+      ],
+      "platform": "iPhone 17 Pro Simulator, iOS 26.4",
+      "capture_date": "2026-12-04",
+      "build": "26120406",
+      "capture_method": "Unedited native XCTest PNG. XCTest opened History, verified the record count and waited for original thumbnails.",
+      "data_source": "Authorized December 2 iPhone journal backup. Five retained original records with unchanged measurements and coffee-only cover images. Private fields removed from the capture copy.",
+      "visual_review": {
+        "image_sha256": "f567e5a5532ed5c3e14f4be9516fc3b4d3834453a3d3b1c3939b494a1994ea12",
+        "visible_features": [
+          "Brews (5)",
+          "five_cover_thumbnails",
+          "measurements",
+          "tasting_ratings",
+          "search"
+        ],
+        "website_review": {
+          "engine": "Chromium",
+          "viewports_px": [
+            320,
+            390,
+            768,
+            1440
+          ],
+          "languages": [
+            "en",
+            "ru"
+          ],
+          "native_dimensions_preserved": true,
+          "horizontal_overflow": false
+        }
+      }
     },
     {
       "scenario": "Saved espresso from the same record as the ordinary brewing and homepage Share images. The original green cup photo is shown.",
@@ -310,6 +330,100 @@
           "horizontal_overflow": false
         }
       }
+    },
+    {
+      "scenario": "Recipe detail reached by opening Demo V60 from the public demo scan result.",
+      "filename": "beanzen-recipe-details-261204-ios-en.png",
+      "sha256": "a07506628bbd68ff05c592fdd32790f8ea2f29a545be55545e29366ac7845ea7",
+      "dimensions": [
+        1206,
+        2622
+      ],
+      "platform": "iPhone 17 Pro Simulator, iOS 26.4",
+      "capture_date": "2026-12-04",
+      "build": "26120406, with a simulator-only input override",
+      "capture_method": "Unedited native XCTest PNG. Test supplies the destination of the published QR code to the scan coordinator. The production HTTPS resolver reads the public profile, and XCTest opens its V60 recipe.",
+      "data_source": "https://beanzen.ru/roasters/examples/inline-profile/",
+      "visual_review": {
+        "image_sha256": "a07506628bbd68ff05c592fdd32790f8ea2f29a545be55545e29366ac7845ea7",
+        "visible_features": [
+          "recipe_title",
+          "weight_target_chart",
+          "flow_target_chart",
+          "recipe_metrics",
+          "initial_recipe_steps",
+          "Brew"
+        ],
+        "metrics": {
+          "duration": "3:00",
+          "dose_g": 15,
+          "target_weight_g": 250,
+          "temperature_c": 93,
+          "step_count": 5
+        },
+        "website_review": {
+          "engine": "Chromium",
+          "viewports_px": [
+            320,
+            390,
+            768,
+            1440
+          ],
+          "languages": [
+            "en",
+            "ru"
+          ],
+          "native_dimensions_preserved": true,
+          "horizontal_overflow": false
+        }
+      }
+    },
+    {
+      "scenario": "Share editor for the same Uganda espresso shown in the homepage gallery and share example.",
+      "filename": "beanzen-share-preview-261204-ios-en.png",
+      "sha256": "c7100b415d609394383f779770f75d4f2f541c287a06ab0af6f803a4243db6c2",
+      "dimensions": [
+        1206,
+        2622
+      ],
+      "platform": "iPhone 17 Pro Simulator, iOS 26.4",
+      "capture_date": "2026-12-04",
+      "build": "26120406",
+      "capture_method": "Unedited simctl screenshot after XCTest opened Share image, waited for rendering and scrolled the editor so all six switches and the Share button are visible. No external destination opened.",
+      "data_source": "Authorized December 2 iPhone journal backup. The brew measurements and original coffee cover match the approved homepage images.",
+      "visual_review": {
+        "image_sha256": "c7100b415d609394383f779770f75d4f2f541c287a06ab0af6f803a4243db6c2",
+        "visible_features": [
+          "espresso_photo",
+          "brew_metrics",
+          "tasting_rating",
+          "six_section_switches",
+          "Share"
+        ],
+        "metrics": {
+          "dose_g": 20.6,
+          "weight_g": 46.7,
+          "ratio": "1:2.3",
+          "time": "0:25",
+          "temperature_c": 93,
+          "rating": 8.5
+        },
+        "website_review": {
+          "engine": "Chromium",
+          "viewports_px": [
+            320,
+            390,
+            768,
+            1440
+          ],
+          "languages": [
+            "en",
+            "ru"
+          ],
+          "native_dimensions_preserved": true,
+          "horizontal_overflow": false
+        }
+      }
     }
   ],
   "rejected_primary_screenshots": [
@@ -319,5 +433,5 @@
       "reason": "Bookoo weight-only replay rendered in GaggiMate machine mode. The ordinary-scale flow chart is absent. Reject as the primary scale scenario even if renamed."
     }
   ],
-  "updated_at_utc": "2026-12-04T13:31:34.257572+00:00"
+  "updated_at_utc": "2026-12-04T13:54:34.996013+00:00"
 }

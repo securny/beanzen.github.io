@@ -143,6 +143,13 @@ def main():
                 for step in workflow_steps:
                     check(f"{base}/{screens_by_id[step]['path']}" in image_paths,
                           f"{relative}: missing illustrated workflow step: {step}")
+                check("roaster-recipes-note" in document.ids and "#roaster-recipes-note" in document.links
+                      and f"{base}/{prefix}roasters/" in document.links,
+                      f"{relative}: missing recipe availability footnote or roaster integration guide")
+                gallery = text.partition('id="app-screens"')[2].partition("</section>")[0]
+                expected_gallery = [f"{base}/{screen['path']}" for screen in screens if screen.get("home")]
+                check([img.get("src") for img in Document(gallery).images if img.get("alt")] == expected_gallery,
+                      f"{relative}: gallery should show the selected native screens in order")
             if route == "features/":
                 for feature in json.loads((source / "_data/features.json").read_text())["items"]:
                     check(feature["id"] in document.ids, f"{relative}: feature missing: {feature['id']}")

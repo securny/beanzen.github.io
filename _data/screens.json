@@ -30,33 +30,48 @@
     }
   },
   {
-    "id": "main-idle",
-    "path": "assets/screenshot/beanzen-main-iphone-idle-en.png",
+    "id": "recipe-detail",
+    "path": "assets/screenshot/beanzen-recipe-details-261204-ios-en.png",
     "home": true,
-    "width": 1290,
-    "height": 2796,
+    "width": 1206,
+    "height": 2622,
     "en": {
-      "caption": "Connect a scale",
-      "alt": "Beanzen main screen on iPhone before connecting a scale."
+      "caption": "Recipe from a roaster",
+      "alt": "Demo V60 recipe from a QR code, with weight and flow targets, the first pouring steps and a Brew button."
     },
     "ru": {
-      "caption": "Подключение весов",
-      "alt": "Главный экран Beanzen на iPhone до подключения весов."
+      "caption": "Рецепт обжарщика",
+      "alt": "Демонстрационный рецепт V60 по QR-коду. Видны графики целевого веса и потока, начало списка шагов и кнопка Brew."
     }
   },
   {
     "id": "history",
-    "path": "assets/screenshot/beanzen-real-history-ios-en.png",
+    "path": "assets/screenshot/beanzen-history-261204-ios-en.png",
     "home": true,
     "width": 1206,
     "height": 2622,
     "en": {
       "caption": "Brewing history",
-      "alt": "Brewing history with coffee, equipment and photos."
+      "alt": "Brewing journal showing five filter and espresso records with cover photos, measurements and tasting ratings."
     },
     "ru": {
       "caption": "История завариваний",
-      "alt": "История завариваний с кофе, оборудованием и фотографиями."
+      "alt": "Журнал из пяти завариваний фильтр-кофе и эспрессо с фотографиями, замерами и оценками вкуса."
+    }
+  },
+  {
+    "id": "share-preview",
+    "path": "assets/screenshot/beanzen-share-preview-261204-ios-en.png",
+    "home": true,
+    "width": 1206,
+    "height": 2622,
+    "en": {
+      "caption": "Brew image preview",
+      "alt": "Share editor with the Uganda espresso photo, brewing measurements, section switches and a Share button."
+    },
+    "ru": {
+      "caption": "Подготовка картинки заваривания",
+      "alt": "Экран Share с фотографией эспрессо из Уганды, параметрами заваривания и переключателями разделов."
     }
   },
   {
@@ -77,7 +92,7 @@
   {
     "id": "coffee",
     "path": "assets/screenshot/beanzen-real-coffee-top-ios-en.png",
-    "home": true,
+    "home": false,
     "width": 1206,
     "height": 2622,
     "en": {

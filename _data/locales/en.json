@@ -16,8 +16,8 @@
   "effective": "Effective date:",
   "on_this_page": "On this page",
   "platforms": "For iOS & Android",
-  "tagline": "Your brewing journal.",
-  "description": "Connect your Bluetooth scale. Track weight, flow and time. Save brews with coffee and equipment details.",
+  "tagline": "Recipes and a brewing journal",
+  "description": "Follow the timing and weight cues. Save your brews and repeat the ones you like using your recorded measurements.",
   "get_support": "Get support",
   "explore": "See how it works",
   "hero_note": "No Beanzen account. No ads. No subscriptions.",
@@ -140,5 +140,9 @@
         "description": "Keep the brew in your journal and add its details to a photo you can share."
       }
     }
-  }
+  },
+  "recipe_intro": "Open the roaster’s recipe from the QR code on the bag",
+  "recipe_note_label": "Recipe availability",
+  "recipe_note": "Recipes are available when the roaster publishes them in the Beanzen format.",
+  "roaster_instructions": "Integration guide for roasters"
 }

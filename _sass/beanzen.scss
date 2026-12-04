@@ -37,6 +37,8 @@ a:hover { text-decoration: underline; }
 .appDescriptionContainer { margin-top: 32px; }
 .appDescription { font-size: clamp(3rem, 3.3vw, 4.2rem); font-weight: 600; line-height: 1.22; letter-spacing: -.025em; text-align: left; text-wrap: balance; }
 .appDetail { margin-top: 18px; font-size: 1.75rem; line-height: 1.7; color: #58585e; max-width: 47ch; }
+.recipeNote { margin-top: 12px; max-width: 56ch; font-size: 1.35rem; line-height: 1.5; color: #58585e; }
+.recipeNote a { text-decoration: underline; text-underline-offset: .18em; }
 .downloadButtonsContainer { display: flex; gap: 18px; flex-wrap: wrap; align-items: center; margin-top: 32px; filter: none; text-align: left; }
 .primaryButton:link, .primaryButton:visited { display: inline-flex; align-items: center; gap: 16px; min-height: 50px; padding: 12px 20px; background: #0066cc; color: #ffffff; font-size: 1.6rem; font-weight: 700; border-radius: 8px; transition: background-color .2s; }
 .primaryButton:hover { background: #0052a3; text-decoration: none; }
