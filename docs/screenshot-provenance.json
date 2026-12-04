@@ -380,8 +380,8 @@
     },
     {
       "scenario": "Share editor for the same Uganda espresso shown in the homepage gallery and share example.",
-      "filename": "beanzen-share-preview-261204-ios-en.png",
-      "sha256": "c7100b415d609394383f779770f75d4f2f541c287a06ab0af6f803a4243db6c2",
+      "filename": "beanzen-share-preview-261204-v2-ios-en.png",
+      "sha256": "607b4d4c518d5f848adcc85b654055c34e4ea19075a9d61fe0f50a930e88afed",
       "dimensions": [
         1206,
         2622
@@ -389,16 +389,17 @@
       "platform": "iPhone 17 Pro Simulator, iOS 26.4",
       "capture_date": "2026-12-04",
       "build": "26120406",
-      "capture_method": "Unedited simctl screenshot after XCTest opened Share image, waited for rendering and scrolled the editor so all six switches and the Share button are visible. No external destination opened.",
+      "capture_method": "Unedited iPhone simulator PNG of the Share image screen, positioned with XCTest. No external share destination opened.",
       "data_source": "Authorized December 2 iPhone journal backup. The brew measurements and original coffee cover match the approved homepage images.",
       "visual_review": {
-        "image_sha256": "c7100b415d609394383f779770f75d4f2f541c287a06ab0af6f803a4243db6c2",
+        "image_sha256": "607b4d4c518d5f848adcc85b654055c34e4ea19075a9d61fe0f50a930e88afed",
         "visible_features": [
           "espresso_photo",
           "brew_metrics",
           "tasting_rating",
           "six_section_switches",
-          "Share"
+          "Share",
+          "unobstructed_status_bar"
         ],
         "metrics": {
           "dose_g": 20.6,
@@ -422,7 +423,8 @@
           ],
           "native_dimensions_preserved": true,
           "horizontal_overflow": false
-        }
+        },
+        "status_bar_clearance_px": 21
       }
     }
   ],
@@ -433,5 +435,5 @@
       "reason": "Bookoo weight-only replay rendered in GaggiMate machine mode. The ordinary-scale flow chart is absent. Reject as the primary scale scenario even if renamed."
     }
   ],
-  "updated_at_utc": "2026-12-04T13:54:34.996013+00:00"
+  "updated_at_utc": "2026-12-04T14:02:27.624038+00:00"
 }
