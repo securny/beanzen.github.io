@@ -64,7 +64,7 @@ The owner explicitly authorized read-only download of the paired iPhone journal 
 
 ## Brew images and privacy (2026-11-06)
 
-A brew image is a key acquisition feature. Show it immediately after the main-interface hero, with an unchanged native JPEG made from the authorized actual journal. The image combines a cover photo with selected Coffee, Brewer, Grinder, Water, Tasting and Brew sections. It contains no measurement chart. The guide must follow the shipped History → brew → Share image → sections → Share flow. A cover photo is required; empty sections are unavailable. Keep capture provenance in docs, never public process captions.
+A brew image is a key acquisition feature. The November layout placed it immediately after the hero. The December update places it after the illustrated workflow and preserves its stable anchor. The image combines a cover photo with selected Coffee, Brewer, Grinder, Water, Tasting and Brew sections. It contains no measurement chart. The guide must follow the shipped History → brew → Share image → sections → Share flow. A cover photo is required; empty sections are unavailable. Keep capture provenance in docs, never public process captions.
 
 Detailed feature descriptions use the same inline SVG icon system as the homepage. Give every feature an appropriate icon. Keep icons decorative and the heading as its accessible name.
 
@@ -74,3 +74,7 @@ The owner confirms Russia as the country of the individual creator Dmitry Berezk
 ## Primary screenshot acceptance
 
 The main screenshot must show ordinary scale mode, both nonempty weight and flow charts, the five metrics and ordinary scale controls. _data/screens.json[id=main] supplies both hero and feature capture; do not configure a second path. Capture provenance and exact-byte visual review are required. Known wrong GaggiMate playback bytes must not be published, even under another filename. See AGENTS.md and docs/screenshot-review.md.
+
+## Approved homepage workflow (2026-12-04)
+
+The owner chose mockup A. The ordinary scale screen leads the homepage. Immediately below it, an ordered sequence shows the result of a coffee scan, live guidance through recipe steps, and a saved brew with sharing explained. Keep the existing espresso share asset on the homepage. Use the matching journal record for the prominent ordinary-scale and saved-brew captures. The recipe-guidance example uses its own recorded filter brew and the scanner uses the public integration example. Details and guide pages cover supported QR links, label recognition, recipe guidance and repetition from measured brews in both languages.

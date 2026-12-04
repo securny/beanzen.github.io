@@ -159,6 +159,28 @@
       "icon": "chart"
     },
     {
+      "id": "guided-brewing",
+      "group": "brewing",
+      "en": {
+        "title": "Brew by recipe",
+        "description": "Follow timed steps and see how much water to add. Compare your measurements with the recipe targets on the charts.",
+        "how": "Open a recipe and tap Brew. When you are ready, tap START.",
+        "note": "The last recipe step is a cue. Tap FINISH when you want to end the brew."
+      },
+      "ru": {
+        "title": "Заваривание по рецепту",
+        "description": "Следите за временем шага и количеством воды, которое осталось влить. Сравнивайте показания весов с целями рецепта на графиках.",
+        "how": "Откройте рецепт и нажмите Brew. Когда будете готовы, нажмите START.",
+        "note": "Последний шаг служит подсказкой. Нажмите FINISH, когда захотите завершить заваривание."
+      },
+      "sources": [
+        "Sources/BeanZen/ContentView.swift",
+        "Sources/BeanZen/Recipe/RecipeGuideRun.swift"
+      ],
+      "icon": "book",
+      "screen": "recipe-guidance"
+    },
+    {
       "id": "one-hand-controls",
       "group": "brewing",
       "en": {
@@ -266,13 +288,13 @@
       "group": "journal",
       "en": {
         "title": "Saved brews and post-brew details",
-        "description": "Keep charts, dose, weight and time with coffee and equipment details.",
+        "description": "Keep charts, dose, weight and time with coffee, equipment and tasting notes.",
         "how": "Fill in the details after brewing. Open a saved brew to edit them later.",
         "note": "Very short or empty sessions may not be saved."
       },
       "ru": {
         "title": "История и детали заваривания",
-        "description": "Храните графики, дозу, вес и время вместе со сведениями о кофе и оборудовании.",
+        "description": "Сохраняйте графики, дозу, вес и время вместе со сведениями о кофе, оборудовании и заметками о вкусе.",
         "how": "Заполните детали после заваривания. Откройте сохранённую запись, чтобы изменить их позже.",
         "note": "Очень короткие и пустые сессии могут не сохраниться."
       },
@@ -281,6 +303,28 @@
         "Sources/BeanZen/History/BrewDetailsEditor.swift"
       ],
       "icon": "journal"
+    },
+    {
+      "id": "repeat-brew",
+      "group": "journal",
+      "en": {
+        "title": "Repeat a saved brew",
+        "description": "Use the recorded weight and flow of a previous brew as your targets.",
+        "how": "Open a brew in History and tap Repeat Brew. To follow a recipe again, open that recipe and tap Brew.",
+        "note": ""
+      },
+      "ru": {
+        "title": "Повтор заваривания",
+        "description": "Используйте записанные вес и поток прошлой заварки как цель для новой.",
+        "how": "Откройте запись в истории и нажмите Repeat Brew. Чтобы снова пройти рецепт, откройте его и нажмите Brew.",
+        "note": ""
+      },
+      "sources": [
+        "Sources/BeanZen/ContentView.swift",
+        "Sources/BeanZen/History/HistoryView.swift",
+        "Sources/BeanZen/Recipe/RecipeGuidePlan.swift"
+      ],
+      "icon": "timer-start"
     },
     {
       "id": "share-brew",
@@ -367,6 +411,27 @@
         "Sources/BeanZen/History/PhotoViews.swift"
       ],
       "icon": "photo"
+    },
+    {
+      "id": "scan-coffee",
+      "group": "coffee-gear",
+      "en": {
+        "title": "Scan coffee and recipes",
+        "description": "Open coffee details or a recipe catalog from a supported roaster QR code. Beanzen can also read a bag label on your phone and suggest values for the coffee card.",
+        "how": "Tap the QR icon on the brewing screen. Point the camera at the QR code or the label. Review the result before using it.",
+        "note": "A recipe catalog can open on its own when the roaster provides recipes for several coffees."
+      },
+      "ru": {
+        "title": "Сканирование кофе и рецептов",
+        "description": "Откройте карточку кофе или каталог рецептов по QR-коду обжарщика. Beanzen также распознаёт текст этикетки на телефоне и предлагает, чем заполнить карточку.",
+        "how": "Нажмите значок QR на экране заваривания. Наведите камеру на код или этикетку и проверьте результат.",
+        "note": "Каталог может открываться отдельно, когда обжарщик публикует рецепты для нескольких сортов кофе."
+      },
+      "sources": [
+        "Sources/BeanZen/Integration/RoasterScanCoordinator.swift",
+        "Sources/BeanZen/Integration/CoffeeLabelRecognition.swift"
+      ],
+      "icon": "tag"
     },
     {
       "id": "coffee-bags",

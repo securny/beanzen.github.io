@@ -7,6 +7,12 @@ key: guide
 permalink: /guide/
 ---
 
+## Scan a coffee bag {#scan}
+
+Tap the QR icon on the brewing screen and point the camera at the code or the label. A supported roaster page can provide a coffee card, recipes or both. If the page has no Beanzen details, point the camera at the label to have the app suggest values for the coffee card. Check the suggestions before saving.
+
+[Try the example QR code]({{ '/roasters/examples/inline-profile/' | relative_url }}).
+
 ## 1. Connect your scale {#connect}
 
 Find your model in the [scale catalog]({{ '/scales/' | relative_url }}).
@@ -46,11 +52,17 @@ Auto-stop pauses the timer when you remove the cup. It requires at least 20 g an
 
 HOLD is unavailable after cup removal and in GaggiMate mode. Auto-stop is disabled during HOLD. See [automatic controls]({{ '/features/#automatic' | relative_url }}).
 
+### Follow a recipe {#recipe}
+
+Open a recipe from a scan or from History and tap **Brew**. Connect your scale and tap **START**. Follow the current action, its timer and the amount left to pour. The charts show the recipe targets alongside your measurements. When the last step appears, tap **FINISH** once your brew is complete.
+
 ## 4. Open your journal {#journal}
 
 Tap the list control or swipe from the brewing screen to History. Open a brew to view its charts or add notes, ratings and photos. Very short or empty sessions may not be saved.
 
-Use search or the **All**, **Brews**, **Coffee** and **Gear** filters to find records. Each supported record holds up to 10 photos.
+Use search or the **All**, **Brews**, **Coffee** and **Gear** filters to find records. The heading shows how many records match the current view. Each supported record holds up to 10 photos.
+
+To use a previous brew’s measurements as targets, open its record and tap **Repeat Brew**.
 
 To calculate extraction yield, enter the dose, beverage weight and measured TDS. Measure TDS with a refractometer.
 

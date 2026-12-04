@@ -1,0 +1,14 @@
+<section class="brewWorkflow" id="brew-workflow" aria-labelledby="workflowTitle">
+  <h2 id="workflowTitle">{{ t.workflow.title }}</h2>
+  <ol class="workflowSteps" role="list">
+    {% assign workflow_steps = 'scan-result,recipe-guidance,brew' | split: ',' %}
+    {% for step_id in workflow_steps %}
+    {% assign step = t.workflow.steps[step_id] %}
+    <li class="workflowStep" id="workflow-{{ step_id }}">
+      <h3>{{ step.title }}</h3>
+      <p>{{ step.description }}</p>
+      {% include app-screen.html id=step_id hide_caption=true %}
+    </li>
+    {% endfor %}
+  </ol>
+</section>

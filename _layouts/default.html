@@ -7,7 +7,6 @@
   <div class="imageWrapper"><div class="headerBackground"><div class="container">
     {% include header.html %}
     <main id="main" class="landingMain" tabindex="-1">
-      <figure class="iphonePreview">{% include screencontent.html %}</figure>
       <div class="appInfo">
         <img class="appIconLarge" src="{{ site.app_icon | relative_url }}" width="120" height="120" alt="">
         <div class="appNamePriceContainer"><h1 class="appName">{{ site.app_name }}</h1><p class="appPrice">{{ t.platforms }}</p></div>
@@ -16,12 +15,14 @@
           {% if site.appstore_link != '' %}<a class="appStoreLink" href="{{ site.appstore_link }}"><img class="appStore" src="{{ '/assets/appstore.png' | relative_url }}" alt="{{ t.app_store }}" width="224" height="75"></a>{% endif %}
           {% if site.playstore_link != '' %}<a class="playStoreLink" href="{{ site.playstore_link }}"><img class="playStore" src="{{ '/assets/playstore.png' | relative_url }}" alt="{{ t.google_play }}" width="253" height="75"></a>{% endif %}
           <a class="primaryButton" href="{{ site.android_download_link }}">{{ t.download_android }} {% include icon.html name='arrow' %}</a>
-          <a class="secondaryButton" href="#brew-image">{{ t.explore }}</a>
+          <a class="secondaryButton" href="#brew-workflow">{{ t.explore }}</a>
         </div><p class="privacyNote">{{ t.hero_note }}</p>
       </div>
+      <figure class="iphonePreview">{% include screencontent.html %}</figure>
     </main>
   </div></div></div>
   <div class="container contentContainer">
+    {% include brew-workflow.html %}
     {% include share-image.html %}
     {% include features.html %}
     {% include home-details.html %}

@@ -100,7 +100,7 @@ footer { padding: 42px 0 28px; row-gap: 22px; }
   .subPageContainer { grid-template-rows: 96px auto auto; }
 }
 @media (max-width: 700px) {
-  .container { padding: 0 22px; grid-template-rows: auto auto; }
+  .container { padding: 0 22px; grid-template-rows: auto auto; column-gap: 0; }
   .siteHeader { gap: 16px; flex-wrap: wrap; padding: 18px 0; }
   .logo { gap: 10px; }
   .headerIcon { width: 36px; height: 36px; border-radius: 8px; }
@@ -109,7 +109,7 @@ footer { padding: 42px 0 28px; row-gap: 22px; }
   .scroll ul { gap: 12px 24px; }
   .scroll ul a:link, .scroll ul a:visited { font-size: 1.4rem; }
   .languageNav { margin-left: auto; font-size: 1.35rem; }
-  .landingMain { grid-template-columns: 1fr; grid-template-areas: "i" "p"; padding: 36px 0 30px; gap: 42px; }
+  .landingMain { grid-template-columns: 1fr; grid-template-areas: "i" "p"; padding: 30px 0; gap: 28px; }
   .appInfo { justify-content: flex-start; }
   .appIconLarge { width: 72px; height: 72px; border-radius: 16px; }
   .appName { font-size: 3.8rem; text-align: left; margin: 0; }

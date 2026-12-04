@@ -1,17 +1,32 @@
 [
   {
     "id": "main",
-    "path": "assets/screenshot/beanzen-main-scale-flow-ios-en.png",
+    "path": "assets/screenshot/beanzen-main-scale-flow-261204-ios-en.png",
     "home": false,
     "width": 1206,
     "height": 2622,
     "en": {
       "caption": "Brewing",
-      "alt": "Main brewing screen with weight and flow charts, a 20.4 g dose and 46.2 g weight."
+      "alt": "Main brewing screen with weight and flow charts, a 20.6 g dose and 46.7 g weight."
     },
     "ru": {
       "caption": "Заваривание",
-      "alt": "Главный экран с графиками веса и потока: доза 20,4 г и вес 46,2 г."
+      "alt": "Главный экран с графиками веса и потока. Доза 20,6 г, вес 46,7 г."
+    }
+  },
+  {
+    "id": "recipe-guidance",
+    "path": "assets/screenshot/beanzen-recipe-guidance-ios-en.png",
+    "home": false,
+    "width": 1206,
+    "height": 2622,
+    "en": {
+      "caption": "Brewing by recipe",
+      "alt": "Recipe guidance at 25 seconds. The POUR step asks for 42.7 g more. Red dashed lines show the recipe targets."
+    },
+    "ru": {
+      "caption": "Заваривание по рецепту",
+      "alt": "На 25-й секунде шаг POUR предлагает долить 42,7 г. Цели рецепта отмечены красным пунктиром."
     }
   },
   {
@@ -46,17 +61,17 @@
   },
   {
     "id": "brew",
-    "path": "assets/screenshot/beanzen-real-brew-detail-ios-en.png",
+    "path": "assets/screenshot/beanzen-saved-espresso-261204-ios-en.png",
     "home": false,
     "width": 1206,
     "height": 2622,
     "en": {
       "caption": "Brew details",
-      "alt": "Espresso record with a coffee photo, dose, yield, ratio and equipment."
+      "alt": "Saved Tasty Coffee espresso in a green cup, with a 20.6 g dose, 46.7 g yield and tasting rating of 8.5."
     },
     "ru": {
       "caption": "Детали заваривания",
-      "alt": "Запись эспрессо с фотографией кофе, дозой, весом напитка, пропорцией и оборудованием."
+      "alt": "Запись эспрессо Tasty Coffee с фото зелёной чашки. Доза 20,6 г, вес напитка 46,7 г, оценка 8,5."
     }
   },
   {
@@ -87,6 +102,21 @@
     "ru": {
       "caption": "Графики GaggiMate",
       "alt": "Сохранённые графики GaggiMate: вес, давление, температура и поток."
+    }
+  },
+  {
+    "id": "scan-result",
+    "path": "assets/screenshot/beanzen-scan-coffee-261204-ios-en.png",
+    "home": false,
+    "width": 1206,
+    "height": 2622,
+    "en": {
+      "caption": "Coffee from a QR code",
+      "alt": "Coffee card opened from a demo QR code, with the package photo, roaster, name and roast."
+    },
+    "ru": {
+      "caption": "Кофе по QR-коду",
+      "alt": "Карточка кофе, открытая по тестовому QR-коду. Видны пачка, обжарщик, название и обжарка."
     }
   }
 ]

@@ -1,7 +1,7 @@
 /* Content expansion: template structure, native app captures, reading surfaces. */
 .contentContainer {
-  grid-template-rows: auto auto auto auto;
-  grid-template-areas: "s s s s s s s s s s s s" "c c c c c c c c c c c c" "x x x x x x x x x x x x" "f f f f f f f f f f f f";
+  grid-template-rows: auto auto auto auto auto;
+  grid-template-areas: "w w w w w w w w w w w w" "s s s s s s s s s s s s" "c c c c c c c c c c c c" "x x x x x x x x x x x x" "f f f f f f f f f f f f";
 }
 .homeDetails { grid-area: x; }
 .iphonePreview { background: none; width: 296px; height: auto; padding: 0; }
@@ -66,14 +66,8 @@
   .featureGroupBody .appScreenFigure { margin-top: 0; }
   .featureIndex { font-size: 1.45rem; gap: 10px 20px; }
   .capabilityList { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-  .iphonePreview { width: min(280px, 100%); height: auto; }
+  .iphonePreview { width: min(200px, 100%); height: auto; }
   .iphoneScreen { width: 100%; height: auto; margin: 0; }
-}
-
-
-/* Keep the primary app interface visible before supporting mobile copy. */
-@media (max-width: 700px) {
-  .landingMain { grid-template-areas: "p" "i"; }
   .featureGroupBody.withScreen .appScreenFigure { grid-row: 1; }
 }
 .catalogControls { display: flex; flex-wrap: wrap; gap: 8px 24px; margin: 18px 0 28px; }
@@ -87,3 +81,5 @@
 .skipLink { top: 12px; transform: translateY(calc(-100% - 24px)); }
 .skipLink:focus { transform: translateY(0); }
 .appDetail, .featureText p, .featureDetail p, .scaleEntry p { text-wrap: pretty; }
+
+.featureDetailCopy .appScreenFigure { margin: 24px 0 0; max-width: 250px; }

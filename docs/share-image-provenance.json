@@ -35,29 +35,29 @@
         1080,
         1080
       ],
-      "bytes": 360694,
-      "sha256": "257c6f0ad423e08e5889bd5b552ffc9b0ca0112d04ea7666c36b7ff3c6f1a881",
+      "bytes": 250291,
+      "sha256": "fe34f5d1155c46cb2b7bc0099c4bd61627f62d8eac74072885e2e83754a3c605",
       "method": "Espresso",
-      "coffee": "Tasty Coffee · Kenya Nairobi",
+      "coffee": "Tasty Coffee · Уганда Гуадам Анбалаган",
       "real_journal_values": {
-        "dose_g": 20.4,
-        "beverage_weight_g": 46.1,
-        "duration_seconds": 27.90386199951172,
+        "dose_g": 20.6,
+        "beverage_weight_g": 46.7,
+        "duration_displayed": "0:25",
         "temperature_celsius": 93.0,
-        "rating": 8.9
+        "rating": 8.5
       },
       "enabled_sections": [
         "Coffee",
         "Brewer",
         "Grinder",
-        "Water",
         "Tasting",
         "Brew"
       ],
-      "native_generator": "ShareCardView → ShareRender → ShareCardPainter; completed file extracted directly from ShareFiles cache",
+      "native_generator": "Retained from the existing public website.",
       "unchanged_app_generated_bytes": true,
       "chart_included": false,
-      "metadata_review": "Only orientation, resolution, color space and image dimensions; no GPS, author or comment tags."
+      "metadata_review": "Complete existing JPEG reviewed visually.",
+      "data_source": "Existing public site asset, committed by the owner in 20c5903 and confirmed as the intended photo. Matching brew found in the authorized 2026-12-02 iPhone journal backup."
     },
     {
       "filename": "beanzen-share-filter.jpg",
@@ -66,16 +66,16 @@
         1080,
         1080
       ],
-      "bytes": 432439,
-      "sha256": "29939936d516475febae7b834508be97db84db7a4c17866436c79f9f3d045810",
+      "bytes": 410926,
+      "sha256": "20ce76f7b6f4a1488df5e3b6fbd6fac1c07367e6cb327d31572fb211843c2118",
       "method": "Filter",
-      "coffee": "Submarine · El Salvador Periscope Cascatleco",
+      "coffee": "Submarine · Сальвадор Перископ марсельеза",
       "real_journal_values": {
-        "dose_g": 15.4,
-        "beverage_weight_g": 256.6,
-        "duration_seconds": 169.20126342773438,
+        "dose_g": 15.0,
+        "beverage_weight_g": 251.2,
+        "duration_displayed": "2:59",
         "temperature_celsius": 95.0,
-        "rating": 8.8
+        "rating": 8.7
       },
       "enabled_sections": [
         "Coffee",
@@ -88,7 +88,11 @@
       "native_generator": "ShareCardView → ShareRender → ShareCardPainter; completed file extracted directly from ShareFiles cache",
       "unchanged_app_generated_bytes": true,
       "chart_included": false,
-      "metadata_review": "Only orientation, resolution, color space and image dimensions; no GPS, author or comment tags."
+      "metadata_review": "No metadata tags reported by ffprobe. Complete JPEG inspected visually.",
+      "capture_date": "2026-12-04",
+      "build": "26120406",
+      "platform": "iPhone 17 Pro Simulator, iOS 26.4",
+      "data_source": "Authorized 2026-12-02 iPhone journal backup. Same brew and original photo as the corresponding saved brew screenshot, captured from a privacy-filtered working copy."
     }
   ],
   "publication_handling": "Copy these exact JPEG bytes; do not recompress or recreate the native overlay. Raw database, original photos, private provenance and UI test logs must remain local."

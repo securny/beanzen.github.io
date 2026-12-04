@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Check the generated store-facing resources and internal navigation."""
 import argparse
+import hashlib
 import json
 import re
 import sys
@@ -53,6 +54,9 @@ def main():
     locales = json.loads((source / "_data/languages.json").read_text())
     locale_codes = {locale["code"] for locale in locales}
     documents = {}
+    screens = json.loads((source / "_data/screens.json").read_text())
+    screens_by_id = {screen["id"]: screen for screen in screens}
+    workflow_steps = ("scan-result", "recipe-guidance", "brew")
 
     def check(condition, message):
         if not condition:
@@ -131,13 +135,22 @@ def main():
                       f"{relative}: unverified store badge")
                 check("brew-image" in document.ids and "assets/share/beanzen-share-espresso.jpg" in text,
                       f"{relative}: missing brew image section or native output")
+                workflow_ids = ("brew-workflow", *(f"workflow-{step}" for step in workflow_steps), "brew-image")
+                positions = [text.find(f'id="{section}"') for section in workflow_ids]
+                check("#brew-workflow" in document.links and -1 not in positions and positions == sorted(positions),
+                      f"{relative}: expected linked Scan, Brew and Save & Share stages before the brew image")
+                image_paths = {img.get("src") for img in document.images if img.get("alt")}
+                for step in workflow_steps:
+                    check(f"{base}/{screens_by_id[step]['path']}" in image_paths,
+                          f"{relative}: missing illustrated workflow step: {step}")
             if route == "features/":
                 for feature in json.loads((source / "_data/features.json").read_text())["items"]:
                     check(feature["id"] in document.ids, f"{relative}: feature missing: {feature['id']}")
                 check("assets/share/beanzen-share-filter.jpg" in text,
                       f"{relative}: missing filter brew image")
             if route == "guide/":
-                check("share-image" in document.ids, f"{relative}: missing image creation guide")
+                check({"scan", "recipe", "share-image"} <= document.ids,
+                      f"{relative}: missing scanning, recipe or image creation guide")
             if route == "scales/":
                 for scale in json.loads((source / "_data/scales.json").read_text())["rows"]:
                     check(scale["id"] in document.ids, f"{relative}: scale missing: {scale['id']}")
@@ -186,8 +199,15 @@ def main():
     for screenshot in provenance["selected_screenshots"]:
         path = root / "assets/screenshot" / screenshot["filename"]
         check(path.is_file(), f"Missing native screenshot: {path.name}")
+        if path.is_file():
+            check(hashlib.sha256(path.read_bytes()).hexdigest() == screenshot["sha256"],
+                  f"Native screenshot differs from reviewed bytes: {path.name}")
+    share_provenance = json.loads((source / "docs/share-image-provenance.json").read_text())
+    for output in share_provenance["outputs"]:
+        path = root / "assets/share" / output["filename"]
+        check(path.is_file() and hashlib.sha256(path.read_bytes()).hexdigest() == output["sha256"],
+              f"Native brew image missing or differs from reviewed bytes: {path.name}")
     # Check the primary screenshot's documented mode and the image selected by the pages.
-    screens = json.loads((source / "_data/screens.json").read_text())
     main_screen = next((screen for screen in screens if screen["id"] == "main"), {})
     captures = {capture["filename"]: capture for capture in provenance["selected_screenshots"]}
     primary_path = main_screen.get("path", "")
