@@ -1,6 +1,8 @@
 ---
 layout: page
 title: "For coffee roasters"
+seo_title: "Brewing Recipes via QR Codes for Coffee Roasters"
+description: "Make your recipes available in Beanzen from the QR code on your coffee bag. Embed them on your site or link to a JSON profile or API."
 intro: "Let customers scan a bag and get its coffee details and brewing recipes."
 lang: en
 key: roasters
@@ -45,7 +47,7 @@ Include all parameters your API needs in the profile URL. Serve the page and pro
 
 [Open the inline-profile example]({{ '/roasters/examples/inline-profile/' | relative_url }}). It contains one sample coffee, one sample bag and two complete recipes.
 
-Open the example on a computer and scan its QR with Beanzen. The app should show **Beanzen Demo Coffee**, a **250 g** bag and the roast date **2026-11-01**. The profile includes **Demo V60** and **Demo French press**. Receiving recipes and storing or running them are separate app capabilities.
+Open the example on a computer and scan its QR with Beanzen. The app should show **Beanzen Demo Coffee**, a **250 g** bag and the roast date **2026-11-01**. The profile includes **Demo V60** and **Demo French press**. Then see [how to brew with a recipe]({{ '/guide/#recipe' | relative_url }}).
 
 ## Write the embedded block by hand
 

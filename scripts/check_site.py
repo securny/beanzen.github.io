@@ -1,11 +1,12 @@
 #!/usr/bin/env python3
-"""Check the generated store-facing resources and internal navigation."""
+"""Check generated public pages, search metadata and internal navigation."""
 import argparse
 import hashlib
 import json
 import re
 import sys
 import xml.etree.ElementTree as ET
+from collections import Counter
 from html import unescape
 from html.parser import HTMLParser
 from pathlib import Path
@@ -16,8 +17,10 @@ class Document(HTMLParser):
     def __init__(self, text):
         super().__init__(convert_charrefs=True)
         self.ids, self.links, self.images = set(), [], []
-        self.lang, self.h1, self.title = "", 0, False
-        self.canonical, self.alternates = "", {}
+        self.lang, self.h1 = "", 0
+        self.title, self.in_title = "", False
+        self.description, self.noindex = "", False
+        self.canonicals, self.alternates = [], []
         self.feed(text)
 
     def handle_starttag(self, tag, attrs):
@@ -29,7 +32,14 @@ class Document(HTMLParser):
         if tag == "h1":
             self.h1 += 1
         if tag == "title":
-            self.title = True
+            self.in_title = True
+        if tag == "meta":
+            name = attrs.get("name", "").lower()
+            content = attrs.get("content", "")
+            if name == "description":
+                self.description = content.strip()
+            if name in ("robots", "googlebot", "yandex") and "noindex" in re.findall(r"[\w-]+", content.lower()):
+                self.noindex = True
         if tag in ("a", "link") and "href" in attrs:
             self.links.append(attrs["href"])
         if tag in ("img", "script") and "src" in attrs:
@@ -37,9 +47,17 @@ class Document(HTMLParser):
         if tag == "img":
             self.images.append(attrs)
         if tag == "link" and attrs.get("rel") == "canonical":
-            self.canonical = attrs.get("href", "")
-        if tag == "link" and attrs.get("rel") == "alternate":
-            self.alternates[attrs.get("hreflang")] = attrs.get("href")
+            self.canonicals.append(attrs.get("href", ""))
+        if tag == "link" and attrs.get("rel") == "alternate" and "hreflang" in attrs:
+            self.alternates.append((attrs["hreflang"], attrs.get("href", "")))
+
+    def handle_endtag(self, tag):
+        if tag == "title":
+            self.in_title = False
+
+    def handle_data(self, data):
+        if self.in_title:
+            self.title += data
 
 
 def main():
@@ -49,6 +67,7 @@ def main():
     args = parser.parse_args()
     root = Path(args.directory).resolve()
     base = args.baseurl.rstrip("/")
+    site_url = "https://beanzen.ru" + base
     errors = []
     source = Path(__file__).resolve().parents[1]
     locales = json.loads((source / "_data/languages.json").read_text())
@@ -68,8 +87,9 @@ def main():
         document = Document(text)
         documents[relative] = document
         check(document.lang in locale_codes or relative == "404.html", f"{relative}: missing supported html language")
-        check(document.h1 == 1 and document.title, f"{relative}: expected one h1 and a title")
-        check(document.canonical.startswith("https://beanzen.ru/"), f"{relative}: invalid canonical")
+        check(document.h1 == 1 and document.title.strip(), f"{relative}: expected one h1 and a title")
+        expected_canonical = site_url + "/" + relative.removesuffix("index.html")
+        check(document.canonicals == [expected_canonical], f"{relative}: expected canonical {expected_canonical}")
         check(not re.search(r"example\.org|1234793120|emil\.baehr@gmail|yourscreenshot|\{\{|\{%", text),
               f"{relative}: unresolved template or starter content")
         for image in document.images:
@@ -77,6 +97,8 @@ def main():
         check("mailto:hello@beanzen.ru" in text, f"{relative}: no public contact")
 
     required = ("", "features/", "scales/", "guide/", "support/", "privacy/", "delete-data/", "terms/", "roasters/", "roasters/profile-builder/")
+    expected_sitemap = {}
+    seen_titles, seen_descriptions = set(), set()
     for locale in locales:
         lang = locale["code"]
         prefix = locale["prefix"].strip("/")
@@ -88,12 +110,18 @@ def main():
                 continue
             document = documents[relative]
             check(document.lang == lang, f"{relative}: wrong language")
-            for other_locale in locales:
-                other = other_locale["code"]
-                other_prefix = other_locale["prefix"].strip("/")
-                other_prefix = other_prefix + "/" if other_prefix else ""
-                url = "https://beanzen.ru" + base + "/" + other_prefix + route
-                check(document.alternates.get(other) == url, f"{relative}: wrong {other} alternate")
+            check(not document.noindex, f"{relative}: unexpected noindex")
+            title = (lang, " ".join(document.title.casefold().split()))
+            description = (lang, " ".join(document.description.casefold().split()))
+            check(title not in seen_titles, f"{relative}: duplicate title in {lang}")
+            check(bool(description[1]), f"{relative}: missing description")
+            check(description not in seen_descriptions, f"{relative}: duplicate description in {lang}")
+            seen_titles.add(title)
+            seen_descriptions.add(description)
+            alternates = {other["code"]: site_url + other["prefix"] + "/" + route for other in locales}
+            expected_sitemap[site_url + "/" + prefix + route] = alternates
+            expected_html = {**alternates, "x-default": alternates["en"]}
+            check(Counter(document.alternates) == Counter(expected_html.items()), f"{relative}: invalid hreflang links")
             text = (root / relative).read_text()
             if route == "roasters/":
                 # Verify rendered code, not just source fences: raw HTML tags are invisible.
@@ -199,9 +227,18 @@ def main():
     check((root / "CNAME").read_text().strip() == "beanzen.ru", "CNAME must contain beanzen.ru")
     for private in ("README.md", "PRODUCT.md", "AGENTS.md", "Gemfile", "docs", "scripts", "LICENSE"):
         check(not (root / private).exists(), f"Internal source published: {private}")
-    tree = ET.parse(root / "sitemap.xml")
-    locations = tree.findall("{*}url/{*}loc")
-    check(len(locations) == len(required) * len(locales), "Sitemap should contain all localized public pages")
+    for relative, document in documents.items():
+        if document.canonicals and document.canonicals[0] not in expected_sitemap:
+            check(document.noindex, f"{relative}: indexable page missing from sitemap")
+    robots = (root / "robots.txt").read_text().splitlines()
+    check(f"Sitemap: {site_url}/sitemap.xml" in robots, "robots.txt must reference the public sitemap")
+    entries = ET.parse(root / "sitemap.xml").findall("{*}url")
+    locations = [entry.findtext("{*}loc") for entry in entries]
+    check(Counter(locations) == Counter(expected_sitemap.keys()), "Sitemap must list each localized public page once")
+    for location, entry in zip(locations, entries):
+        links = [(link.get("hreflang"), link.get("href")) for link in entry.findall("{http://www.w3.org/1999/xhtml}link")
+                 if link.get("rel") == "alternate"]
+        check(Counter(links) == Counter(expected_sitemap.get(location, {}).items()), f"{location}: invalid sitemap hreflang links")
     provenance = json.loads((source / "docs/screenshot-provenance.json").read_text())
     for screenshot in provenance["selected_screenshots"]:
         path = root / "assets/screenshot" / screenshot["filename"]

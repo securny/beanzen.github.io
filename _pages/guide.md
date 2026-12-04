@@ -1,6 +1,8 @@
 ---
 layout: page
 title: "Brewing guide"
+seo_title: "How to Brew Coffee with a Scale and Recipe"
+description: "Learn how to scan a coffee bag, connect Bluetooth scales, follow a recipe and repeat a saved brew from your journal."
 intro: "Connect a scale, record a brew and keep its details."
 lang: en
 key: guide
@@ -11,11 +13,11 @@ permalink: /guide/
 
 Tap the QR icon on the brewing screen and point the camera at the code or the label. A supported roaster page can provide a coffee card, recipes or both. If the page has no Beanzen details, point the camera at the label to have the app suggest values for the coffee card. Check the suggestions before saving.
 
-[Try the example QR code]({{ '/roasters/examples/inline-profile/' | relative_url }}).
+[Try the example QR code]({{ '/roasters/examples/inline-profile/' | relative_url }}). If you roast coffee, see [how to publish your own recipes]({{ '/roasters/' | relative_url }}).
 
 ## 2. Connect your scale {#connect}
 
-Find your model in the [scale catalog]({{ '/scales/' | relative_url }}).
+Check your model in the [Bluetooth scale catalog]({{ '/scales/' | relative_url }}). If you have a [Futula Kitchen Scale 3]({{ '/scales/#lfsmart-scale' | relative_url }}), look for it under LFSmart Scale.
 
 1. Turn on the scale and Bluetooth.
 2. Close other apps connected to the scale.
