@@ -177,27 +177,36 @@
       }
     },
     {
-      "scenario": "Brews tab with five saved brews, including the same Tasty Coffee Uganda espresso featured on the homepage.",
-      "filename": "beanzen-history-261204-ios-en.png",
-      "sha256": "f567e5a5532ed5c3e14f4be9516fc3b4d3834453a3d3b1c3939b494a1994ea12",
+      "scenario": "Five actual journal entries with coffee photos, yield, duration and ratings. Includes a The Welder Catherine filter brew and the Uganda espresso shown on the homepage.",
+      "filename": "beanzen-history-261204-v2-ios-en.png",
+      "sha256": "b066985c4371e22bc36dd9e85a5dac0063a541d279d636fe74f769d6844b5e3d",
       "dimensions": [
-        1206,
-        2622
+        1320,
+        2868
       ],
-      "platform": "iPhone 17 Pro Simulator, iOS 26.4",
+      "platform": "iPhone 17 Pro Max Simulator, iOS 26.4",
       "capture_date": "2026-12-04",
-      "build": "26120406",
-      "capture_method": "Unedited native XCTest PNG. XCTest opened History, verified the record count and waited for original thumbnails.",
-      "data_source": "Authorized December 2 iPhone journal backup. Five retained original records with unchanged measurements and coffee-only cover images. Private fields removed from the capture copy.",
+      "build": "26120406 Debug with the shared Brew and Share footer",
+      "capture_method": "Unedited native XCTest PNG of the Brews (5) list, loaded from a privacy-filtered journal copy. Native row truncation remains visible.",
+      "data_source": "Authorized iPhone journal backup. The original measurements and thumbnails were preserved. The Kurlovich brew and photo were excluded.",
       "visual_review": {
-        "image_sha256": "f567e5a5532ed5c3e14f4be9516fc3b4d3834453a3d3b1c3939b494a1994ea12",
+        "image_sha256": "b066985c4371e22bc36dd9e85a5dac0063a541d279d636fe74f769d6844b5e3d",
         "visible_features": [
-          "Brews (5)",
-          "five_cover_thumbnails",
-          "measurements",
-          "tasting_ratings",
-          "search"
+          "five_brew_rows",
+          "brew_count",
+          "cover_thumbnails",
+          "The Welder Catherine",
+          "Uganda espresso",
+          "ratings",
+          "history_controls"
         ],
+        "metrics": {
+          "welder_catherine_dose_g": 15,
+          "welder_catherine_yield_g": 251.1,
+          "welder_catherine_duration": "4:28",
+          "welder_catherine_rating": 8.6
+        },
+        "method": "Inspected the complete native PNG, including the status bar and bottom controls.",
         "website_review": {
           "engine": "Chromium",
           "viewports_px": [
@@ -332,26 +341,27 @@
       }
     },
     {
-      "scenario": "Recipe detail reached by opening Demo V60 from the public demo scan result.",
-      "filename": "beanzen-recipe-details-261204-ios-en.png",
-      "sha256": "a07506628bbd68ff05c592fdd32790f8ea2f29a545be55545e29366ac7845ea7",
+      "scenario": "Demo V60 opened from the public roaster QR result. The shared Back and Brew controls appear below the recipe charts and steps.",
+      "filename": "beanzen-recipe-details-261204-v2-ios-en.png",
+      "sha256": "1ff7996795235b8a95a303ef123ff579d5cc5cc19a556134945a4facc241c26a",
       "dimensions": [
-        1206,
-        2622
+        1320,
+        2868
       ],
-      "platform": "iPhone 17 Pro Simulator, iOS 26.4",
+      "platform": "iPhone 17 Pro Max Simulator, iOS 26.4",
       "capture_date": "2026-12-04",
-      "build": "26120406, with a simulator-only input override",
-      "capture_method": "Unedited native XCTest PNG. Test supplies the destination of the published QR code to the scan coordinator. The production HTTPS resolver reads the public profile, and XCTest opens its V60 recipe.",
+      "build": "26120406 Debug with the shared Brew and Share footer",
+      "capture_method": "Unedited native XCTest PNG. The simulator supplies the public QR destination to the production scan coordinator and opens Demo V60 from the resolved result.",
       "data_source": "https://beanzen.ru/roasters/examples/inline-profile/",
       "visual_review": {
-        "image_sha256": "a07506628bbd68ff05c592fdd32790f8ea2f29a545be55545e29366ac7845ea7",
+        "image_sha256": "1ff7996795235b8a95a303ef123ff579d5cc5cc19a556134945a4facc241c26a",
         "visible_features": [
           "recipe_title",
           "weight_target_chart",
           "flow_target_chart",
           "recipe_metrics",
           "initial_recipe_steps",
+          "Back",
           "Brew"
         ],
         "metrics": {
@@ -361,6 +371,7 @@
           "temperature_c": 93,
           "step_count": 5
         },
+        "method": "Inspected the complete native PNG, including the status bar and bottom controls.",
         "website_review": {
           "engine": "Chromium",
           "viewports_px": [
