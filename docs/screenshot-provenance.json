@@ -28,17 +28,17 @@
   "selected_screenshots": [
     {
       "scenario": "Ordinary scale brewing paused after replaying the same espresso shown on the homepage share image.",
-      "filename": "beanzen-main-scale-flow-261204-ios-en.png",
-      "sha256": "1dc11e1b7a3b894c3bb2fc03959d774833ff7a3ceb68eaecde82e5703dcb57a8",
+      "filename": "beanzen-main-scale-flow-261204-v2-ios-en.png",
+      "sha256": "2f8c2831305ce8a6f74241ea3cf93f250dc842ce7f1f2b1026f7204cb5861d65",
       "dimensions": [
-        1206,
-        2622
+        1290,
+        2796
       ],
       "ui_mode": "scale",
-      "platform": "iPhone 17 Simulator, iOS 27.0",
+      "platform": "iPhone 15 Pro Max Simulator, iOS 27.0",
       "capture_date": "2026-12-04",
-      "build": "26120406 Debug with working-tree changes",
-      "framework_sha256": "6f8dbb96d8c0af0259d8b3caad4dd7415087a3c3298f460629be788f34c80f90",
+      "build": "26120408 Debug",
+      "framework_sha256": "ddf428672c4897461a59e7037ceeb4c093e2e5ab75c59b0eaf830b1be0c2d4cb",
       "capture_method": "Unedited simctl PNG of production BrewView. A temporary SwiftUI entry app links the existing Debug BeanZen.framework byte for byte and supplies a simulated connected scale and a recording clock. Recorded weights pass through BluetoothManager.recordWeight and BrewSession.onWeightTick. No physical BLE connection.",
       "data_source": "Authorized 2026-12-02 iPhone journal backup. Unmodified recorded scale samples. Matching dose, yield, time, equipment and coffee in the owner-approved Uganda espresso.",
       "playback": true,
@@ -55,7 +55,7 @@
         "state": "paused"
       },
       "visual_review": {
-        "image_sha256": "1dc11e1b7a3b894c3bb2fc03959d774833ff7a3ceb68eaecde82e5703dcb57a8",
+        "image_sha256": "2f8c2831305ce8a6f74241ea3cf93f250dc842ce7f1f2b1026f7204cb5861d65",
         "reviewer": "Website editor, separately from the capture operator",
         "method": "Inspected the complete original PNG, including both charts and the native bottom controls.",
         "visible_features": [
@@ -66,7 +66,10 @@
           "weight",
           "flow",
           "dose",
-          "ratio"
+          "ratio",
+          "solid_x_baseline",
+          "left_plot_edge",
+          "right_y_axis"
         ],
         "weight_chart_has_data": true,
         "flow_chart_has_data": true,
@@ -103,17 +106,17 @@
     },
     {
       "scenario": "Running guided filter brew with recorded scale measurements and original recipe step values.",
-      "filename": "beanzen-recipe-guidance-ios-en.png",
-      "sha256": "a85becd1a98881edbdbdc477189a3266f27d6b69d8c19c62eae5e2c4e694cceb",
+      "filename": "beanzen-recipe-guidance-261204-v2-ios-en.png",
+      "sha256": "f332211d2b13add54d3623fec968977cc43a22b5176636e333af8ff227fe80f2",
       "dimensions": [
-        1206,
-        2622
+        1290,
+        2796
       ],
       "ui_mode": "recipe",
-      "platform": "iPhone 17 Simulator, iOS 27.0",
+      "platform": "iPhone 15 Pro Max Simulator, iOS 27.0",
       "capture_date": "2026-12-04",
-      "build": "26120406 Debug with working-tree changes",
-      "framework_sha256": "6f8dbb96d8c0af0259d8b3caad4dd7415087a3c3298f460629be788f34c80f90",
+      "build": "26120409 Debug",
+      "framework_sha256": "675bd857e4e9bc790831e9fc64a58cadd9c877b25ee5d8c95eaa313a39a45756",
       "capture_method": "Unedited simctl PNG of production BrewView. A temporary SwiftUI entry app links the existing Debug BeanZen.framework byte for byte and supplies a simulated connected scale and a recording clock. Recorded weights pass through BluetoothManager.recordWeight and BrewSession.onWeightTick. No physical BLE connection.",
       "data_source": "Authorized 2026-12-02 iPhone journal backup. Unmodified recorded scale samples. Original recipe times and weights retained. Recipe identity and freeform metadata stripped from the capture copy.",
       "playback": true,
@@ -130,7 +133,7 @@
         "state": "running"
       },
       "visual_review": {
-        "image_sha256": "a85becd1a98881edbdbdc477189a3266f27d6b69d8c19c62eae5e2c4e694cceb",
+        "image_sha256": "f332211d2b13add54d3623fec968977cc43a22b5176636e333af8ff227fe80f2",
         "reviewer": "Website editor, separately from the capture operator",
         "method": "Inspected the complete original PNG, including both charts and the native bottom controls.",
         "visible_features": [
@@ -141,7 +144,11 @@
           "remaining_weight",
           "countdown_ring",
           "water_fill",
-          "brew_controls"
+          "brew_controls",
+          "solid_x_baseline",
+          "left_plot_edge",
+          "right_y_axis",
+          "horizontal_grid_at_red_target"
         ],
         "weight_chart_has_data": true,
         "flow_chart_has_data": true,
@@ -342,19 +349,19 @@
     },
     {
       "scenario": "Demo V60 opened from the public roaster QR result. The shared Back and Brew controls appear below the recipe charts and steps.",
-      "filename": "beanzen-recipe-details-261204-v2-ios-en.png",
-      "sha256": "1ff7996795235b8a95a303ef123ff579d5cc5cc19a556134945a4facc241c26a",
+      "filename": "beanzen-recipe-details-261204-v3-ios-en.png",
+      "sha256": "3a33a5a4123c38f5ccdfbff903f763b6b7a6a07c75b2711c87ee305e817bc90f",
       "dimensions": [
-        1320,
-        2868
+        1290,
+        2796
       ],
-      "platform": "iPhone 17 Pro Max Simulator, iOS 26.4",
+      "platform": "iPhone 15 Pro Max Simulator, iOS 27.0",
       "capture_date": "2026-12-04",
-      "build": "26120406 Debug with the shared Brew and Share footer",
+      "build": "26120408 Debug",
       "capture_method": "Unedited native XCTest PNG. The simulator supplies the public QR destination to the production scan coordinator and opens Demo V60 from the resolved result.",
       "data_source": "https://beanzen.ru/roasters/examples/inline-profile/",
       "visual_review": {
-        "image_sha256": "1ff7996795235b8a95a303ef123ff579d5cc5cc19a556134945a4facc241c26a",
+        "image_sha256": "3a33a5a4123c38f5ccdfbff903f763b6b7a6a07c75b2711c87ee305e817bc90f",
         "visible_features": [
           "recipe_title",
           "weight_target_chart",
@@ -362,7 +369,10 @@
           "recipe_metrics",
           "initial_recipe_steps",
           "Back",
-          "Brew"
+          "Brew",
+          "solid_x_baseline",
+          "left_plot_edge",
+          "right_y_axis"
         ],
         "metrics": {
           "duration": "3:00",
@@ -371,7 +381,7 @@
           "temperature_c": 93,
           "step_count": 5
         },
-        "method": "Inspected the complete native PNG, including the status bar and bottom controls.",
+        "method": "Inspected the complete native PNG and measured the footer against the physical iPhone 15 Pro Max.",
         "website_review": {
           "engine": "Chromium",
           "viewports_px": [
@@ -386,24 +396,30 @@
           ],
           "native_dimensions_preserved": true,
           "horizontal_overflow": false
+        },
+        "footer": {
+          "height_pt": 52,
+          "bottom_gap_pt": 16,
+          "contains_back_button": true
         }
-      }
+      },
+      "framework_sha256": "ddf428672c4897461a59e7037ceeb4c093e2e5ab75c59b0eaf830b1be0c2d4cb"
     },
     {
       "scenario": "Share editor for the same Uganda espresso shown in the homepage gallery and share example.",
-      "filename": "beanzen-share-preview-261204-v2-ios-en.png",
-      "sha256": "607b4d4c518d5f848adcc85b654055c34e4ea19075a9d61fe0f50a930e88afed",
+      "filename": "beanzen-share-preview-261204-v3-ios-en.png",
+      "sha256": "dba635dd01c9c761bffecc7d671088dc8102df4406ab2cac98a4eaf8c6ce9c4c",
       "dimensions": [
-        1206,
-        2622
+        1290,
+        2796
       ],
-      "platform": "iPhone 17 Pro Simulator, iOS 26.4",
+      "platform": "iPhone 15 Pro Max Simulator, iOS 27.0",
       "capture_date": "2026-12-04",
-      "build": "26120406",
-      "capture_method": "Unedited iPhone simulator PNG of the Share image screen, positioned with XCTest. No external share destination opened.",
+      "build": "26120406 Debug candidate with the shared Brew and Share footer",
+      "capture_method": "Native XCTest PNG of the Share editor opened from the saved Uganda espresso, with the photo clear of the status area and all six section switches above the shared footer.",
       "data_source": "Authorized December 2 iPhone journal backup. The brew measurements and original coffee cover match the approved homepage images.",
       "visual_review": {
-        "image_sha256": "607b4d4c518d5f848adcc85b654055c34e4ea19075a9d61fe0f50a930e88afed",
+        "image_sha256": "dba635dd01c9c761bffecc7d671088dc8102df4406ab2cac98a4eaf8c6ce9c4c",
         "visible_features": [
           "espresso_photo",
           "brew_metrics",
@@ -435,7 +451,13 @@
           "native_dimensions_preserved": true,
           "horizontal_overflow": false
         },
-        "status_bar_clearance_px": 21
+        "status_bar_clearance_px": 21,
+        "footer": {
+          "height_pt": 52,
+          "bottom_gap_pt": 16,
+          "contains_back_button": true
+        },
+        "method": "Inspected the complete native PNG and measured the footer against the physical iPhone 15 Pro Max."
       }
     }
   ],
