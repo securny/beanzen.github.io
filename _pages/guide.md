@@ -7,13 +7,13 @@ key: guide
 permalink: /guide/
 ---
 
-## Scan a coffee bag {#scan}
+## 1. Scan a coffee bag {#scan}
 
 Tap the QR icon on the brewing screen and point the camera at the code or the label. A supported roaster page can provide a coffee card, recipes or both. If the page has no Beanzen details, point the camera at the label to have the app suggest values for the coffee card. Check the suggestions before saving.
 
 [Try the example QR code]({{ '/roasters/examples/inline-profile/' | relative_url }}).
 
-## 1. Connect your scale {#connect}
+## 2. Connect your scale {#connect}
 
 Find your model in the [scale catalog]({{ '/scales/' | relative_url }}).
 
@@ -26,7 +26,7 @@ If the scale is not found, restart it and check permissions in your phone settin
 
 **HOTO:** use the Xiaomi account and region where your scale is registered. See [Hoto setup]({{ '/support/#hoto' | relative_url }}).
 
-## 2. Set up your brew {#prepare}
+## 3. Set up your brew {#prepare}
 
 Place your brewing vessel on the scale. Tap **TARE**, or use the scale’s tare button if the app command is unavailable.
 
@@ -36,7 +36,7 @@ Select your coffee, grinder, brewer and water. You can add these details later i
 
 For espresso, weigh the cup and beverage. For filter coffee, the measured weight depends on where you place the brewer.
 
-## 3. Record the brew {#record}
+## 4. Record the brew {#record}
 
 Tap **START**. Follow weight, flow, ratio and time.
 
@@ -56,7 +56,7 @@ HOLD is unavailable after cup removal and in GaggiMate mode. Auto-stop is disabl
 
 Open a recipe from a scan or from History and tap **Brew**. Connect your scale and tap **START**. Follow the current action, its timer and the amount left to pour. The charts show the recipe targets alongside your measurements. When the last step appears, tap **FINISH** once your brew is complete.
 
-## 4. Open your journal {#journal}
+## 5. Open your journal {#journal}
 
 Tap the list control or swipe from the brewing screen to History. Open a brew to view its charts or add notes, ratings and photos. Very short or empty sessions may not be saved.
 
@@ -66,7 +66,7 @@ To use a previous brew’s measurements as targets, open its record and tap **Re
 
 To calculate extraction yield, enter the dose, beverage weight and measured TDS. Measure TDS with a refractometer.
 
-## 5. Connect GaggiMate {#machine}
+## 6. Connect GaggiMate {#machine}
 
 Add a GaggiMate part to your brewer. Enter its local address. Enable **Use for brewing**.
 
@@ -76,13 +76,13 @@ Beanzen records the channels your machine provides. The machine starts and ends 
 
 Use a trusted network for the local HTTP and WebSocket connections.
 
-## 6. Import from Beanconqueror {#files}
+## 7. Import from Beanconqueror {#files}
 
 Open **History → + → Import from Beanconqueror**. Select the export folder or ZIP with its related files.
 
 Review the import preview. Repeated imports can add records. **Override** replaces matching records.
 
-## 7. Create a brew image {#share-image}
+## 8. Create a brew image {#share-image}
 
 1. Open a saved brew with a cover photo.
 2. Tap **Share image** near the bottom of its details.
@@ -93,7 +93,7 @@ The preview updates when you change a section. Sections without data are unavail
 
 Beanzen adds the selected details to your photo. The picture does not include measurement charts.
 
-## 8. Keep your data {#data}
+## 9. Keep your data {#data}
 
 The journal stays on your device. Device backups depend on your OS settings. Beanzen has no complete journal file export.
 
