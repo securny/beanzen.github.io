@@ -8,7 +8,7 @@ key: roaster-developers
 permalink: /ru/roasters/developers/
 sections:
   - {id: start, title: "Быстрый старт"}
-  - {id: agent, title: "Интеграция с ИИ-агентом"}
+  - {id: agent, title: "Интеграция с помощью ИИ-агента"}
   - {id: fields, title: "Какие поля передать"}
   - {id: check, title: "Проверить интеграцию"}
 ---
@@ -28,7 +28,7 @@ sections:
 
 Можно также объявить адрес в HTTP-заголовке `Link` или встроить JSON в `<script type="application/json">`. Все три способа показаны в [инструкции для обжарщиков]({{ '/ru/roasters/' | relative_url }}).
 
-## Интеграция с ИИ-агентом
+## Интеграция с помощью ИИ-агента
 {: #agent}
 
 Откройте репозиторий магазина в IDE с ИИ-агентом. Передайте ему <a href="{{ '/assets/roasters/developer/quickstart.ru.md' | relative_url }}" download>инструкцию для IDE</a>, фактический адрес с QR и один товар с утверждёнными рецептами. Если QR ведёт на общий каталог, передайте список рецептов для этого каталога.

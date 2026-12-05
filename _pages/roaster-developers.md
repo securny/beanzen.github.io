@@ -8,7 +8,7 @@ key: roaster-developers
 permalink: /roasters/developers/
 sections:
   - {id: start, title: "Quick start"}
-  - {id: agent, title: "Integrate with a coding agent"}
+  - {id: agent, title: "Integrate using a coding agent"}
   - {id: fields, title: "What to send"}
   - {id: check, title: "Check an integration"}
 ---
@@ -28,7 +28,7 @@ sections:
 
 You can also publish the profile through an HTTP `Link` header or embed the JSON in a `<script type="application/json">` block. The [roaster guide]({{ '/roasters/' | relative_url }}) shows all three variants.
 
-## Integrate with a coding agent
+## Integrate using a coding agent
 {: #agent}
 
 Open your store’s repository in an IDE with a coding agent. Give it the <a href="{{ '/assets/roasters/developer/quickstart.md' | relative_url }}" download>IDE quick start</a>, the actual URL from the QR code, and one product with its approved recipes. If the QR opens a shared catalog, provide the recipes for that catalog.
