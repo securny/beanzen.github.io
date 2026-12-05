@@ -147,7 +147,7 @@ def main():
                       and '<link rel="https://beanzen.ru/rel/brew-profile"' not in text,
                       f"{relative}: instructional HTML must not become active markup")
             if route == "roasters/developers/":
-                check({"start", "fields", "check", "profile-check-form", "profile-check-copy"} <= document.ids,
+                check({"start", "agent", "fields", "check", "profile-check-form", "profile-check-copy"} <= document.ids,
                       f"{relative}: missing developer guide or checker elements")
                 for target in ("brew-profile-0.5.schema.json", "coffee-with-recipes.json", "recipes-only.json",
                                "quickstart.ru.md" if lang == "ru" else "quickstart.md"):

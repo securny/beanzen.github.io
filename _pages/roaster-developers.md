@@ -8,6 +8,7 @@ key: roaster-developers
 permalink: /roasters/developers/
 sections:
   - {id: start, title: "Quick start"}
+  - {id: agent, title: "Integrate with a coding agent"}
   - {id: fields, title: "What to send"}
   - {id: check, title: "Check an integration"}
 ---
@@ -26,6 +27,35 @@ sections:
 ~~~
 
 You can also publish the profile through an HTTP `Link` header or embed the JSON in a `<script type="application/json">` block. The [roaster guide]({{ '/roasters/' | relative_url }}) shows all three variants.
+
+## Integrate with a coding agent
+{: #agent}
+
+Open your store’s repository in an IDE with a coding agent. Give it the <a href="{{ '/assets/roasters/developer/quickstart.md' | relative_url }}" download>IDE quick start</a>, the actual URL from the QR code, and one product with its approved recipes. If the QR opens a shared catalog, provide the recipes for that catalog.
+
+Copy the task and fill in the bracketed details.
+
+~~~text
+Add Beanzen support to this repository.
+QR URL: [URL]. Product or catalog: [name or ID].
+Approved recipes: [where to find them in the CMS or repository].
+
+Find the page template and data sources. Build a brew-profile
+0.5 document using the attached quick start, schema and example.
+For a product page, include one coffee and its linked recipes.
+For a recipes-only catalog, omit coffee.
+
+Use existing store records. Store coffee and recipe UUIDv7 IDs
+with the records and reuse them on updates. Ask me if a recipe
+belongs to an unclear product or if values are missing.
+
+Add the profile declaration in the server response for the QR
+page. Show the page URL, generated JSON and changed files.
+Check that the profile validates and has the expected recipes.
+Wait for my review before publishing.
+~~~
+
+Before publishing, [check the URL or JSON](#check), then scan the QR in Beanzen and select **Brew** on the intended recipe.
 
 ## What to send
 {: #fields}

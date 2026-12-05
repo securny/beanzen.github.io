@@ -5,6 +5,7 @@
 - Схема: https://beanzen.ru/assets/roasters/developer/brew-profile-0.5.schema.json
 - Рабочий пример: https://beanzen.ru/assets/roasters/developer/coffee-with-recipes.json
 - Проверка в браузере: https://beanzen.ru/ru/roasters/developers/#check
+- Задание для ИИ-агента — https://beanzen.ru/ru/roasters/developers/#agent
 
 Отдавайте полный профиль по HTTPS как JSON в UTF-8. Подключите схему к файлу в редакторе. В самом документе укажите `schemaVersion: "0.5"`, один кофе с `beans` и связанные рецепты. Храните постоянные UUIDv7 в базе магазина. Набор `coffee[0].recipeIds` должен точно совпадать с ID рецептов в документе. Если для товара рецептов нет, опустите `recipes` и `recipeIds`. Для каталога только с рецептами опустите `coffee`.
 
