@@ -11,6 +11,8 @@ permalink: /roasters/
 
 You can embed the data in your coffee page or serve it from a separate JSON file or API. With either method, the bag’s QR code can point to your existing coffee, lot or bag page.
 
+[Developer guide]({{ '/roasters/developers/' | relative_url }}). IDE quick start, JSON Schema, a working example and an integration checker.
+
 ## 1. Embed the data in your page
 
 1. [Open the coffee profile builder]({{ '/roasters/profile-builder/' | relative_url }}), enter your coffee details and add brewing recipes.

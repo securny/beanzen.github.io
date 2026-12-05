@@ -1,0 +1,31 @@
+{% assign check = site.data.roaster_check[page.lang] %}
+<div class="profileObject profileCheck" data-profile-check
+     data-example="{{ check.examplePath | relative_url }}">
+  <form id="profile-check-form" hidden>
+    <div class="profileField">
+      <label for="profile-check-url">{{ check.url }}</label>
+      <input id="profile-check-url" name="url" type="url" placeholder="https://roastery.example/coffee/ethiopia" required>
+    </div>
+    <div class="profileCheckActions">
+      <button class="profilePrimary" name="check" value="url" type="submit">{{ check.checkUrl }}</button>
+      <button class="profileTextButton" name="check" value="example" type="submit" formnovalidate>{{ check.checkExample }}</button>
+    </div>
+    <details class="profileSection" data-check-paste>
+      <summary>{{ check.paste }}</summary>
+      <div class="profileField">
+        <label for="profile-check-source">{{ check.source }}</label>
+        <textarea id="profile-check-source" name="source" rows="7" spellcheck="false"></textarea>
+      </div>
+      <div class="profileField">
+        <label for="profile-check-header">{{ check.header }}</label>
+        <input id="profile-check-header" name="header" type="text" spellcheck="false" placeholder='&lt;/profile.json&gt;; rel="https://beanzen.ru/rel/brew-profile"'>
+      </div>
+      <p>{{ check.pasteHint }}</p>
+      <button class="profilePrimary" name="check" value="paste" type="submit" formnovalidate>{{ check.checkPaste }}</button>
+    </details>
+    <div data-check-result class="profileCheckResult" role="status" aria-live="polite" aria-atomic="true"></div>
+  </form>
+  <noscript><p>{{ check.noScript }}</p></noscript>
+</div>
+<script id="profile-check-copy" type="application/json">{{ check | jsonify }}</script>
+<script type="module" src="{{ '/assets/js/profile-check.mjs' | relative_url }}"></script>

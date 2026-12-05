@@ -273,3 +273,21 @@ $profile-placeholder-color: #727279;
   .profileBuilder .profileSelection { grid-column: auto; margin-top: 6px; }
   .profileCharts text { font-size: 17px; }
 }
+
+.profileCheck .profileField {
+  min-height: auto;
+  padding-inline: 0;
+}
+.profileCheck .profileCheckActions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+  align-items: center;
+  margin-block: 8px;
+}
+.profileCheck .profileSection > summary { cursor: pointer; }
+.profileCheck .profileCheckResult {
+  overflow-wrap: anywhere;
+}
+.profileCheck .profileCheckResult p { margin-block: 10px 0; }
+.profileCheck .profileCheckResult li code { white-space: normal; }

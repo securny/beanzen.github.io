@@ -1,0 +1,124 @@
+en:
+  examplePath: /roasters/examples/inline-profile/
+  url: HTTPS page or JSON URL
+  checkUrl: Check URL
+  checkExample: Check the example
+  paste: Paste HTML or JSON
+  source: Page source or JSON
+  header: HTTP Link header (optional)
+  pasteHint: "If a link uses a relative path, enter the page’s URL above. To check without contacting the store, paste its JSON response."
+  checkPaste: Check pasted content
+  noScript: Enable JavaScript to run the check in your browser.
+  working: Checking…
+  success: Profile passes the browser checks.
+  coffee: Coffee
+  recipes: Recipes
+  catalog: Recipe catalog without a coffee record
+  more: More errors are present.
+  network: "The browser could not read this URL. The store may block CORS. Paste the page source or the JSON response to continue."
+  linkedNetwork: "Found the profile link, but the browser could not read it. Open this link and paste its JSON response."
+  timeout: "The request took more than 10 seconds. Check the response time or paste the content."
+  invalidURL: Enter an HTTPS URL with a public domain name and no credentials.
+  missingURL: "The profile link uses a relative path. Enter the page URL above or paste the profile JSON."
+  http: "Unexpected HTTP response. Expected a complete 200 response."
+  type: "Expected HTML for the page or application/json for the profile."
+  partial: "The profile is partial or paginated. Publish all recipes in one response."
+  size: "The response is too large. The limits are 256 KiB for inline HTML and 2 MiB for JSON."
+  utf8: The response must be valid UTF-8.
+  empty: Paste the page source, profile JSON or HTTP Link header.
+  missing: "No Beanzen profile declaration was visible in the HTML. Check the tag in the original HTML or paste the HTTP Link header."
+  ambiguous: "Found more than one distinct profile link or embedded block. Publish one profile per page."
+  inlineType: "Use one script with id beanzen-brew-profile and type application/json. Place the JSON inside the script."
+  json: "The profile is not valid JSON. Check braces, quotes and trailing commas."
+  document: The profile must be a JSON object.
+  version: Set schemaVersion to "0.5".
+  brews: Remove brews from the QR profile.
+  gear: "Remove gear from the top level. Add brewer or grinder inside the recipe if needed."
+  coffeeScope: "Send one coffee for a product page. For a recipes-only catalog, leave coffee out."
+  bagScope: Send at most one known bag for the coffee.
+  content: Include a coffee or at least one recipe.
+  duplicateID: Each recipe must have its own UUIDv7.
+  refs: "coffee[0].recipeIds must match the IDs of the recipes in this document, with no duplicates."
+  range: "The lower value must come first in a range."
+  schema: "The value fails JSON Schema."
+  schemaRules:
+    required: Required field is missing.
+    additionalProperties: Field is not supported by the schema.
+    pattern: Value has the wrong format.
+    format: Value has the wrong format.
+    type: Value has the wrong JSON type.
+    const: Value is not allowed here.
+    minimum: Value is smaller than allowed.
+    maximum: Value is larger than allowed.
+    exclusiveMinimum: Value must be above the minimum.
+    minItems: The list needs more entries.
+    maxItems: The list has too many entries.
+  sourceNames:
+    json: Direct JSON
+    pasted: Pasted JSON
+    inline: Embedded JSON
+    html: HTML link
+    header: HTTP Link header
+  scopeHint: "Browser check only. A store can hide HTTP Link from browsers or declare it during a redirect. Scan the QR in Beanzen as a final check."
+ru:
+  examplePath: /ru/roasters/examples/inline-profile/
+  url: HTTPS-адрес страницы или JSON
+  checkUrl: Проверить URL
+  checkExample: Проверить пример
+  paste: Вставить HTML или JSON
+  source: Исходный HTML или JSON
+  header: "HTTP-заголовок Link (необязательно)"
+  pasteHint: "Для относительной ссылки укажите адрес страницы выше. Чтобы проверить данные без запроса к магазину, вставьте ответ JSON."
+  checkPaste: Проверить текст
+  noScript: Включите JavaScript, чтобы запустить проверку в браузере.
+  working: Проверяю…
+  success: Профиль прошёл проверку в браузере.
+  coffee: Кофе
+  recipes: Рецептов
+  catalog: Каталог рецептов без объекта кофе
+  more: Найдены и другие ошибки.
+  network: "Браузер не смог прочитать URL. Возможно, магазин ограничил CORS. Вставьте исходный HTML или ответ JSON."
+  linkedNetwork: "Ссылка на профиль найдена, но браузер не смог её прочитать. Откройте этот адрес и вставьте ответ JSON."
+  timeout: "Запрос занял больше 10 секунд. Проверьте время ответа или вставьте содержимое."
+  invalidURL: Введите HTTPS-адрес с публичным доменным именем, без логина и пароля.
+  missingURL: "У ссылки относительный путь. Укажите URL самой страницы или вставьте JSON профиля."
+  http: "Сервер вернул неожиданный статус. Нужен полный ответ 200."
+  type: "Для страницы нужен HTML, для профиля — application/json."
+  partial: "Сервер отдаёт данные частями. Верните все рецепты одним ответом."
+  size: "Ответ слишком большой. Предел — 256 КиБ для встроенного HTML и 2 МиБ для JSON."
+  utf8: Ответ должен быть в кодировке UTF-8.
+  empty: Вставьте исходный HTML, JSON профиля или заголовок HTTP Link.
+  missing: "В HTML не видно объявления Beanzen. Проверьте тег в исходном ответе или вставьте HTTP-заголовок Link."
+  ambiguous: "Найдено несколько разных ссылок на профиль или встроенных блоков. Оставьте один профиль на странице."
+  inlineType: "Используйте один script с id beanzen-brew-profile и type application/json. Поместите JSON внутрь тега."
+  json: "Ошибка синтаксиса JSON. Проверьте скобки, кавычки и запятые."
+  document: Профиль должен быть объектом JSON.
+  version: Укажите schemaVersion со значением "0.5".
+  brews: Уберите поле brews из QR-профиля.
+  gear: "Уберите gear из верхнего уровня. При необходимости добавьте brewer или grinder внутрь рецепта."
+  coffeeScope: "Отправьте один кофе на странице товара. Для каталога рецептов опустите coffee."
+  bagScope: Укажите не больше одной известной пачки.
+  content: Добавьте кофе или хотя бы один рецепт.
+  duplicateID: У каждого рецепта должен быть свой UUIDv7.
+  refs: "Набор coffee[0].recipeIds должен совпадать с ID рецептов в документе. Уберите повторы."
+  range: "Меньшее значение диапазона должно стоять первым."
+  schema: "Значение не соответствует JSON Schema."
+  schemaRules:
+    required: Отсутствует обязательное поле.
+    additionalProperties: Поля нет в схеме.
+    pattern: Неверный формат значения.
+    format: Неверный формат значения.
+    type: Неверный тип значения JSON.
+    const: Это значение здесь недопустимо.
+    minimum: Значение меньше допустимого.
+    maximum: Значение больше допустимого.
+    exclusiveMinimum: Значение должно быть больше минимума.
+    minItems: В списке недостаточно элементов.
+    maxItems: В списке слишком много элементов.
+  sourceNames:
+    json: Прямой адрес JSON
+    pasted: Вставленный JSON
+    inline: Встроенный JSON
+    html: Тег link
+    header: HTTP-заголовок Link
+  scopeHint: "Браузер может не увидеть HTTP Link, если сервер скрыл заголовок или отдал его при редиректе. После проверки отсканируйте QR в Beanzen."

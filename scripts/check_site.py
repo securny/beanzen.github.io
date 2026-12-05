@@ -100,7 +100,7 @@ def main():
               f"{relative}: expected one analytics consent module")
         check("mc.yandex.ru/" not in text, f"{relative}: Metrica must load through consent only")
 
-    required = ("", "features/", "scales/", "guide/", "support/", "privacy/", "delete-data/", "terms/", "roasters/", "roasters/profile-builder/")
+    required = ("", "features/", "scales/", "guide/", "support/", "privacy/", "delete-data/", "terms/", "roasters/", "roasters/profile-builder/", "roasters/developers/")
     expected_sitemap = {}
     seen_titles, seen_descriptions = set(), set()
     for locale in locales:
@@ -141,9 +141,20 @@ def main():
                           f"{relative}: missing visible code example: {snippet}")
                 check(f"{base}/{prefix}roasters/profile-builder/" in document.links,
                       f"{relative}: missing localized profile builder link")
+                check(f"{base}/{prefix}roasters/developers/" in document.links,
+                      f"{relative}: missing developer guide link")
                 check('id="beanzen-brew-profile"' not in text
                       and '<link rel="https://beanzen.ru/rel/brew-profile"' not in text,
                       f"{relative}: instructional HTML must not become active markup")
+            if route == "roasters/developers/":
+                check({"start", "fields", "check", "profile-check-form", "profile-check-copy"} <= document.ids,
+                      f"{relative}: missing developer guide or checker elements")
+                for target in ("brew-profile-0.5.schema.json", "coffee-with-recipes.json", "recipes-only.json",
+                               "quickstart.ru.md" if lang == "ru" else "quickstart.md"):
+                    check(f"{base}/assets/roasters/developer/{target}" in document.links,
+                          f"{relative}: missing developer download {target}")
+                check(f'{base}/assets/js/profile-check.mjs' in document.links,
+                      f"{relative}: browser checker is missing")
             if route == "roasters/profile-builder/":
                 check({"profile-form", "profile-snippet", "profile-builder-copy", "profile-builder-catalogs"} <= document.ids,
                       f"{relative}: missing profile builder elements")
@@ -229,6 +240,22 @@ def main():
             check((root / resource_path.lstrip("/")).is_file(),
                   f"{stylesheet.name}: missing CSS resource {resource}")
 
+    developer = root / "assets/roasters/developer"
+    published_profile = developer / "coffee-with-recipes.json"
+    published_catalog = developer / "recipes-only.json"
+    published_schema = developer / "brew-profile-0.5.schema.json"
+    published_validator = root / "assets/js/brew-profile-0.5.validator.mjs"
+    check(all(path.is_file() for path in (published_profile, published_catalog, published_schema, published_validator)),
+          "Missing developer profile, schema or validator")
+    if published_profile.is_file() and published_catalog.is_file():
+        demo = json.loads((source / "_data/roaster_inline_example.json").read_text())
+        check(json.loads(published_profile.read_text()) == demo, "The developer profile must match the inline demo")
+        check(json.loads(published_catalog.read_text()) == {"schemaVersion": "0.5", "recipes": demo["recipes"]},
+              "The catalog download must contain only the demo recipes")
+    if published_schema.is_file() and published_validator.is_file():
+        digest = hashlib.sha256(published_schema.read_bytes()).hexdigest()
+        check(f"Schema SHA-256: {digest}" in published_validator.read_text(),
+              "Regenerate the browser validator for the current JSON Schema")
     check((root / "CNAME").read_text().strip() == "beanzen.ru", "CNAME must contain beanzen.ru")
     for private in ("README.md", "PRODUCT.md", "AGENTS.md", "Gemfile", "docs", "scripts", "LICENSE"):
         check(not (root / private).exists(), f"Internal source published: {private}")
