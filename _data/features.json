@@ -163,18 +163,19 @@
       "group": "brewing",
       "en": {
         "title": "Brew by recipe",
-        "description": "Follow timed steps and see how much water to add. Compare your measurements with the recipe targets on the charts.",
-        "how": "Open a recipe and tap Brew. When you are ready, tap START.",
-        "note": "The last recipe step is a cue. Tap FINISH when you want to end the brew."
+        "description": "Follow timed steps and see how much water to add, with or without Bluetooth scales. With a scale connected, the charts compare your measurements with the recipe targets.",
+        "how": "Open a recipe and tap Brew. To brew without a connected scale, turn on NO BT SCALE. Tap START when you’re ready.",
+        "note": "In NO BT SCALE mode, the weight and flow on screen come from the recipe. When you’re done, tap PAUSE, then FINISH."
       },
       "ru": {
         "title": "Заваривание по рецепту",
-        "description": "Следите за временем шага и количеством воды, которое осталось влить. Сравнивайте показания весов с целями рецепта на графиках.",
-        "how": "Откройте рецепт и нажмите Brew. Когда будете готовы, нажмите START.",
-        "note": "Последний шаг служит подсказкой. Нажмите FINISH, когда захотите завершить заваривание."
+        "description": "Следите за временем шага и количеством воды, которое осталось влить. С Bluetooth-весами на графиках можно сравнить свои замеры с целями рецепта.",
+        "how": "Откройте рецепт и нажмите Brew. Для заваривания без подключённых весов включите NO BT SCALE. Когда будете готовы, нажмите START.",
+        "note": "В режиме NO BT SCALE вес и поток на экране берутся из рецепта. Чтобы завершить заваривание, нажмите PAUSE, затем FINISH."
       },
       "sources": [
         "Sources/BeanZen/ContentView.swift",
+        "Sources/BeanZen/BrewSession.swift",
         "Sources/BeanZen/Recipe/RecipeGuideRun.swift"
       ],
       "icon": "book",

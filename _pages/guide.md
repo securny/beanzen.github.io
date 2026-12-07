@@ -1,9 +1,9 @@
 ---
 layout: page
 title: "Brewing guide"
-seo_title: "How to Brew Coffee with a Scale and Recipe"
-description: "Learn how to scan a coffee bag, connect Bluetooth scales, follow a recipe and repeat a saved brew from your journal."
-intro: "Connect a scale, record a brew and keep its details."
+seo_title: "How to Brew Coffee with or without Bluetooth Scales"
+description: "Scan a coffee bag, follow a recipe with or without Bluetooth scales, and save the brew in your Beanzen journal."
+intro: "Follow a recipe with or without Bluetooth scales and save your brew in the journal."
 lang: en
 key: guide
 permalink: /guide/
@@ -16,6 +16,8 @@ Tap the QR icon on the brewing screen and point the camera at the code or the la
 [Try the example QR code]({{ '/roasters/examples/inline-profile/' | relative_url }}). If you roast coffee, see [how to publish your own recipes]({{ '/roasters/' | relative_url }}).
 
 ## 2. Connect your scale {#connect}
+
+If you’re using a regular kitchen scale or just want to try a recipe, skip to [brewing without Bluetooth scales](#without-bluetooth-scales).
 
 Check your model in the [Bluetooth scale catalog]({{ '/scales/' | relative_url }}). If you have a [Futula Kitchen Scale 3]({{ '/scales/#lfsmart-scale' | relative_url }}), look for it under LFSmart Scale.
 
@@ -56,7 +58,15 @@ HOLD is unavailable after cup removal and in GaggiMate mode. Auto-stop is disabl
 
 ### Follow a recipe {#recipe}
 
-Open a recipe from a scan or from History and tap **Brew**. Connect your scale and tap **START**. Follow the current action, its timer and the amount left to pour. The charts show the recipe targets alongside your measurements. When the last step appears, tap **FINISH** once your brew is complete.
+Open a recipe from a scan or from History and tap **Brew**. With your Bluetooth scale connected, tap **START**. Follow the current action, its timer and the amount left to pour. The charts show the recipe targets alongside your measurements. When you’re done, tap **PAUSE**, then **FINISH**.
+
+### Brew without Bluetooth scales {#without-bluetooth-scales}
+
+1. Open a recipe and tap **Brew**.
+2. With Bluetooth scales disconnected, turn on **NO BT SCALE** and tap **START**.
+3. Follow the timer and pour prompts. When you’re done, tap **PAUSE**, then **FINISH**.
+
+The weight and flow on screen come from the recipe. If you’re using a kitchen scale, use it to check how much you’ve poured. The journal saves the brew with its recipe.
 
 ## 5. Open your journal {#journal}
 
