@@ -37,14 +37,14 @@
       "group": "brewing",
       "en": {
         "title": "Live weight",
-        "description": "Read your scale’s weight in grams on the brewing screen.",
-        "how": "Turn on the scale. Tap FIND and allow Bluetooth access.",
+        "description": "The brewing screen shows your scale reading in grams.",
+        "how": "Turn on the scale, tap FIND and allow Bluetooth access.",
         "note": ""
       },
       "ru": {
         "title": "Вес в реальном времени",
-        "description": "Смотрите вес в граммах на экране заваривания.",
-        "how": "Включите весы. Нажмите FIND и разрешите доступ к Bluetooth.",
+        "description": "Экран заваривания показывает вес в граммах.",
+        "how": "Включите весы, нажмите FIND и разрешите доступ к Bluetooth.",
         "note": ""
       },
       "sources": [
@@ -58,13 +58,13 @@
       "group": "brewing",
       "en": {
         "title": "Live flow rate",
-        "description": "Follow the flow rate in g/s and on a chart. Beanzen calculates it from changes in weight.",
+        "description": "Beanzen uses changes in weight to calculate flow rate. The brewing screen shows it in g/s and plots it as you brew.",
         "how": "Start a brew to record the flow.",
         "note": ""
       },
       "ru": {
         "title": "Скорость потока",
-        "description": "Следите за потоком в г/с и на графике. Beanzen рассчитывает его по изменению веса.",
+        "description": "Beanzen рассчитывает поток по изменению веса. На экране заваривания видно значение в г/с и график.",
         "how": "Начните заваривание, чтобы записать поток.",
         "note": ""
       },
@@ -79,13 +79,13 @@
       "group": "brewing",
       "en": {
         "title": "Dose and tare",
-        "description": "Save your coffee dose and zero the scale before brewing.",
+        "description": "You can save your coffee dose and zero the scale before you brew.",
         "how": "Tap DOSE to weigh the coffee. Tap the dose in the header to enter it manually.",
         "note": "TARE works only on scales that support the command."
       },
       "ru": {
         "title": "Доза и тара",
-        "description": "Сохраните дозу кофе и обнулите весы перед завариванием.",
+        "description": "Перед завариванием можно обнулить весы и сохранить дозу кофе.",
         "how": "Нажмите DOSE, чтобы взвесить кофе. Для ручного ввода нажмите дозу в шапке.",
         "note": "Команда TARE работает только на весах с её поддержкой."
       },
@@ -100,13 +100,13 @@
       "group": "brewing",
       "en": {
         "title": "Brew ratio",
-        "description": "See the ratio between the coffee dose and measured weight. The final ratio stays with the brew.",
+        "description": "The brew ratio compares the coffee dose with the measured weight. The final ratio is saved with the brew.",
         "how": "Set a dose before brewing.",
         "note": "For filter coffee, the measured weight depends on where you place the brewer."
       },
       "ru": {
         "title": "Пропорция заваривания",
-        "description": "Следите за соотношением дозы кофе и измеренного веса. Итоговая пропорция сохраняется в записи.",
+        "description": "Пропорция показывает соотношение дозы кофе и измеренного веса. Итоговое значение остаётся в журнале.",
         "how": "Укажите дозу перед завариванием.",
         "note": "При приготовлении фильтра измеренный вес зависит от расположения оборудования."
       },
@@ -121,13 +121,13 @@
       "group": "brewing",
       "en": {
         "title": "Start, pause and continue",
-        "description": "Time your brew and save its duration.",
+        "description": "The timer tracks how long the brew takes. Its duration is saved in your journal.",
         "how": "START starts the timer. PAUSE pauses it. GO ON resumes it. FINISH ends the brew.",
         "note": "GaggiMate starts and ends its own shots."
       },
       "ru": {
         "title": "Старт, пауза и продолжение",
-        "description": "Измеряйте время заваривания и сохраняйте его в записи.",
+        "description": "Таймер показывает, сколько длится заваривание. Это время сохраняется в журнале.",
         "how": "START запускает таймер. PAUSE ставит на паузу. GO ON продолжает. FINISH завершает заваривание.",
         "note": "В режиме GaggiMate началом и концом шота управляет машина."
       },
@@ -142,13 +142,13 @@
       "group": "brewing",
       "en": {
         "title": "Weight and flow charts",
-        "description": "Watch weight and flow charts while brewing. Revisit them in saved records.",
+        "description": "The weight and flow charts update as you brew. You can revisit them in your journal.",
         "how": "Drag across a chart to inspect values and time.",
         "note": "GaggiMate records also include supported machine channels."
       },
       "ru": {
         "title": "Графики веса и потока",
-        "description": "Смотрите графики веса и потока во время заваривания. Возвращайтесь к ним в сохранённых записях.",
+        "description": "Вес и поток видны на графиках во время заваривания и в журнале после него.",
         "how": "Проведите пальцем по графику, чтобы посмотреть значения и время.",
         "note": "Записи GaggiMate также содержат доступные параметры машины."
       },
@@ -163,13 +163,13 @@
       "group": "brewing",
       "en": {
         "title": "Brew by recipe",
-        "description": "Follow timed steps and see how much water to add, with or without Bluetooth scales. With a scale connected, the charts compare your measurements with the recipe targets.",
+        "description": "Follow the recipe’s timing and pour amounts with or without Bluetooth scales. Connect a scale to see your readings alongside the recipe targets on the charts.",
         "how": "Open a recipe and tap Brew. To brew without a connected scale, turn on NO BT SCALE. Tap START when you’re ready.",
         "note": "In NO BT SCALE mode, the weight and flow on screen come from the recipe. When you’re done, tap PAUSE, then FINISH."
       },
       "ru": {
         "title": "Заваривание по рецепту",
-        "description": "Следите за временем шага и количеством воды, которое осталось влить. С Bluetooth-весами на графиках можно сравнить свои замеры с целями рецепта.",
+        "description": "Beanzen подсказывает, когда и сколько воды влить, даже без Bluetooth-весов. Если подключить весы, на графиках появятся ваши замеры рядом с целями рецепта.",
         "how": "Откройте рецепт и нажмите Brew. Для заваривания без подключённых весов включите NO BT SCALE. Когда будете готовы, нажмите START.",
         "note": "В режиме NO BT SCALE вес и поток на экране берутся из рецепта. Чтобы завершить заваривание, нажмите PAUSE, затем FINISH."
       },
@@ -206,13 +206,13 @@
       "group": "automatic",
       "en": {
         "title": "Automatic start",
-        "description": "Start the timer automatically when pouring begins.",
+        "description": "With AUTO START enabled, the timer starts when you begin pouring.",
         "how": "Enable AUTO START. Follow the preparation prompt on the screen.",
         "note": "Setup depends on the scale. Its own automatic timer mode may behave differently."
       },
       "ru": {
         "title": "Автозапуск",
-        "description": "Запускайте таймер автоматически с началом пролива.",
+        "description": "AUTO START запускает таймер с началом пролива.",
         "how": "Включите AUTO START. Следуйте подсказке на экране.",
         "note": "Подготовка зависит от весов. Автоматический режим самих весов может работать иначе."
       },
@@ -227,15 +227,15 @@
       "group": "automatic",
       "en": {
         "title": "Automatic stop on cup removal",
-        "description": "Pause the brew when you remove the cup. Charts end at the removal point.",
+        "description": "Beanzen pauses the timer when you lift the cup. The charts end at the moment you lift it.",
         "how": "Lift the cup after brewing.",
         "note": "Detection requires at least 20 g and negative weight for five seconds. It is disabled during HOLD. It does not stop the machine."
       },
       "ru": {
         "title": "Автостоп при снятии чашки",
-        "description": "Ставьте заваривание на паузу при снятии чашки. Графики заканчиваются в момент снятия.",
+        "description": "Когда вы снимаете чашку, Beanzen ставит таймер на паузу. Графики заканчиваются в момент снятия.",
         "how": "Снимите чашку после заваривания.",
-        "note": "Нужны показание не менее 20 г и отрицательный вес в течение пяти секунд. В режиме HOLD автостоп отключён. Машину он не останавливает."
+        "note": "Для автостопа нужны показание не менее 20 г и отрицательный вес в течение пяти секунд. В режиме HOLD автостоп отключён. Машину он не останавливает."
       },
       "sources": [
         "Sources/BeanZen/Helpers/RemovalWatch.swift",
@@ -248,13 +248,13 @@
       "group": "automatic",
       "en": {
         "title": "HOLD / LIVE",
-        "description": "Freeze the weight in the app before moving the cup or adding a lid. The held value is used in the ratio, charts and saved record.",
+        "description": "Use HOLD to keep the current scale reading while you move the cup or add a lid. Beanzen uses that weight for the ratio, charts and saved brew.",
         "how": "Tap HOLD while brewing. Tap LIVE to return to current readings.",
         "note": "HOLD is unavailable after cup removal and in GaggiMate mode. It does not freeze the scale’s display."
       },
       "ru": {
         "title": "HOLD / LIVE",
-        "description": "Зафиксируйте вес в приложении перед снятием чашки или добавлением крышки. Это значение используется в пропорции, графиках и сохранённой записи.",
+        "description": "Если нужно переставить чашку или добавить крышку, кнопка HOLD зафиксирует вес. Beanzen использует его в пропорции, на графиках и в записи.",
         "how": "Нажмите HOLD во время заваривания. Нажмите LIVE, чтобы вернуть текущие показания.",
         "note": "HOLD недоступен после снятия чашки и в режиме GaggiMate. Дисплей весов он не фиксирует."
       },
@@ -268,13 +268,13 @@
       "group": "automatic",
       "en": {
         "title": "Scale timer and physical buttons",
-        "description": "Control the scale timer from the app. On some models, scale buttons also control the app timer.",
+        "description": "Beanzen can control the scale timer. Buttons on some scales can control the app’s timer too.",
         "how": "Check the functions listed for your scale.",
         "note": "Start, pause, reset and resume depend on the model. Varia sends button events but accepts no timer commands."
       },
       "ru": {
         "title": "Таймер и кнопки весов",
-        "description": "Управляйте таймером весов из приложения. Кнопки некоторых весов также управляют таймером приложения.",
+        "description": "Beanzen может управлять таймером весов. У некоторых моделей кнопки на весах управляют и таймером приложения.",
         "how": "Проверьте функции своей модели в каталоге весов.",
         "note": "Старт, пауза, сброс и продолжение зависят от модели. Varia передаёт нажатия кнопок, но не принимает команды таймера."
       },
@@ -289,13 +289,13 @@
       "group": "journal",
       "en": {
         "title": "Saved brews and post-brew details",
-        "description": "Keep charts, dose, weight and time with coffee, equipment and tasting notes.",
+        "description": "A journal entry keeps the charts, dose, weight and duration together with your coffee, equipment and tasting notes.",
         "how": "Fill in the details after brewing. Open a saved brew to edit them later.",
         "note": "Very short or empty sessions may not be saved."
       },
       "ru": {
         "title": "История и детали заваривания",
-        "description": "Сохраняйте графики, дозу, вес и время вместе со сведениями о кофе, оборудовании и заметками о вкусе.",
+        "description": "В журнале вместе с графиками, дозой, весом и временем остаются сведения о кофе и оборудовании, а также заметки о вкусе.",
         "how": "Заполните детали после заваривания. Откройте сохранённую запись, чтобы изменить их позже.",
         "note": "Очень короткие и пустые сессии могут не сохраниться."
       },
@@ -310,13 +310,13 @@
       "group": "journal",
       "en": {
         "title": "Repeat a saved brew",
-        "description": "Use the recorded weight and flow of a previous brew as your targets.",
+        "description": "When you repeat a brew, its recorded weight and flow become the targets for the next one.",
         "how": "Open a brew in History and tap Repeat Brew. To follow a recipe again, open that recipe and tap Brew.",
         "note": ""
       },
       "ru": {
         "title": "Повтор заваривания",
-        "description": "Используйте записанные вес и поток прошлой заварки как цель для новой.",
+        "description": "Если хочется повторить заваривание, Beanzen возьмёт записанные вес и поток за ориентир для следующего.",
         "how": "Откройте запись в истории и нажмите Repeat Brew. Чтобы снова пройти рецепт, откройте его и нажмите Brew.",
         "note": ""
       },
@@ -332,14 +332,14 @@
       "group": "journal",
       "en": {
         "title": "Create a brew image",
-        "description": "Make a picture from your brew photo. Choose which coffee, equipment, water, tasting and brew details appear.",
-        "how": "Open the brew and tap Share image. Choose the sections. Tap Share to save or send the result.",
+        "description": "A brew photo can include details about the coffee, equipment and water, along with your tasting score and brew parameters.",
+        "how": "Open a brew with a photo and tap Share image. Pick the sections to include, then tap Share to save or send the image.",
         "note": "Add a cover photo to the brew before creating the image."
       },
       "ru": {
         "title": "Создание картинки заваривания",
-        "description": "Соберите картинку из фото заваривания. Выберите подписи о кофе, оборудовании, воде, вкусе и параметрах заваривания.",
-        "how": "Откройте заваривание и нажмите Share image. Выберите разделы. Нажмите Share, чтобы сохранить или отправить результат.",
+        "description": "К фото из записи можно добавить сведения о кофе, оборудовании и воде, оценку вкуса и параметры заваривания.",
+        "how": "В записи с фотографией нажмите Share image. Отметьте нужные разделы и нажмите Share, чтобы сохранить или отправить картинку.",
         "note": "Для создания картинки сначала добавьте фотографию к завариванию."
       },
       "sources": [
@@ -355,13 +355,13 @@
       "group": "journal",
       "en": {
         "title": "Search and filters",
-        "description": "Find records with search and the All, Brews, Coffee and Gear filters.",
+        "description": "Search your history or browse the Brews, Coffee, Recipes and Gear sections.",
         "how": "Swipe from the brewing screen to History. Choose a filter or open search.",
         "note": ""
       },
       "ru": {
         "title": "Поиск и фильтры",
-        "description": "Находите записи через поиск и фильтры All, Brews, Coffee и Gear.",
+        "description": "В истории есть поиск и разделы Brews, Coffee, Recipes и Gear.",
         "how": "Смахните с экрана заваривания в историю. Выберите фильтр или откройте поиск.",
         "note": ""
       },
@@ -376,13 +376,13 @@
       "group": "journal",
       "en": {
         "title": "Tasting notes and cupping scores",
-        "description": "Add tasting notes and a personal brew rating. Record cupping scores in SCA Q, SCA CVA or RRAF.",
+        "description": "A brew can have its own tasting notes and rating. For cupping, you can record SCA Q, SCA CVA or RRAF scores.",
         "how": "Open the tasting section of a brew or the score list of a coffee.",
         "note": "Each scoring system has its own scale. Coffee scores are separate from individual brew ratings."
       },
       "ru": {
         "title": "Вкусовые заметки и оценки каппинга",
-        "description": "Добавляйте вкусовые заметки и личную оценку заваривания. Записывайте баллы каппинга по SCA Q, SCA CVA или RRAF.",
+        "description": "К завариванию можно добавить заметки о вкусе и личную оценку. Для каппинга есть шкалы SCA Q, SCA CVA и RRAF.",
         "how": "Откройте раздел вкуса в заваривании или список оценок кофе.",
         "note": "У каждой системы своя шкала. Оценки кофе и отдельных завариваний хранятся раздельно."
       },
@@ -397,13 +397,13 @@
       "group": "journal",
       "en": {
         "title": "Photos for brews, coffee and gear",
-        "description": "Add up to 10 photos to a brew, coffee, grinder, brewer or water record.",
+        "description": "Each brew, coffee, grinder, brewer or water record can hold up to 10 photos.",
         "how": "Take or choose a photo. Crop it and pick a cover for the record.",
         "note": ""
       },
       "ru": {
         "title": "Фотографии завариваний, кофе и оборудования",
-        "description": "Добавляйте до 10 фотографий к завариванию, кофе, кофемолке, устройству приготовления или воде.",
+        "description": "К записи о заваривании, кофе, кофемолке, устройстве приготовления или воде можно добавить до 10 фото.",
         "how": "Сделайте снимок или выберите его из галереи. Обрежьте фото и назначьте обложку записи.",
         "note": ""
       },
@@ -418,13 +418,13 @@
       "group": "coffee-gear",
       "en": {
         "title": "Scan coffee and recipes",
-        "description": "Open coffee details or a recipe catalog from a supported roaster QR code. Beanzen can also read a bag label on your phone and suggest values for the coffee card.",
+        "description": "If your roaster publishes data for Beanzen, scan the QR code to open coffee details or a recipe catalog. Beanzen can also read the bag label on your phone and suggest details for the coffee card.",
         "how": "Tap the QR icon on the brewing screen. Point the camera at the QR code or the label. Review the result before using it.",
         "note": "A recipe catalog can open on its own when the roaster provides recipes for several coffees."
       },
       "ru": {
         "title": "Сканирование кофе и рецептов",
-        "description": "Откройте карточку кофе или каталог рецептов по QR-коду обжарщика. Beanzen также распознаёт текст этикетки на телефоне и предлагает, чем заполнить карточку.",
+        "description": "Если обжарщик опубликовал данные для Beanzen, по QR-коду можно открыть карточку кофе или каталог рецептов. Beanzen также читает этикетку прямо на телефоне и предлагает данные для карточки.",
         "how": "Нажмите значок QR на экране заваривания. Наведите камеру на код или этикетку и проверьте результат.",
         "note": "Каталог может открываться отдельно, когда обжарщик публикует рецепты для нескольких сортов кофе."
       },
@@ -439,13 +439,13 @@
       "group": "coffee-gear",
       "en": {
         "title": "Coffee and bags",
-        "description": "Record the roaster, origin and processing of your coffee. Keep bag details separately.",
+        "description": "The coffee card records the roaster, origin and processing. Details for each bag are kept separately.",
         "how": "Add a coffee in History. Select the coffee and bag for each brew.",
         "note": ""
       },
       "ru": {
         "title": "Кофе и пачки",
-        "description": "Записывайте обжарщика, происхождение и обработку кофе. Храните сведения о каждой пачке отдельно.",
+        "description": "В карточке кофе можно записать обжарщика, происхождение и обработку. У каждой пачки своя запись.",
         "how": "Добавьте кофе в истории. Выбирайте кофе и пачку для каждого заваривания.",
         "note": ""
       },
@@ -460,13 +460,13 @@
       "group": "coffee-gear",
       "en": {
         "title": "Grinders, burrs and grind settings",
-        "description": "Record your grinder, burrs and grind settings.",
+        "description": "The journal has room for your grinder, burrs and grind setting.",
         "how": "Add a grinder in Gear. Select it when editing a brew.",
         "note": "Grind settings from different grinders are not directly comparable."
       },
       "ru": {
         "title": "Кофемолки, жернова и помол",
-        "description": "Записывайте кофемолку, жернова и настройку помола.",
+        "description": "В журнале можно указать кофемолку, жернова и настройку помола.",
         "how": "Добавьте кофемолку в Gear. Выберите её в записи заваривания.",
         "note": "Значения помола у разных кофемолок нельзя сравнивать напрямую."
       },
@@ -481,13 +481,13 @@
       "group": "coffee-gear",
       "en": {
         "title": "Brewers and their parts",
-        "description": "Save your brewing device and its parts.",
+        "description": "A brewer has its own record, where you can also list the parts it uses.",
         "how": "Add a brewer in Gear. Select it for a brew.",
         "note": "Configure a GaggiMate connection in the brewer’s parts."
       },
       "ru": {
         "title": "Устройства приготовления и их части",
-        "description": "Сохраняйте устройство приготовления и его части.",
+        "description": "В журнале можно сохранить устройство приготовления и указать его комплектующие.",
         "how": "Добавьте устройство в Gear. Выберите его для заваривания.",
         "note": "Подключение GaggiMate настраивается в частях устройства."
       },
@@ -502,13 +502,13 @@
       "group": "coffee-gear",
       "en": {
         "title": "Water composition and calculations",
-        "description": "Record water composition, hardness, alkalinity and TDS. Beanzen calculates GH, KH and ionic TDS from the composition.",
+        "description": "A water record holds its composition, hardness, alkalinity and TDS. Beanzen can use the composition to calculate GH, KH and ionic TDS.",
         "how": "Add water in Gear. Enter its components. Review Calculated before choosing Use calculated.",
         "note": "Ionic TDS can differ from a meter reading. Check the calculation notes if the composition is incomplete."
       },
       "ru": {
         "title": "Состав воды и расчёты",
-        "description": "Записывайте состав воды, жёсткость, щёлочность и TDS. Beanzen рассчитывает GH, KH и ионный TDS по составу.",
+        "description": "В карточке воды хранятся её состав, жёсткость, щёлочность и TDS. По составу Beanzen может рассчитать GH, KH и ионный TDS.",
         "how": "Добавьте воду в Gear. Укажите компоненты. Проверьте Calculated перед выбором Use calculated.",
         "note": "Ионный TDS может отличаться от показания прибора. При неполном составе проверьте пояснения к расчёту."
       },
@@ -523,13 +523,13 @@
       "group": "coffee-gear",
       "en": {
         "title": "Beverage TDS and extraction yield",
-        "description": "Calculate extraction yield from beverage TDS, beverage weight and coffee dose.",
+        "description": "Beanzen uses the drink’s TDS and weight plus the coffee dose to calculate extraction yield.",
         "how": "Enter those values in the brew details.",
         "note": "Measure TDS with a refractometer. The phone and scale do not measure it."
       },
       "ru": {
         "title": "TDS напитка и выход экстракции",
-        "description": "Рассчитывайте выход экстракции по TDS напитка, его весу и дозе кофе.",
+        "description": "Для расчёта выхода экстракции Beanzen использует TDS и вес напитка, а также дозу кофе.",
         "how": "Введите эти значения в деталях заваривания.",
         "note": "Измерьте TDS рефрактометром. Телефон и весы его не измеряют."
       },
@@ -544,13 +544,13 @@
       "group": "connections",
       "en": {
         "title": "GaggiMate shot recording",
-        "description": "Record weight, pressure, temperature and flow from a GaggiMate machine. Compare measurements with targets on the charts.",
+        "description": "Beanzen records weight, pressure, temperature and flow from GaggiMate. The charts show the machine’s readings alongside the targets.",
         "how": "Add a GaggiMate part to the brewer. Enter its local address. Enable Use for brewing.",
         "note": "The machine controls the shot. Available channels depend on firmware. Use a trusted network for HTTP and WebSocket connections."
       },
       "ru": {
         "title": "Запись шотов GaggiMate",
-        "description": "Записывайте вес, давление, температуру и поток машины с GaggiMate. Сравнивайте измерения с целями на графиках.",
+        "description": "С GaggiMate Beanzen записывает вес, давление, температуру и поток. На графиках видны показания машины и цели.",
         "how": "Добавьте к устройству часть GaggiMate. Укажите её локальный адрес. Включите Use for brewing.",
         "note": "Шотом управляет машина. Доступные параметры зависят от прошивки. Используйте доверенную сеть для соединений HTTP и WebSocket."
       },
@@ -565,13 +565,13 @@
       "group": "connections",
       "en": {
         "title": "Import from Beanconqueror",
-        "description": "Import coffee, bags, equipment, water, brews, supported charts and photos.",
+        "description": "The Beanconqueror import brings across coffee, bags, equipment, water, brews, photos and supported charts.",
         "how": "Open History → + → Import from Beanconqueror. Select the export folder or ZIP.",
         "note": "Review the preview. Repeated imports can add records. Override replaces matching records."
       },
       "ru": {
         "title": "Импорт из Beanconqueror",
-        "description": "Переносите кофе, пачки, оборудование, воду, заваривания, доступные графики и фотографии.",
+        "description": "Из Beanconqueror можно перенести кофе, пачки, оборудование, воду, заваривания, фотографии и доступные графики.",
         "how": "Откройте History → + → Import from Beanconqueror. Выберите папку экспорта или ZIP.",
         "note": "Проверьте предварительный просмотр. Повторный импорт может добавлять записи. Override заменяет совпадающие записи."
       },

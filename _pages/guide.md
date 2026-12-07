@@ -11,7 +11,7 @@ permalink: /guide/
 
 ## 1. Scan a coffee bag {#scan}
 
-Tap the QR icon on the brewing screen and point the camera at the code or the label. A supported roaster page can provide a coffee card, recipes or both. If the page has no Beanzen details, point the camera at the label to have the app suggest values for the coffee card. Check the suggestions before saving.
+Tap the QR icon on the brewing screen. A QR code can open a coffee card, recipes or both if the roaster has published them for Beanzen. You can also scan the label directly. Try that if the bag has no QR code or the linked page has no Beanzen profile. Check the suggested coffee details before saving.
 
 [Try the example QR code]({{ '/roasters/examples/inline-profile/' | relative_url }}). If you roast coffee, see [how to publish your own recipes]({{ '/roasters/' | relative_url }}).
 
@@ -34,7 +34,7 @@ If the scale is not found, restart it and check permissions in your phone settin
 
 Place your brewing vessel on the scale. Tap **TARE**, or use the scale’s tare button if the app command is unavailable.
 
-Tap the dose in the header to enter the coffee weight. Use **DOSE** to weigh it instead. Beanzen uses the dose to calculate the brew ratio.
+To enter the coffee weight by hand, tap the dose at the top of the screen. To weigh it, tap **DOSE**. Beanzen uses the dose to calculate the brew ratio.
 
 Select your coffee, grinder, brewer and water. You can add these details later in History.
 
@@ -66,15 +66,15 @@ Open a recipe from a scan or from History and tap **Brew**. With your Bluetooth 
 2. With Bluetooth scales disconnected, turn on **NO BT SCALE** and tap **START**.
 3. Follow the timer and pour prompts. When you’re done, tap **PAUSE**, then **FINISH**.
 
-The weight and flow on screen come from the recipe. If you’re using a kitchen scale, use it to check how much you’ve poured. The journal saves the brew with its recipe.
+The weight and flow on screen come from the recipe. If you’re using a regular kitchen scale, check its reading against the recipe target. The journal entry keeps a link to the recipe.
 
 ## 5. Open your journal {#journal}
 
 Tap the list control or swipe from the brewing screen to History. Open a brew to view its charts or add notes, ratings and photos. Very short or empty sessions may not be saved.
 
-Use search or the **All**, **Brews**, **Coffee** and **Gear** filters to find records. The heading shows how many records match the current view. Each supported record holds up to 10 photos.
+History has **Brews**, **Coffee**, **Recipes** and **Gear** tabs. The heading shows how many records are in the open tab. If you search, it shows the number of matches. A brew, coffee, equipment or water record can hold up to 10 photos.
 
-To use a previous brew’s measurements as targets, open its record and tap **Repeat Brew**.
+To brew again using the same measurements as targets, open the previous brew and tap **Repeat Brew**.
 
 To calculate extraction yield, enter the dose, beverage weight and measured TDS. Measure TDS with a refractometer.
 
@@ -97,11 +97,11 @@ Review the import preview. Repeated imports can add records. **Override** replac
 ## 8. Create a brew image {#share-image}
 
 1. Open a saved brew with a cover photo.
-2. Tap **Share image** near the bottom of its details.
+2. Tap **Share image** at the bottom of the brew card.
 3. Choose the sections: **Coffee**, **Brewer**, **Grinder**, **Water**, **Tasting** or **Brew**.
 4. Tap **Share** to save the picture or send it through another app.
 
-The preview updates when you change a section. Sections without data are unavailable. Add the missing details in the brew record if you want to include them.
+The preview updates as you pick sections. If a section is empty, fill it in on the brew record before adding it to the image.
 
 Beanzen adds the selected details to your photo. The picture does not include measurement charts.
 
