@@ -14,6 +14,18 @@ en:
   coffee: Coffee
   recipes: Recipes
   catalog: Recipe catalog without a coffee record
+  preview:
+    title: Phone preview
+    catalog: Recipe catalog
+    back: Back to profile
+    noRecipes: No recipes in this profile.
+    photo: Coffee photo
+    bags: Bags
+    roastDate: Roast date
+    bagWeight: Bag weight
+    elevation: Elevation (m)
+    harvest: Harvest
+    grindSize: Grind size (µm)
   more: More errors are present.
   network: "The browser could not read this URL. The store may block CORS. Paste the page source or the JSON response to continue."
   linkedNetwork: "Found the profile link, but the browser could not read it. Open this link and paste its JSON response."
@@ -76,6 +88,18 @@ ru:
   coffee: Кофе
   recipes: Рецептов
   catalog: Каталог рецептов без объекта кофе
+  preview:
+    title: Превью на телефоне
+    catalog: Каталог рецептов
+    back: Назад к профилю
+    noRecipes: В этом профиле нет рецептов.
+    photo: Фото кофе
+    bags: Пачки
+    roastDate: Дата обжарки
+    bagWeight: Вес пачки
+    elevation: Высота (м)
+    harvest: Урожай
+    grindSize: Размер помола (мкм)
   more: Найдены и другие ошибки.
   network: "Браузер не смог прочитать URL. Возможно, магазин ограничил CORS. Вставьте исходный HTML или ответ JSON."
   linkedNetwork: "Ссылка на профиль найдена, но браузер не смог её прочитать. Откройте этот адрес и вставьте ответ JSON."

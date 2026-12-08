@@ -25,7 +25,16 @@
     </details>
     <div data-check-result class="profileCheckResult" role="status" aria-live="polite" aria-atomic="true"></div>
   </form>
+  <section class="profileCheckPreview" data-check-preview hidden>
+    <h3 id="profile-check-preview-title">{{ check.preview.title }}</h3>
+    <div class="profilePhone">
+      <div class="profilePhoneScreen" data-preview-screen role="region"
+           aria-labelledby="profile-check-preview-title" tabindex="0"></div>
+    </div>
+  </section>
   <noscript><p>{{ check.noScript }}</p></noscript>
 </div>
 <script id="profile-check-copy" type="application/json">{{ check | jsonify }}</script>
+<script id="profile-check-preview-copy" type="application/json">{{ site.data.roaster_builder[page.lang] | jsonify }}</script>
+<script id="profile-check-catalogs" type="application/json">{{ site.data.profile_catalogs[page.lang] | jsonify }}</script>
 <script type="module" src="{{ '/assets/js/profile-check.mjs' | relative_url }}"></script>

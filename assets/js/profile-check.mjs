@@ -1,4 +1,5 @@
 import validateSchema from "./brew-profile-0.5.validator.mjs";
+import { renderPhonePreview } from "./profile-preview.mjs";
 
 const relation = "https://beanzen.ru/rel/brew-profile";
 const profileID = "beanzen-brew-profile";
@@ -34,8 +35,15 @@ function publicURL(value, base) {
       || /(?:^|\.)(?:localhost|local|localdomain|lan|internal|home|corp|home\.arpa)$/.test(host)) {
     throw new CheckError("invalidURL");
   }
-  url.hash = "";
   return url;
+}
+
+function previewURL(value) {
+  try {
+    return publicURL(value);
+  } catch (error) {
+    if (!(error instanceof CheckError)) throw error;
+  }
 }
 
 function relations(value) {
@@ -58,7 +66,9 @@ function selectLink(links, base) {
     if (!relations(link.rel).includes(relation)) continue;
     if (!link.href) throw new CheckError("invalidURL");
     if (link.type !== undefined && mime(link.type) !== "application/json") throw new CheckError("type");
-    targets.add(publicURL(link.href, base).href);
+    const target = publicURL(link.href, base);
+    target.hash = "";
+    targets.add(target.href);
   }
   if (targets.size > 1) throw new CheckError("ambiguous");
   return targets.values().next().value;
@@ -253,9 +263,11 @@ function renderResult(output, copy, result, kind) {
   }
 }
 
-function mount(root, copy) {
+function mount(root, copy, previewCopy, catalogs) {
   const form = root.querySelector("form");
   const output = root.querySelector("[data-check-result]");
+  const preview = root.querySelector("[data-check-preview]");
+  const screen = preview.querySelector("[data-preview-screen]");
   const buttons = Array.from(form.querySelectorAll("button"));
   form.hidden = false;
   form.addEventListener("submit", async event => {
@@ -266,6 +278,8 @@ function mount(root, copy) {
     const signal = AbortSignal.timeout(10_000);
     buttons.forEach(button => { button.disabled = true; });
     output.textContent = copy.working;
+    preview.hidden = true;
+    screen.replaceChildren();
     try {
       let found;
       if (mode === "paste") {
@@ -274,7 +288,14 @@ function mount(root, copy) {
         const target = mode === "example" ? new URL(root.dataset.example, location.href) : publicURL(url);
         found = await loadPage(target, signal);
       }
-      renderResult(output, copy, inspectProfile(found.text), found.kind);
+      const result = inspectProfile(found.text);
+      renderResult(output, copy, result, found.kind);
+      if (!result.errors) {
+        renderPhonePreview(screen, result, {
+          copy: previewCopy, labels: copy.preview, catalogs, safeURL: previewURL, loadPhoto: mode !== "paste"
+        });
+        preview.hidden = false;
+      }
     } catch (error) {
       output.textContent = error instanceof CheckError
         ? [copy[error.message], error.detail].filter(Boolean).join(" ")
@@ -290,5 +311,6 @@ function mount(root, copy) {
 
 if (typeof document !== "undefined") {
   const root = document.querySelector("[data-profile-check]");
-  if (root) mount(root, JSON.parse(document.querySelector("#profile-check-copy").textContent));
+  const read = id => JSON.parse(document.getElementById(id).textContent);
+  if (root) mount(root, read("profile-check-copy"), read("profile-check-preview-copy"), read("profile-check-catalogs"));
 }

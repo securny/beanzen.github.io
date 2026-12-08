@@ -16,23 +16,38 @@ export function formatTime(value) {
 }
 
 function plan(recipe) {
-  const finish = Array.isArray(recipe.brewTime) ? recipe.brewTime[1] : recipe.brewTime;
+  const steps = [...recipe.steps].sort((a, b) => a.time - b.time);
+  const pointForm = steps.some(step => step.weight !== undefined);
+  let finish = Array.isArray(recipe.brewTime) ? recipe.brewTime[1] : recipe.brewTime ?? 0;
   const weight = [[0, 0]];
   const flow = [[0, 0]];
   let total = 0;
-  // The builder validates ordered, timed target weights before drawing a preview.
-  for (const step of recipe.steps) {
-    const next = step.target?.weight;
+  let lastEnd = 0;
+  for (const step of steps) {
+    finish = Math.max(finish, step.time + (step.duration ?? 0));
+    const next = pointForm ? step.weight : step.target?.weight;
     if (next === undefined) continue;
-    const end = step.time + step.duration;
-    const rate = (next - total) / step.duration;
-    weight.push([step.time, total], [end, next]);
-    flow.push([step.time, 0], [step.time, rate], [end, rate], [end, 0]);
+    const start = pointForm ? lastEnd : step.time;
+    const end = pointForm ? step.time : step.time + step.duration;
+    if (start < lastEnd || !Number.isFinite(end) || end < start || next < total
+        || !Number.isFinite(Math.fround(next))) return;
+    if (end === start) {
+      if (next !== total) return;
+    } else {
+      const rate = (next - total) / (end - start);
+      if (!Number.isFinite(Math.fround(rate))) return;
+      weight.push([start, total], [end, next]);
+      flow.push([start, 0], [start, rate], [end, rate], [end, 0]);
+    }
     total = next;
+    lastEnd = end;
   }
+  if (!(finish > 0 && finish <= 86400) || total <= 0) return;
+  // A different declared final weight does not establish the timing of that change.
+  if (recipe.finalWeight !== undefined && recipe.finalWeight !== total) return;
   weight.push([finish, total]);
   flow.push([finish, 0]);
-  return { weight, flow, finish, boundaries: [...new Set(recipe.steps.map(step => step.time))] };
+  return { weight, flow, finish, boundaries: [...new Set(steps.map(step => step.time))] };
 }
 
 function graph(points, finish, boundaries, { title, unit, height, intervals }) {
@@ -44,7 +59,8 @@ function graph(points, finish, boundaries, { title, unit, height, intervals }) {
   const peak = points.reduce((largest, point) => Math.max(largest, point[1]), 0);
   const rawStep = peak / intervals;
   const magnitude = 10 ** Math.floor(Math.log10(rawStep));
-  const tick = [1, 2, 2.5, 5, 10].find(n => n * magnitude >= rawStep) * magnitude;
+  const tick = ([1, 2, 2.5, 5, 10].find(n => n * magnitude >= rawStep) ?? 10) * magnitude;
+  if (!(tick > 0)) return;
   const maximum = tick * intervals;
   const x = time => left + time / finish * (right - left);
   const y = value => bottom - value / maximum * (bottom - top);
@@ -67,14 +83,17 @@ function graph(points, finish, boundaries, { title, unit, height, intervals }) {
 }
 
 export function showRecipeCharts(container, recipe, copy) {
-  container.hidden = !recipe;
-  if (!recipe) {
+  const series = recipe && plan(recipe);
+  if (!series) {
+    container.hidden = true;
     container.replaceChildren();
     return;
   }
-  const { weight, flow, finish, boundaries } = plan(recipe);
-  container.replaceChildren(
+  const { weight, flow, finish, boundaries } = series;
+  const charts = [
     graph(weight, finish, boundaries, { title: copy.weightChart, unit: copy.weightUnit, height: 190, intervals: 4 }),
     graph(flow, finish, boundaries, { title: copy.flowChart, unit: copy.flowUnit, height: 104, intervals: 3 })
-  );
+  ].filter(Boolean);
+  container.hidden = !charts.length;
+  container.replaceChildren(...charts);
 }
