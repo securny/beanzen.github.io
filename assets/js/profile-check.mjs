@@ -1,4 +1,4 @@
-import validateSchema from "./brew-profile-0.5.validator.mjs";
+import validateSchema from "./brew-profile-0.6.validator.mjs";
 import { renderPhonePreview } from "./profile-preview.mjs";
 
 const relation = "https://beanzen.ru/rel/brew-profile";
@@ -114,7 +114,7 @@ export function inspectProfile(text) {
     throw new CheckError("json");
   }
   if (!value || typeof value !== "object" || Array.isArray(value)) throw new CheckError("document");
-  if (value.schemaVersion !== "0.5") throw new CheckError("version");
+  if (value.schemaVersion !== "0.6") throw new CheckError("version");
   if (Object.hasOwn(value, "brews")) throw new CheckError("brews");
   if (Object.hasOwn(value, "gear")) throw new CheckError("gear");
   if (Object.hasOwn(value, "coffee") && Array.isArray(value.coffee) && value.coffee.length !== 1) {
@@ -136,8 +136,17 @@ export function inspectProfile(text) {
     }
   }
   for (let i = 0; i < recipes.length; i++) {
+    const recipe = recipes[i];
+    let hasTimedStep = false;
+    for (const [index, step] of recipe.steps.entries()) {
+      if (Object.hasOwn(step, "time")) {
+        hasTimedStep = true;
+      } else if (hasTimedStep || !step.action.trim()) {
+        throw new CheckError("preparation", "/recipes/" + i + "/steps/" + index);
+      }
+    }
     for (const field of ["brewTemperature", "brewTime"]) {
-      const range = recipes[i][field];
+      const range = recipe[field];
       if (Array.isArray(range) && range[0] > range[1]) throw new CheckError("range", "/recipes/" + i + "/" + field);
     }
   }

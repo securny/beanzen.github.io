@@ -1,0 +1,29 @@
+{
+  "schemaVersion": "0.6",
+  "recipes": [
+    {
+      "id": "019b0800-0000-7000-8000-000000000001",
+      "name": "The Real Sprometheus",
+      "method": "filter",
+      "dose": 15,
+      "brewTemperature": 90,
+      "brewTime": 195,
+      "brewer": { "type": "aeropress", "info": "Upright" },
+      "notes": "Fine grind.",
+      "author": {
+        "name": "The Real Sprometheus",
+        "url": "https://aeromatic.app/recipes/the-real-sprometheus-aeropress-recipe"
+      },
+      "steps": [
+        { "action": "attachFilter", "comment": "Fit a dry paper filter into the cap and attach it to the chamber." },
+        { "action": "addGrounds", "comment": "Add the ground coffee and gently shake the chamber to level the bed." },
+        { "time": 0, "duration": 10, "action": "pour", "target": { "weight": 100 } },
+        { "time": 10, "duration": 80, "action": "bloom", "target": { "weight": 100 } },
+        { "time": 90, "duration": 15, "action": "pour", "target": { "weight": 250 } },
+        { "time": 105, "duration": 15, "action": "stir", "comment": "Stir gently with a spoon in both directions." },
+        { "time": 120, "duration": 30, "action": "wait", "comment": "Fit the plunger, pull it back slightly to seal the chamber, and let the coffee steep." },
+        { "time": 150, "duration": 45, "action": "press", "comment": "Swirl the AeroPress and cup together, then press gently through the hiss." }
+      ]
+    }
+  ]
+}

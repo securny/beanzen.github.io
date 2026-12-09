@@ -43,7 +43,7 @@ en:
   inlineType: "Use one script with id beanzen-brew-profile and type application/json. Place the JSON inside the script."
   json: "The profile is not valid JSON. Check braces, quotes and trailing commas."
   document: The profile must be a JSON object.
-  version: Set schemaVersion to "0.5".
+  version: Set schemaVersion to "0.6".
   brews: Remove brews from the QR profile.
   gear: "Remove gear from the top level. Add brewer or grinder inside the recipe if needed."
   coffeeScope: "Send one coffee for a product page. For a recipes-only catalog, leave coffee out."
@@ -52,6 +52,7 @@ en:
   duplicateID: Each recipe must have its own UUIDv7.
   refs: "coffee[0].recipeIds must match the IDs of the recipes in this document, with no duplicates."
   range: "The lower value must come first in a range."
+  preparation: "A step without time needs an action and must come before the first timed step."
   schema: "The value fails JSON Schema."
   schemaRules:
     required: Required field is missing.
@@ -117,7 +118,7 @@ ru:
   inlineType: "Используйте один script с id beanzen-brew-profile и type application/json. Поместите JSON внутрь тега."
   json: "Ошибка синтаксиса JSON. Проверьте скобки, кавычки и запятые."
   document: Профиль должен быть объектом JSON.
-  version: Укажите schemaVersion со значением "0.5".
+  version: Укажите schemaVersion со значением "0.6".
   brews: Уберите поле brews из QR-профиля.
   gear: "Уберите gear из верхнего уровня. При необходимости добавьте brewer или grinder внутрь рецепта."
   coffeeScope: "Отправьте один кофе на странице товара. Для каталога рецептов опустите coffee."
@@ -126,6 +127,7 @@ ru:
   duplicateID: У каждого рецепта должен быть свой UUIDv7.
   refs: "Набор coffee[0].recipeIds должен совпадать с ID рецептов в документе. Уберите повторы."
   range: "Меньшее значение диапазона должно стоять первым."
+  preparation: "У шага без time должно быть действие action. Такой шаг должен идти до первого шага с time."
   schema: "Значение не соответствует JSON Schema."
   schemaRules:
     required: Отсутствует обязательное поле.

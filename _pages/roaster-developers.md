@@ -16,7 +16,7 @@ sections:
 ## Quick start
 {: #start}
 
-1. <a href="{{ '/assets/roasters/developer/quickstart.md' | relative_url }}" download>Download the IDE quick start</a> and open it in your project. It links to the <a href="{{ '/assets/roasters/developer/brew-profile-0.5.schema.json' | relative_url }}" download>full JSON Schema</a> and a <a href="{{ '/assets/roasters/developer/coffee-with-recipes.json' | relative_url }}" download>working coffee profile with two recipes</a>.
+1. <a href="{{ '/assets/roasters/developer/quickstart.md' | relative_url }}" download>Download the IDE quick start</a> and open it in your project. It links to the <a href="{{ '/assets/roasters/developer/brew-profile-0.6.schema.json' | relative_url }}" download>full JSON Schema</a> and a <a href="{{ '/assets/roasters/developer/coffee-with-recipes.json' | relative_url }}" download>working coffee profile with two recipes</a>.
 2. Map your product and recipe records to that JSON. Store one stable UUIDv7 per entity. Reuse the same IDs and profile URL when you update an existing coffee or recipe.
 3. On the page the QR already opens, add a discovery tag to the server-rendered HTML. Serve the JSON over public HTTPS with `Content-Type: application/json`.
 
@@ -41,7 +41,7 @@ QR URL: [URL]. Product or catalog: [name or ID].
 Approved recipes: [where to find them in the CMS or repository].
 
 Find the page template and data sources. Build a brew-profile
-0.5 document using the attached quick start, schema and example.
+0.6 document using the attached quick start, schema and example.
 For a product page, include one coffee and its linked recipes.
 For a recipes-only catalog, omit coffee.
 
@@ -62,7 +62,7 @@ Before publishing, [check the URL or JSON](#check), then scan the QR in Beanzen 
 
 | Field | Use |
 | --- | --- |
-| `schemaVersion` | Always `"0.5"`. |
+| `schemaVersion` | Always `"0.6"`. |
 | `coffee` | One coffee with `id` and `beans`. Add `name` and `roaster` so the user can identify it. Use `beans: []` if the origin is unknown. |
 | `recipes` and `coffee[0].recipeIds` | Every linked recipe in full. The list of IDs must match the recipe IDs exactly. If you have no recipes, omit both fields. |
 | `coffee[0].bags` | Optional. Include a single bag only when the QR identifies that bag and you know its details. |
@@ -72,6 +72,8 @@ Before publishing, [check the URL or JSON](#check), then scan the QR in Beanzen 
 For a **recipes-only catalog**, send `schemaVersion` and `recipes` and omit `coffee`. Use `recommendedFor` inside a recipe to describe suitable beans. The full schema is a reference for the IDE and the validator. Choose the fields your integration needs. <a href="{{ '/assets/roasters/developer/recipes-only.json' | relative_url }}" download>Download a catalog example</a>.
 
 Each recipe needs an `id` and `steps`. For guided brewing, include `name`, `method`, `dose`, `finalWeight` and `brewTime`. In steps with `target.weight`, `time` is the start in seconds. `target.weight` is the total weight the scale should show at the end of that step, in grams. For two pours of 50 g and 100 g, use targets of 50 and 150 g. Add `duration` when the recipe specifies how long a pour should take.
+
+To show an instruction before the timer starts, add a step with `action` and an optional `comment`. Omit `time` and put these steps at the beginning of `steps` in the order they should appear. Include at least one timed step. <a href="{{ '/assets/roasters/developer/recipe-with-preparation.json' | relative_url }}" download>Download a recipe with preparation steps</a>.
 
 ## Check an integration
 {: #check}

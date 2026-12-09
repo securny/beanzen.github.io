@@ -1,4 +1,4 @@
 ---
 layout: null
 ---
-{"schemaVersion":"0.5","recipes":{{ site.data.roaster_inline_example.recipes | jsonify }}}
+{"schemaVersion":"0.6","recipes":{{ site.data.roaster_inline_example.recipes | jsonify }}}

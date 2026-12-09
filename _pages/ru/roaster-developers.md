@@ -16,7 +16,7 @@ sections:
 ## Быстрый старт
 {: #start}
 
-1. <a href="{{ '/assets/roasters/developer/quickstart.ru.md' | relative_url }}" download>Скачайте инструкцию для IDE</a> и откройте её в проекте магазина. В ней есть <a href="{{ '/assets/roasters/developer/brew-profile-0.5.schema.json' | relative_url }}" download>полная JSON Schema</a> и <a href="{{ '/assets/roasters/developer/coffee-with-recipes.json' | relative_url }}" download>рабочий пример кофе с двумя рецептами</a>.
+1. <a href="{{ '/assets/roasters/developer/quickstart.ru.md' | relative_url }}" download>Скачайте инструкцию для IDE</a> и откройте её в проекте магазина. В ней есть <a href="{{ '/assets/roasters/developer/brew-profile-0.6.schema.json' | relative_url }}" download>полная JSON Schema</a> и <a href="{{ '/assets/roasters/developer/coffee-with-recipes.json' | relative_url }}" download>рабочий пример кофе с двумя рецептами</a>.
 2. Соберите JSON из карточки товара и связанных рецептов в вашем движке. Назначьте каждому кофе и рецепту постоянный UUIDv7. При редактировании сохраняйте прежние ID и адрес профиля.
 3. Добавьте тег в исходный HTML страницы, которую уже открывает QR. Отдавайте JSON по публичному HTTPS-адресу с `Content-Type: application/json`.
 
@@ -41,7 +41,7 @@ sections:
 Утверждённые рецепты: [где найти в CMS или репозитории].
 
 Найди шаблон страницы и источники данных. Собери профиль
-brew-profile 0.5 по приложенной инструкции, схеме и примеру.
+brew-profile 0.6 по приложенной инструкции, схеме и примеру.
 Для карточки передай один coffee и связанные recipes.
 Для каталога с рецептами опусти coffee.
 
@@ -62,7 +62,7 @@ brew-profile 0.5 по приложенной инструкции, схеме и
 
 | Поле | Что указать |
 | --- | --- |
-| `schemaVersion` | Всегда `"0.5"`. |
+| `schemaVersion` | Всегда `"0.6"`. |
 | `coffee` | Один кофе с `id` и `beans`. Добавьте `name` и `roaster`, чтобы покупатель узнал кофе. Если происхождение неизвестно, укажите `beans: []`. |
 | `recipes` и `coffee[0].recipeIds` | Полные рецепты и их точные ID. Если рецептов для этого товара нет, опустите оба поля. |
 | `coffee[0].bags` | Необязательно. Добавьте одну пачку, если QR относится именно к ней и её данные известны. |
@@ -72,6 +72,8 @@ brew-profile 0.5 по приложенной инструкции, схеме и
 Для **каталога только с рецептами** достаточно `schemaVersion` и `recipes`. Поле `coffee` опустите. Подходящее зерно можно описать в `recommendedFor` внутри рецепта. Полная схема нужна редактору и валидатору как справочник. В JSON магазина остаются поля вашего сценария. <a href="{{ '/assets/roasters/developer/recipes-only.json' | relative_url }}" download>Скачать пример каталога</a>.
 
 У каждого рецепта нужны `id` и `steps`. Для заваривания по рецепту добавьте `name`, `method`, `dose`, `finalWeight` и `brewTime`. В шагах с `target.weight` поле `time` — время начала в секундах, `target.weight` — общее показание весов в граммах к концу шага. Для двух вливаний на 50 и 100 г цели будут 50 и 150 г. Укажите `duration`, если в рецепте задано время вливания.
+
+В схеме 0.6 инструкции до запуска таймера задаются шагами с `action` и необязательным `comment`. Опустите `time` и поставьте эти шаги в начало `steps` в порядке выполнения. У рецепта должен быть хотя бы один шаг с `time`. <a href="{{ '/assets/roasters/developer/recipe-with-preparation.json' | relative_url }}" download>Скачать рецепт с шагами подготовки</a>.
 
 ## Проверить интеграцию
 {: #check}

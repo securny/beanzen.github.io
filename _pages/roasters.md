@@ -53,12 +53,12 @@ Open the example on a computer and scan its QR with Beanzen. The app should show
 
 ## Write the embedded block by hand
 
-The builder uses `brew-profile 0.5`, a JSON format for coffee details and recipes. If you prepare the profile by hand, put it in one block in the source HTML of the coffee page.
+The builder uses `brew-profile 0.6`, a JSON format for coffee details and recipes. If you prepare the profile by hand, put it in one block in the source HTML of the coffee page.
 
 ~~~html
 <script id="beanzen-brew-profile" type="application/json">
 {
-  "schemaVersion": "0.5",
+  "schemaVersion": "0.6",
   "coffee": [{
     "id": "019a55b0-0000-7000-8000-000000000001",
     "roaster": "Example Roaster",

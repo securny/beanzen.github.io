@@ -135,7 +135,7 @@ export function buildProfile(coffeeRow, origins, recipeRows) {
     beans: origins.map(originProfile),
     recipeIds: recipes.length ? recipes.map(recipe => recipe.id) : undefined
   });
-  return compact({ schemaVersion: "0.5", coffee: [coffee], recipes: recipes.length ? recipes : undefined });
+  return compact({ schemaVersion: "0.6", coffee: [coffee], recipes: recipes.length ? recipes : undefined });
 }
 
 export function htmlBlock(profile) {

@@ -2,12 +2,13 @@
 
 Возьмите адрес, который уже открывает QR на пачке. Формируйте профиль из карточки товара и связанных рецептов в шаблоне магазина или отдельном JSON-ответе.
 
-- Схема: https://beanzen.ru/assets/roasters/developer/brew-profile-0.5.schema.json
+- Схема: https://beanzen.ru/assets/roasters/developer/brew-profile-0.6.schema.json
+- Рецепт с шагами подготовки: https://beanzen.ru/assets/roasters/developer/recipe-with-preparation.json
 - Рабочий пример: https://beanzen.ru/assets/roasters/developer/coffee-with-recipes.json
 - Проверка в браузере: https://beanzen.ru/ru/roasters/developers/#check
 - Задание для ИИ-агента — https://beanzen.ru/ru/roasters/developers/#agent
 
-Отдавайте полный профиль по HTTPS как JSON в UTF-8. Подключите схему к файлу в редакторе. В самом документе укажите `schemaVersion: "0.5"`, один кофе с `beans` и связанные рецепты. Храните постоянные UUIDv7 в базе магазина. Набор `coffee[0].recipeIds` должен точно совпадать с ID рецептов в документе. Если для товара рецептов нет, опустите `recipes` и `recipeIds`. Для каталога только с рецептами опустите `coffee`.
+Отдавайте полный профиль по HTTPS как JSON в UTF-8. Подключите схему к файлу в редакторе. В самом документе укажите `schemaVersion: "0.6"`, один кофе с `beans` и связанные рецепты. Храните постоянные UUIDv7 в базе магазина. Набор `coffee[0].recipeIds` должен точно совпадать с ID рецептов в документе. Если для товара рецептов нет, опустите `recipes` и `recipeIds`. Для каталога только с рецептами опустите `coffee`.
 
 Поля `brews` и `gear` для QR-профиля опустите. Кофеварку, кофемолку и воду можно указать внутри рецепта как `brewer`, `grinder` и `water`. Единицы — граммы, секунды и °C. `target.weight` — накопленный вес на весах к концу шага.
 

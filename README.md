@@ -106,7 +106,7 @@ Primary screenshot acceptance and the correction of the missing flow chart are d
 ## Roaster integration examples
 
 The English `/roasters/` and Russian `/ru/roasters/` pages explain the inline
-brew-profile 0.5 contract. The linked `/roasters/examples/inline-profile/` page
+brew-profile 0.6 contract. The linked `/roasters/examples/inline-profile/` page
 and its Russian equivalent are synthetic, noindex scanner fixtures. Their single
 source is `_data/roaster_inline_example.json`: one coffee, one bag and two linked
 recipes. `_includes/roaster-inline-profile.html` serializes this data into one

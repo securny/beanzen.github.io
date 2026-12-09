@@ -53,12 +53,12 @@ Link: <https://your-roastery.example/profiles/coffee.json>; rel="https://beanzen
 
 ## Как подготовить встроенный блок вручную
 
-Конструктор использует `brew-profile 0.5`, формат JSON для сведений о кофе и рецептах. Если готовите профиль вручную, вставьте его в один блок в исходном HTML страницы кофе.
+Конструктор использует `brew-profile 0.6`, формат JSON для сведений о кофе и рецептах. Если готовите профиль вручную, вставьте его в один блок в исходном HTML страницы кофе.
 
 ~~~html
 <script id="beanzen-brew-profile" type="application/json">
 {
-  "schemaVersion": "0.5",
+  "schemaVersion": "0.6",
   "coffee": [{
     "id": "019a55b0-0000-7000-8000-000000000001",
     "roaster": "Example Roaster",

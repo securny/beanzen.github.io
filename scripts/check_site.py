@@ -149,7 +149,8 @@ def main():
             if route == "roasters/developers/":
                 check({"start", "agent", "fields", "check", "profile-check-form", "profile-check-copy"} <= document.ids,
                       f"{relative}: missing developer guide or checker elements")
-                for target in ("brew-profile-0.5.schema.json", "coffee-with-recipes.json", "recipes-only.json",
+                for target in ("brew-profile-0.6.schema.json", "coffee-with-recipes.json", "recipes-only.json",
+                               "recipe-with-preparation.json",
                                "quickstart.ru.md" if lang == "ru" else "quickstart.md"):
                     check(f"{base}/assets/roasters/developer/{target}" in document.links,
                           f"{relative}: missing developer download {target}")
@@ -243,14 +244,16 @@ def main():
     developer = root / "assets/roasters/developer"
     published_profile = developer / "coffee-with-recipes.json"
     published_catalog = developer / "recipes-only.json"
-    published_schema = developer / "brew-profile-0.5.schema.json"
-    published_validator = root / "assets/js/brew-profile-0.5.validator.mjs"
-    check(all(path.is_file() for path in (published_profile, published_catalog, published_schema, published_validator)),
+    published_preparation = developer / "recipe-with-preparation.json"
+    published_schema = developer / "brew-profile-0.6.schema.json"
+    published_validator = root / "assets/js/brew-profile-0.6.validator.mjs"
+    check(all(path.is_file() for path in (published_profile, published_catalog, published_preparation,
+                                          published_schema, published_validator)),
           "Missing developer profile, schema or validator")
     if published_profile.is_file() and published_catalog.is_file():
         demo = json.loads((source / "_data/roaster_inline_example.json").read_text())
         check(json.loads(published_profile.read_text()) == demo, "The developer profile must match the inline demo")
-        check(json.loads(published_catalog.read_text()) == {"schemaVersion": "0.5", "recipes": demo["recipes"]},
+        check(json.loads(published_catalog.read_text()) == {"schemaVersion": "0.6", "recipes": demo["recipes"]},
               "The catalog download must contain only the demo recipes")
     if published_schema.is_file() and published_validator.is_file():
         digest = hashlib.sha256(published_schema.read_bytes()).hexdigest()
