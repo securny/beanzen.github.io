@@ -1,1 +1,5 @@
-<script id="beanzen-brew-profile" type="application/json">{{ site.data.roaster_inline_example | jsonify | replace: '<', '\u003c' }}</script>
+{%- assign demo = site.data.roaster_inline_example -%}
+{%- capture scan_profile -%}
+{"schemaVersion":"0.5","coffee":{{ demo.coffee | jsonify }},"recipes":{{ demo.recipes | jsonify }}}
+{%- endcapture -%}
+<script id="beanzen-brew-profile" type="application/json">{{ scan_profile | replace: '<', '\u003c' }}</script>

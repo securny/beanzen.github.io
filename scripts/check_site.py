@@ -250,11 +250,19 @@ def main():
     check(all(path.is_file() for path in (published_profile, published_catalog, published_preparation,
                                           published_schema, published_validator)),
           "Missing developer profile, schema or validator")
+    demo = json.loads((source / "_data/roaster_inline_example.json").read_text())
     if published_profile.is_file() and published_catalog.is_file():
-        demo = json.loads((source / "_data/roaster_inline_example.json").read_text())
-        check(json.loads(published_profile.read_text()) == demo, "The developer profile must match the inline demo")
+        check(json.loads(published_profile.read_text()) == demo, "The developer profile must match the demo data at version 0.6")
         check(json.loads(published_catalog.read_text()) == {"schemaVersion": "0.6", "recipes": demo["recipes"]},
               "The catalog download must contain only the demo recipes")
+    for locale in locales:
+        relative = f"{locale['prefix']}/roasters/examples/inline-profile/index.html".lstrip("/")
+        check(relative in documents, f"Missing scanner example: {relative}")
+        if relative in documents:
+            blocks = re.findall(r'<script id="beanzen-brew-profile" type="application/json">(.*?)</script>',
+                                (root / relative).read_text(), re.S)
+            check(len(blocks) == 1 and json.loads(blocks[0]) == {**demo, "schemaVersion": "0.5"},
+                  f"{relative}: expected one brew-profile 0.5 block with the demo data")
     if published_schema.is_file() and published_validator.is_file():
         digest = hashlib.sha256(published_schema.read_bytes()).hexdigest()
         check(f"Schema SHA-256: {digest}" in published_validator.read_text(),

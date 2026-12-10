@@ -110,17 +110,17 @@ brew-profile 0.6 contract. The linked `/roasters/examples/inline-profile/` page
 and its Russian equivalent are synthetic, noindex scanner fixtures. Their single
 source is `_data/roaster_inline_example.json`: one coffee, one bag and two linked
 recipes. `_includes/roaster-inline-profile.html` serializes this data into one
-non-executable `application/json` script in the initial HTML. No JSON endpoint,
-JavaScript fetch or new backend is used.
+non-executable `application/json` script in the initial HTML. The QR demo serves
+0.5 for Beanzen 26.12.07. The developer downloads use 0.6.
 
 `assets/roasters/inline-profile-qr.png` was generated locally for the exact URL
 `https://beanzen.ru/roasters/examples/inline-profile/`, with error correction M and
 a four-module quiet zone. Changing that URL requires regenerating the QR.
 
-Check the generated HTML before deployment: one profile block, JSON equal to the
-source fixture, complete coffee-to-recipe references, and a size below the app's
-256 KiB HTML limit. Coffee, bag and recipe steps are demo data. Equipment and water
-examples use published Tasty Coffee recommendations.
+Check the generated HTML before deployment for one 0.5 profile block, matching
+coffee and recipes, complete recipe references, and a size below the app's 256 KiB
+HTML limit. Coffee, bag and recipe steps are demo data. Equipment and water examples
+use published Tasty Coffee recommendations.
 
 - Demo V60 uses the grinder and the recipe-specific TDS from Tasty Coffee recipe 77937.
   [Brazil Iguazu recipes](https://shop.tastycoffee.ru/coffee/braziliya-sul-de-minas?tab=recipes)
