@@ -109,7 +109,20 @@ def main():
               f"{relative}: expected one analytics consent module")
         check("mc.yandex.ru/" not in text, f"{relative}: Metrica must load through consent only")
 
-    required = ("", "features/", "scales/", "guide/", "support/", "privacy/", "delete-data/", "terms/", "roasters/", "roasters/profile-builder/", "roasters/developers/", "developers/")
+    required = ("", "features/", "scales/", "guide/", "support/", "translations/", "privacy/", "delete-data/", "terms/", "roasters/", "roasters/profile-builder/", "roasters/developers/", "developers/")
+    translation_asset = "assets/translations/catalog.json"
+    translation_path = root / translation_asset
+    check(translation_path.is_file(), "Missing application translation snapshot")
+    if translation_path.is_file():
+        translation_catalog = json.loads(translation_path.read_text(encoding="utf-8"))
+        groups = set(translation_catalog["screens"])
+        rows = translation_catalog["entries"]
+        keys = {(row["catalog"], row["key"]) for row in rows}
+        check(len(rows) == len(keys) and bool(rows), "Translation snapshot has missing or duplicate keys")
+        for row in rows:
+            check(bool(row["screens"]) and set(row["screens"]) <= groups
+                  and translation_catalog["sourceLanguage"] in row["texts"],
+                  f"Translation snapshot is missing context or source text for {row['key']}")
     expected_sitemap = {}
     seen_titles, seen_descriptions = set(), set()
     for locale in locales:
@@ -139,7 +152,7 @@ def main():
             audience_routes = ("", "roasters/", "developers/")
             active_audience = route if route in audience_routes else None
             app_resources = ("features/", "scales/", "guide/", "support/")
-            if route in app_resources:
+            if route in app_resources or route == "translations/":
                 active_audience = ""
             elif route.startswith("roasters/"):
                 active_audience = "roasters/"
@@ -157,6 +170,15 @@ def main():
                   f"{relative}: incorrect app resources navigation")
             check((f"{base}/{prefix}support/", None) in document.nav_links.get("footerLinks", []),
                   f"{relative}: missing direct support link")
+            check((f"{base}/{prefix}translations/", None) in document.nav_links.get("footerLinks", []),
+                  f"{relative}: missing localized translation link")
+            if route == "translations/":
+                check({"translation-copy", "translation-language", "translation-screen", "translation-search",
+                       "translation-results", "translation-draft-title", "translation-proposal"} <= document.ids,
+                      f"{relative}: missing translation controls")
+                check(f"{base}/assets/js/translations.mjs" in document.links
+                      and f'data-src="{base}/{translation_asset}"' in text,
+                      f"{relative}: missing translation script or snapshot")
             if route == "developers/":
                 check({"format", "converter", "sources", "profile-converter-form", "profile-converter-copy"}
                       <= document.ids, f"{relative}: missing developer guide or profile converter")

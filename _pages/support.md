@@ -31,6 +31,8 @@ sections:
 
 Describe the problem and how to reproduce it. Include your Beanzen version, OS version, equipment model and firmware. Attach a screenshot if it helps.
 
+Found a phrase you’d translate differently? [Help translate Beanzen]({{ prefix | append: '/translations/' | relative_url }}).
+
 Remove personal information from logs. Never send passwords, verification codes or Xiaomi tokens. Read the [Privacy Policy]({{ prefix | append: '/privacy/' | relative_url }}) for how we handle support messages.
 
 ## Connect a Bluetooth scale {#scales}

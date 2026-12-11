@@ -1,0 +1,98 @@
+en:
+  email: Email us
+  noScript: You can suggest a translation by email.
+  unavailable: The string catalog could not be loaded. You can still send a suggestion by email.
+  loading: Loading the string catalog…
+  language: Language to improve
+  otherLanguage: Another language
+  languageName: Language name
+  screen: Screen
+  allScreens: All screens
+  search: Find a string
+  searchPlaceholder: English text or translation
+  snapshot: Catalog updated on
+  count: "Strings found: {count}"
+  none: No matching strings. Try a shorter search or choose a different screen.
+  more: Show more strings
+  original: English text
+  current: Current translation
+  noTranslation: No translation yet
+  usedIn: Also used on
+  suggest: Suggest a change
+  draftTitle: Your suggestion
+  selectedLanguage: Language
+  selectedScreen: Screen
+  pluralForm: Plural form
+  proposal: Suggested text
+  proposalRequired: Enter the suggested text.
+  placeholders: Keep placeholders such as %lld or %@ so the app can fill in numbers or names.
+  notes: Comment (optional)
+  version: Your Beanzen version (optional)
+  openEmail: Open email draft
+  copyEmail: Copy email text
+  copied: Email text copied.
+  copyHelp: Select and copy the email text below.
+  preview: Email text
+  emailHint: Review the draft and send it from your email app.
+  screens:
+    brew: Brewing
+    recipes: Recipes
+    history: Brewing journal
+    coffee: Coffee details
+    scanner: Coffee scanner
+    gear: Equipment and water
+    connections: Scales and coffee machines
+    sharing: Sharing a brew
+    import: Import and files
+    accessibility: Accessibility
+    permissions: iOS permissions
+    other: Other interface text
+ru:
+  email: Написать нам
+  noScript: Предложение по переводу можно отправить по почте.
+  unavailable: Не удалось загрузить каталог строк. Предложение можно отправить по почте.
+  loading: Загружаем каталог строк…
+  language: Язык перевода
+  otherLanguage: Другой язык
+  languageName: Название языка
+  screen: Экран
+  allScreens: Все экраны
+  search: Найти строку
+  searchPlaceholder: Английский текст или перевод
+  snapshot: Каталог от
+  count: "Найдено строк: {count}"
+  none: Строки не найдены. Попробуйте сократить запрос или выберите другой экран.
+  more: Показать ещё строки
+  original: Английский текст
+  current: Текущий перевод
+  noTranslation: Перевода пока нет
+  usedIn: Также встречается
+  suggest: Предложить правку
+  draftTitle: Ваше предложение
+  selectedLanguage: Язык
+  selectedScreen: Экран
+  pluralForm: Форма множественного числа
+  proposal: Предлагаемый текст
+  proposalRequired: Введите предлагаемый текст.
+  placeholders: Сохраните подстановки вроде %lld и %@. Вместо них приложение показывает числа или названия.
+  notes: Комментарий (необязательно)
+  version: Ваша версия Beanzen (необязательно)
+  openEmail: Открыть готовое письмо
+  copyEmail: Скопировать текст письма
+  copied: Текст письма скопирован.
+  copyHelp: Выделите и скопируйте текст письма ниже.
+  preview: Текст письма
+  emailHint: Проверьте черновик и отправьте его из почтового приложения.
+  screens:
+    brew: Заваривание
+    recipes: Рецепты
+    history: Журнал завариваний
+    coffee: Карточка кофе
+    scanner: Сканер кофе
+    gear: Оборудование и вода
+    connections: Весы и кофемашины
+    sharing: Публикация заваривания
+    import: Импорт и файлы
+    accessibility: Универсальный доступ
+    permissions: Разрешения iOS
+    other: Другие строки интерфейса

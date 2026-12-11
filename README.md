@@ -84,6 +84,8 @@ The Android action uses `android_download_link`, currently the public GitHub Rel
 
 English is the default and `x-default` language. There are no automatic language redirects. Privacy, support and deletion pages remain directly addressable.
 
+The public translation page reads a static snapshot of the app interface. After changing the app string catalog, run `python3 scripts/update_translation_catalog.py ../BeanZen --date YYYY-MM-DD` from the website repository and review the generated asset. The email draft identifies the snapshot and the original catalog key.
+
 ## Privacy content maintenance
 
 The owner confirmed developer Dmitry Berezkin (individual hobby creator, Russia), Gmail for hello@beanzen.ru, a general audience, local storage and no Beanzen accounts, servers, analytics, advertising or subscriptions. The policy also documents optional Xiaomi authentication, local GaggiMate HTTP/WebSocket traffic, protected scale tokens, photos, imports, user-initiated image sharing, operating-system backups, support email and GitHub Pages hosting. Both translations include conditional regional rights, developer-held support data legal bases, international processing, security, retention and deletion. Source coverage and remaining release duties are documented in `docs/privacy-review.md`.

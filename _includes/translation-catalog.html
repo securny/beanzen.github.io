@@ -1,0 +1,67 @@
+{% assign copy = site.data.translations[page.lang] %}
+<div class="translationCatalog" data-translation-catalog
+     data-src="{{ '/assets/translations/catalog.json' | relative_url }}" data-email="{{ site.email_address | escape }}">
+  <p data-catalog-status role="status" hidden></p>
+  <p data-catalog-fallback hidden><a href="mailto:{{ site.email_address }}">{{ copy.email }}</a></p>
+  <noscript><p>{{ copy.noScript }} <a href="mailto:{{ site.email_address }}">{{ copy.email }}</a></p></noscript>
+  <div data-catalog-content hidden>
+    <div class="translationFilters">
+      <div class="profileField">
+        <label for="translation-language">{{ copy.language }}</label>
+        <select id="translation-language"></select>
+      </div>
+      <div class="profileField" data-custom-language hidden>
+        <label for="translation-language-name">{{ copy.languageName }}</label>
+        <input id="translation-language-name" maxlength="64">
+      </div>
+      <div class="profileField">
+        <label for="translation-screen">{{ copy.screen }}</label>
+        <select id="translation-screen"></select>
+      </div>
+      <div class="profileField">
+        <label for="translation-search">{{ copy.search }}</label>
+        <input id="translation-search" type="search" placeholder="{{ copy.searchPlaceholder | escape }}" autocomplete="off" aria-controls="translation-results">
+      </div>
+    </div>
+    <p class="translationMeta">{{ copy.snapshot }} <time data-catalog-date></time></p>
+    <section class="translationDraft contactBlock" aria-labelledby="translation-draft-title" hidden>
+      <h2 id="translation-draft-title" tabindex="-1">{{ copy.draftTitle }}</h2>
+      <p class="translationMeta" data-draft-context></p>
+      <div data-draft-string></div>
+      <form data-translation-draft>
+        <div class="profileField" data-plural-field hidden>
+          <label for="translation-plural">{{ copy.pluralForm }}</label>
+          <select id="translation-plural"></select>
+        </div>
+        <div class="profileField">
+          <label for="translation-proposal">{{ copy.proposal }}</label>
+          <textarea id="translation-proposal" rows="3" maxlength="1200" dir="auto" required></textarea>
+        </div>
+        <p data-placeholder-note class="translationMeta" hidden>{{ copy.placeholders }}</p>
+        <div class="profileField">
+          <label for="translation-notes">{{ copy.notes }}</label>
+          <textarea id="translation-notes" rows="2" maxlength="500" dir="auto"></textarea>
+        </div>
+        <div class="profileField">
+          <label for="translation-version">{{ copy.version }}</label>
+          <input id="translation-version" maxlength="40">
+        </div>
+        <div class="profileCheckActions">
+          <button type="submit" class="profilePrimary">{{ copy.openEmail }}</button>
+          <button type="button" class="profileTextButton" data-copy-draft>{{ copy.copyEmail }}</button>
+        </div>
+        <p class="translationMeta">{{ copy.emailHint }}</p>
+        <p role="status" data-draft-status hidden></p>
+        <div class="profileField" data-draft-preview hidden>
+          <label for="translation-email-text">{{ copy.preview }}</label>
+          <textarea id="translation-email-text" rows="8" readonly></textarea>
+        </div>
+      </form>
+    </section>
+    <p class="translationMeta" role="status" data-results-status></p>
+    <div id="translation-results"></div>
+    <button class="profileTextButton" type="button" data-more-strings hidden>{{ copy.more }}</button>
+  </div>
+</div>
+<script type="application/json" id="translation-copy">{{ copy | jsonify }}</script>
+<script type="module" src="{{ '/assets/js/translations.mjs' | relative_url }}"></script>

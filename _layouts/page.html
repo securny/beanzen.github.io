@@ -1,13 +1,14 @@
 {% assign language = page.lang | default: 'en' %}{% assign t = site.data.locales[language] %}{% assign locale = site.data.languages | where: 'code', language | first %}{% assign prefix = locale.prefix | default: '' %}
 {% assign app_sections = 'features,scales,guide,support' | split: ',' %}
 {% assign app_section = false %}{% if app_sections contains page.key %}{% assign app_section = true %}{% endif %}
+{% assign app_audience = app_section %}{% if page.key == 'translations' %}{% assign app_audience = true %}{% endif %}
 <!doctype html>
 <html lang="{{ language }}">
 {% include head.html %}
 <body class="subPageBody">
   <a class="skipLink" href="#main">{{ t.skip }}</a>
   <div class="headerBackground subPageHeaderBackground"><div class="container subPageContainer">
-    {% include header.html app_section=app_section %}
+    {% include header.html app_section=app_audience %}
     <main class="page markdown-body{% if page.wide %} widePage{% endif %}" id="main" tabindex="-1">
       {% if app_section %}{% include app-resources.html %}{% endif %}
       <h1>{{ page.title }}</h1>
