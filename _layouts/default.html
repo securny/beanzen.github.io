@@ -13,14 +13,16 @@
         <div class="appDescriptionContainer">
           <p class="appDescription">{{ t.tagline }}</p>
           <p class="appDetail">{{ t.recipe_intro }}<sup><a href="#roaster-recipes-note" role="doc-noteref" aria-label="{{ t.recipe_note_label }}">1</a></sup>. {{ t.description }}</p>
-          <p class="recipeNote" id="roaster-recipes-note" role="doc-footnote"><sup aria-hidden="true">1</sup> {{ t.recipe_note }} <a href="{{ prefix | append: '/roasters/' | relative_url }}">{{ t.roaster_instructions }}</a></p>
+          <p class="recipeNote" id="roaster-recipes-note" role="doc-footnote"><sup aria-hidden="true">1</sup> {{ t.recipe_note }}</p>
         </div>
         <div class="downloadButtonsContainer">
           {% if site.appstore_link != '' %}<a class="appStoreLink" href="{{ site.appstore_link }}"><img class="appStore" src="{{ '/assets/appstore.png' | relative_url }}" alt="{{ t.app_store }}" width="224" height="75"></a>{% endif %}
           {% if site.playstore_link != '' %}<a class="playStoreLink" href="{{ site.playstore_link }}"><img class="playStore" src="{{ '/assets/playstore.png' | relative_url }}" alt="{{ t.google_play }}" width="253" height="75"></a>{% endif %}
           <a class="primaryButton" href="{{ site.android_download_link }}">{{ t.download_android }} {% include icon.html name='arrow' %}</a>
           <a class="secondaryButton" href="#brew-workflow">{{ t.explore }}</a>
-        </div><p class="privacyNote">{{ t.hero_note }}</p>
+        </div>
+        {% include app-resources.html %}
+        <p class="privacyNote">{{ t.hero_note }}</p>
       </div>
       <figure class="iphonePreview">{% include screencontent.html %}</figure>
     </main>

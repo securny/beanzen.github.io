@@ -1,8 +1,8 @@
 en:
-  examplePath: /roasters/examples/inline-profile/
+  examplePath: /assets/roasters/developer/coffee-with-recipes.json
   url: HTTPS page or JSON URL
   checkUrl: Check URL
-  checkExample: Check the example
+  checkExample: Check the JSON example
   paste: Paste HTML or JSON
   source: Page source or JSON
   header: HTTP Link header (optional)
@@ -74,10 +74,10 @@ en:
     header: HTTP Link header
   scopeHint: "Browser check only. A store can hide HTTP Link from browsers or declare it during a redirect. Scan the QR in Beanzen as a final check."
 ru:
-  examplePath: /ru/roasters/examples/inline-profile/
+  examplePath: /assets/roasters/developer/coffee-with-recipes.json
   url: HTTPS-адрес страницы или JSON
   checkUrl: Проверить URL
-  checkExample: Проверить пример
+  checkExample: Проверить пример JSON
   paste: Вставить HTML или JSON
   source: Исходный HTML или JSON
   header: "HTTP-заголовок Link (необязательно)"

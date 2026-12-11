@@ -3,15 +3,18 @@ layout: page
 title: "For coffee roasters"
 seo_title: "Brewing Recipes via QR Codes for Coffee Roasters"
 description: "Make your recipes available in Beanzen from the QR code on your coffee bag. Embed them on your site or link to a JSON profile or API."
-intro: "Let customers scan a bag and get its coffee details and brewing recipes."
+intro: "Put your brewing recipes one scan away. Customers can scan the bag’s QR code, open your recipe in Beanzen and follow it as they brew."
 lang: en
 key: roasters
 permalink: /roasters/
+actions:
+  - { title: "Open the profile builder", url: "/roasters/profile-builder/" }
+  - { title: "Check a QR destination", url: "/roasters/developers/#check" }
 ---
 
-You can embed the data in your coffee page or serve it from a separate JSON file or API. With either method, the bag’s QR code can point to your existing coffee, lot or bag page.
+Keep the QR code you already print if it opens a page you control. Add the recipe to that page or link it to a JSON file or API. [See the example your customer can scan]({{ '/roasters/examples/inline-profile/' | relative_url }}).
 
-The [developer guide]({{ '/roasters/developers/' | relative_url }}) has a quick start for your IDE, the JSON Schema and a complete example. You can also check the URL behind your QR code there.
+If you’re connecting a store, the [store integration guide]({{ '/roasters/developers/' | relative_url }}) has a quick start for your IDE, the JSON Schema and a complete example.
 
 ## 1. Embed the data in your page
 

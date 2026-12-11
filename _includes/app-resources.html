@@ -1,0 +1,8 @@
+<nav class="appResources" aria-label="{{ t.app_navigation }}">
+  {% assign app_resources = 'features,scales,guide,support' | split: ',' %}
+  {% for resource in app_resources %}
+    {% assign label = resource | append: '_nav' %}
+    {% if resource == 'support' %}{% assign label = 'support' %}{% endif %}
+    <a href="{{ prefix | append: '/' | append: resource | append: '/' | relative_url }}"{% if page.key == resource %} aria-current="page"{% endif %}>{{ t[label] }}</a>
+  {% endfor %}
+</nav>

@@ -38,8 +38,10 @@ a:hover { text-decoration: underline; }
 .appDescription { font-size: clamp(3rem, 3.3vw, 4.2rem); font-weight: 600; line-height: 1.22; letter-spacing: -.025em; text-align: left; text-wrap: balance; }
 .appDetail { margin-top: 18px; font-size: 1.75rem; line-height: 1.7; color: #58585e; max-width: 47ch; }
 .recipeNote { margin-top: 12px; max-width: 56ch; font-size: 1.35rem; line-height: 1.5; color: #58585e; }
-.recipeNote a { text-decoration: underline; text-underline-offset: .18em; }
 .downloadButtonsContainer { display: flex; gap: 18px; flex-wrap: wrap; align-items: center; margin-top: 32px; filter: none; text-align: left; }
+.appResources { display: flex; column-gap: 18px; flex-wrap: wrap; align-items: center; width: 100%; margin-top: 12px; }
+.appResources a { padding: 8px 0; color: #005fcc; font-size: 1.45rem; text-decoration: underline; }
+.appResources a[aria-current] { color: #1c1c1e; font-weight: 700; }
 .primaryButton:link, .primaryButton:visited { display: inline-flex; align-items: center; gap: 16px; min-height: 50px; padding: 12px 20px; background: #0066cc; color: #ffffff; font-size: 1.6rem; font-weight: 700; border-radius: 8px; transition: background-color .2s; }
 .primaryButton:hover { background: #0052a3; text-decoration: none; }
 .secondaryButton:link, .secondaryButton:visited { color: #005fcc; font-size: 1.6rem; padding: 12px 0; text-decoration: underline; }
@@ -77,6 +79,10 @@ footer { padding: 42px 0 28px; row-gap: 22px; }
 .page.markdown-body li + li { margin-top: 8px; }
 .page.markdown-body a { color: #005fcc; text-decoration: underline; }
 .page.markdown-body .pageIntro { font-size: 1.9rem; color: #58585e; margin-top: 18px; max-width: 65ch; }
+.page.markdown-body .appResources { margin-bottom: 20px; }
+.page.markdown-body .appResources a[aria-current] { color: #1c1c1e; }
+.pageActions { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 24px; margin: 20px 0 28px; }
+.page.markdown-body .pageActions .primaryButton { color: #fff; text-decoration: none; }
 .page.markdown-body .updated { font-size: 1.4rem; color: #58585e; }
 .contents { padding: 22px 26px; background: #f2f2f7; border-radius: 12px; margin: 30px 0 40px; font-size: 1.45rem; }
 .contents > span { font-weight: 800; }

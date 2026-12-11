@@ -1,15 +1,15 @@
 ---
 layout: page
-title: "Beanzen for brewing app developers"
+title: "Beanzen Brew Profile"
+seo_title: "Beanzen Brew Profile for app and service developers"
 description: "Adopt the Beanzen Brew Profile JSON Schema and convert espresso profiles to and from Gaggiuino, GaggiMate and Decent Espresso."
-intro: "Give users one way to move their coffee recipes, machine profiles and brew history between apps."
+intro: "Add import and export to your brewing app or service so users can take their recipes, machine profiles and brew history with them."
 lang: en
 key: developers
 permalink: /developers/
-sections:
-  - {id: format, title: "Use the Beanzen format"}
-  - {id: converter, title: "Convert a machine profile"}
-  - {id: sources, title: "Find profiles"}
+actions:
+  - { title: "Download JSON Schema", url: "/assets/roasters/developer/brew-profile-0.7.schema.json", download: true }
+  - { title: "Open the profile converter", url: "/developers/#converter" }
 ---
 
 ## Use the Beanzen format
@@ -23,7 +23,7 @@ We think **Beanzen Brew Profile** is the best choice for apps that exchange both
 | The coffee that goes with a recipe | `coffee[]` describes beans and bags and links to the associated recipes. |
 | What happened during a brew | `brews[]` holds the results, including time series for weight, flow, pressure and temperature when available. |
 
-1. Choose a [schema version in the repository](https://github.com/securny/beanzen.github.io/tree/main/assets/roasters/developer) or <a href="{{ '/assets/roasters/developer/brew-profile-0.7.schema.json' | relative_url }}" download>download the latest schema</a>. Use a validator that supports the draft declared in `$schema`.
+1. Use the current schema above or choose a [version in the repository](https://github.com/securny/beanzen.github.io/tree/main/assets/roasters/developer). Use a validator that supports the draft declared in `$schema`.
 2. Set `schemaVersion` to the value of `properties.schemaVersion.const` in the schema you chose. Keep each entity’s UUIDv7 stable across exports and include the records referenced by ID in the same file.
 3. Keep unfamiliar `extensions` when you import and re-export a document. Namespace any fields specific to your own app.
 
@@ -32,7 +32,7 @@ Try a <a href="{{ '/assets/developers/examples/filter.json' | relative_url }}" d
 ## Convert a machine profile
 {: #converter}
 
-Convert a single espresso profile between Beanzen and **Gaggiuino Gen 3**, **GaggiMate** or **Decent Espresso JSON v2**. Upload a JSON file or paste its contents. An import to Beanzen keeps the original machine data in `extensions` so you can recover it when you export the unchanged recipe back to its source format.
+Convert a single espresso profile between Beanzen and **Gaggiuino Gen 3**, **GaggiMate** or **Decent Espresso JSON v2**. Upload a JSON file or paste its contents. [Find a profile to try](#sources). An import to Beanzen keeps the original machine data in `extensions` so you can recover it when you export the unchanged recipe back to its source format.
 
 Machines run profiles differently. For example, Decent JSON v2 can carry one pressure or flow exit per step, plus separate volume and weight limits. If the destination needs an approximation, review and accept the changes before downloading. Check the resulting steps in the machine’s profile editor before brewing.
 

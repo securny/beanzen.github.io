@@ -1,6 +1,6 @@
 ---
 layout: page
-title: "Beanzen integration for developers"
+title: "Store integration for coffee roasters"
 description: "Connect your coffee product pages to Beanzen. Download a brew-profile example and JSON Schema, then check a published URL, HTML or JSON."
 intro: "Use the coffee and recipe records already in your store to publish a profile at the URL behind the bag’s QR code."
 lang: en

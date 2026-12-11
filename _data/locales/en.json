@@ -15,6 +15,7 @@
   "legal_navigation": "Support and legal information",
   "languages": "Language",
   "app": "The app",
+  "app_navigation": "App resources",
   "support": "Support",
   "privacy_short": "Privacy",
   "privacy": "Privacy Policy",
@@ -27,7 +28,7 @@
   "on_this_page": "On this page",
   "platforms": "For iOS & Android",
   "tagline": "Recipes and a brewing journal",
-  "description": "Beanzen shows you when to pour and how much, even without Bluetooth scales. When you like the result, you can brew it again using the measurements in your journal.",
+  "description": "See when and how much to pour, even without Bluetooth scales. Use the measurements in your journal to repeat a brew.",
   "get_support": "Get support",
   "explore": "See how it works",
   "hero_note": "Beanzen has no accounts, ads or subscriptions.",
@@ -152,6 +153,5 @@
   },
   "recipe_intro": "Scan the QR code on your coffee bag to open the roaster’s recipe",
   "recipe_note_label": "Recipe availability",
-  "recipe_note": "Recipes are available when the roaster publishes them in the Beanzen format.",
-  "roaster_instructions": "Integration guide for roasters"
+  "recipe_note": "Recipes are available when the roaster publishes them in the Beanzen format."
 }

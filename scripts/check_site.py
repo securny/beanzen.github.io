@@ -21,6 +21,7 @@ class Document(HTMLParser):
         self.title, self.in_title = "", False
         self.description, self.noindex = "", False
         self.canonicals, self.alternates = [], []
+        self.nav_links, self.nav = {}, None
         self.feed(text)
 
     def handle_starttag(self, tag, attrs):
@@ -31,6 +32,12 @@ class Document(HTMLParser):
             self.lang = attrs.get("lang", "")
         if tag == "h1":
             self.h1 += 1
+        if tag == "nav":
+            if attrs.get("id") == "audience-nav" or attrs.get("class") in ("appResources", "footerLinks"):
+                self.nav = attrs.get("id") or attrs["class"]
+                self.nav_links[self.nav] = []
+        if tag == "a" and self.nav and "href" in attrs:
+            self.nav_links[self.nav].append((attrs["href"], attrs.get("aria-current")))
         if tag == "title":
             self.in_title = True
         if tag == "meta":
@@ -52,6 +59,8 @@ class Document(HTMLParser):
             self.alternates.append((attrs["hreflang"], attrs.get("href", "")))
 
     def handle_endtag(self, tag):
+        if tag == "nav":
+            self.nav = None
         if tag == "title":
             self.in_title = False
 
@@ -127,8 +136,27 @@ def main():
             expected_html = {**alternates, "x-default": alternates["en"]}
             check(Counter(document.alternates) == Counter(expected_html.items()), f"{relative}: invalid hreflang links")
             text = (root / relative).read_text()
-            check(f"{base}/{prefix}developers/" in document.links,
-                  f"{relative}: missing localized developers link")
+            audience_routes = ("", "roasters/", "developers/")
+            active_audience = route if route in audience_routes else None
+            app_resources = ("features/", "scales/", "guide/", "support/")
+            if route in app_resources:
+                active_audience = ""
+            elif route.startswith("roasters/"):
+                active_audience = "roasters/"
+            expected_audience_links = [
+                (f"{base}/{prefix}{target}", ("page" if route == target else "location") if active_audience == target else None)
+                for target in audience_routes
+            ]
+            check(document.nav_links.get("audience-nav") == expected_audience_links,
+                  f"{relative}: expected three localized audience links and the matching active section")
+            expected_resources = [
+                (f"{base}/{prefix}{target}", "page" if route == target else None)
+                for target in app_resources
+            ] if route == "" or route in app_resources else None
+            check(document.nav_links.get("appResources") == expected_resources,
+                  f"{relative}: incorrect app resources navigation")
+            check((f"{base}/{prefix}support/", None) in document.nav_links.get("footerLinks", []),
+                  f"{relative}: missing direct support link")
             if route == "developers/":
                 check({"format", "converter", "sources", "profile-converter-form", "profile-converter-copy"}
                       <= document.ids, f"{relative}: missing developer guide or profile converter")
@@ -139,6 +167,8 @@ def main():
                                "assets/developers/examples/brew-history.json",
                                "assets/js/profile-converter-ui.mjs"):
                     check(f"{base}/{target}" in document.links, f"{relative}: missing {target}")
+                check(f"{base}/{prefix}developers/#converter" in document.links,
+                      f"{relative}: missing shortcut to the profile converter")
             if route == "roasters/":
                 # Verify rendered code, not just source fences: raw HTML tags are invisible.
                 blocks = re.findall(r"<pre\b[^>]*>(.*?)</pre>", text, re.S)
@@ -154,13 +184,17 @@ def main():
                 check(f"{base}/{prefix}roasters/profile-builder/" in document.links,
                       f"{relative}: missing localized profile builder link")
                 check(f"{base}/{prefix}roasters/developers/" in document.links,
-                      f"{relative}: missing developer guide link")
+                      f"{relative}: missing store integration guide link")
+                check(f"{base}/{prefix}roasters/developers/#check" in document.links,
+                      f"{relative}: missing shortcut to the QR destination checker")
                 check('id="beanzen-brew-profile"' not in text
                       and '<link rel="https://beanzen.ru/rel/brew-profile"' not in text,
                       f"{relative}: instructional HTML must not become active markup")
             if route == "roasters/developers/":
                 check({"start", "agent", "fields", "check", "profile-check-form", "profile-check-copy"} <= document.ids,
                       f"{relative}: missing developer guide or checker elements")
+                check(f'data-example="{base}/assets/roasters/developer/coffee-with-recipes.json"' in text,
+                      f"{relative}: the browser checker must load the version 0.6 JSON example")
                 for target in ("brew-profile-0.6.schema.json", "coffee-with-recipes.json", "recipes-only.json",
                                "recipe-with-preparation.json",
                                "quickstart.ru.md" if lang == "ru" else "quickstart.md"):
@@ -200,9 +234,8 @@ def main():
                 for step in workflow_steps:
                     check(f"{base}/{screens_by_id[step]['path']}" in image_paths,
                           f"{relative}: missing illustrated workflow step: {step}")
-                check("roaster-recipes-note" in document.ids and "#roaster-recipes-note" in document.links
-                      and f"{base}/{prefix}roasters/" in document.links,
-                      f"{relative}: missing recipe availability footnote or roaster integration guide")
+                check("roaster-recipes-note" in document.ids and "#roaster-recipes-note" in document.links,
+                      f"{relative}: missing recipe availability footnote")
                 gallery = text.partition('id="app-screens"')[2].partition("</section>")[0]
                 expected_gallery = [f"{base}/{screen['path']}" for screen in screens if screen.get("home")]
                 check([img.get("src") for img in Document(gallery).images if img.get("alt")] == expected_gallery,

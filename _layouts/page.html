@@ -1,14 +1,22 @@
 {% assign language = page.lang | default: 'en' %}{% assign t = site.data.locales[language] %}{% assign locale = site.data.languages | where: 'code', language | first %}{% assign prefix = locale.prefix | default: '' %}
+{% assign app_sections = 'features,scales,guide,support' | split: ',' %}
+{% assign app_section = false %}{% if app_sections contains page.key %}{% assign app_section = true %}{% endif %}
 <!doctype html>
 <html lang="{{ language }}">
 {% include head.html %}
 <body class="subPageBody">
   <a class="skipLink" href="#main">{{ t.skip }}</a>
   <div class="headerBackground subPageHeaderBackground"><div class="container subPageContainer">
-    {% include header.html %}
+    {% include header.html app_section=app_section %}
     <main class="page markdown-body{% if page.wide %} widePage{% endif %}" id="main" tabindex="-1">
+      {% if app_section %}{% include app-resources.html %}{% endif %}
       <h1>{{ page.title }}</h1>
       {% if page.intro %}<p class="pageIntro">{{ page.intro }}</p>{% endif %}
+      {% if page.actions %}<div class="pageActions">
+        {% for action in page.actions %}
+          <a class="{% if forloop.first %}primaryButton{% else %}secondaryButton{% endif %}" href="{{ action.url | relative_url }}"{% if action.download %} download{% endif %}>{{ action.title }}</a>
+        {% endfor %}
+      </div>{% endif %}
       {% if page.policy %}{% assign effective_date = page.policy_date | default: site.policy_date %}<p class="updated">{{ t.effective }} <time datetime="{{ effective_date }}">{{ effective_date }}</time></p>{% endif %}
       {% if page.sections %}<nav class="contents" aria-label="{{ t.on_this_page }}"><span>{{ t.on_this_page }}</span><ul>{% for item in page.sections %}<li><a href="#{{ item.id }}">{{ item.title }}</a></li>{% endfor %}</ul></nav>{% endif %}
       {{ content }}
