@@ -1,18 +1,19 @@
 # Beanzen scale source audit
 
-{"adapters": 19, "catalogRecords": 26, "catalogHardwareVerifiedFlags": 5, "expandedNamedVariants": 34, "assumedRelatedVariants": 2}
+{"adapters": 19, "catalogRecords": 27, "catalogHardwareVerifiedFlags": 5, "expandedNamedVariants": 35, "assumedRelatedVariants": 2}
 
-34 named variants include hardware models, open-source firmware/projects and the unidentified DSD TECH protocol. Two Felicita relatives are explicitly assumed. This is not 34 tested commercial models. Alias names and DIY firmware variants do not add to the count.
+35 named variants include hardware models, open-source firmware/projects and the unidentified DSD TECH protocol. Two Felicita relatives are explicitly assumed. This is not 35 tested commercial models. Alias names and DIY firmware variants do not add to the count.
 
 ## Public claims to keep scoped
 
-- Catalog has 26 entries / 19 adapters. Five hardwareVerified flags are old snapshots; BOOKOO Ultra and both DiFluid records have later evidence.
+- Catalog has 27 entries / 19 adapters. Five hardwareVerified flags are old snapshots; BOOKOO Ultra and both DiFluid records have later evidence.
 - BOOKOO Ultra: Beanzen iOS weight/timer/buttons checked 2026-10-05; tare not checked; Mini not checked. Hardware timer cannot resume via Start.
 - Acaia Pearl new revision: explicit Beanzen iOS and Android evidence; other Acaia models and old service revision remain protocol-only.
 - DiFluid Microbalance: explicit Beanzen Android weight/tare evidence 2026-09-01 after malformed advertising recovery. Later CoffeeScale docs state both Microbalance and Ti physically tested. Do not extrapolate to Beanzen Ti, iOS, or all timer functions.
 - DiFluid Reset is nil. Resume preserves scale-display time but does not continue the scale timer, per physical CoffeeScale test 2026-10-07.
 - Felicita Arc has implemented protocol. Incline/Parallel are assumed related models, not confirmed compatibility. Current adapter is unverified physically.
 - Varia: incoming button events exist; outgoing hardware timer commands do not. Eclair timer commands intentionally omitted because firmware opcode meanings conflict.
+- INSMART 863A and MiBru MSS226A share the CK863 driver. The Android test build reads weight in Espresso mode, sends tare and decodes the tare button event. The public catalog column covers timer buttons. [INSMART capture](https://github.com/graphefruit/Beanconqueror/pull/1213) · [MiBru capture](https://github.com/graphefruit/Beanconqueror/pull/1214)
 - HOTO: Xiaomi authentication/device token required for that optional device path; no Beanzen account is required.
 - LFSmart/Futula/LEFU/CK811 names are OEM aliases; DSD TECH is a Bluetooth module identity, not an established scale model.
 
@@ -32,7 +33,7 @@ Y = implemented in source; not a hardware-test claim. Columns: weight / app tare
 | FelicitaScale | Y | Y | Y | Y | Y | — | — |
 | HotoScale | Y | Y | — | — | — | — | — |
 | IKapeScale | Y | Y | — | — | — | — | — |
-| InsmartScale | Y | Y | — | — | — | — | — |
+| InsmartScale | Y | Y | — | — | — | — | Tare |
 | KP2048B | Y | Y | — | — | — | — | — |
 | LFSmartScale | Y | Y | — | — | — | — | — |
 | SkaleIIScale | Y | Y | — | — | — | — | — |
@@ -54,4 +55,4 @@ Y = implemented in source; not a hardware-test claim. Columns: weight / app tare
 - CoffeeScale `Scales/Felicita/Felicita_spec.md` first 24 lines: related-model support is explicitly an assumption.
 - CoffeeScaleIOSApp `coffeescaleapp.github.io/_config.yml` line 40: historical site aliases and tested list; do not reuse its stale 17-model total.
 
-Source commits: BeanZen 90110460fc5b03d1e8ef9f9ca7ff1ab5fd2d434a; CoffeeScale 29fd14a09e06a3b9435b2396624ac2357d4b87ad. No app/site repository edits were made.
+Original audit source commits: BeanZen 90110460fc5b03d1e8ef9f9ca7ff1ab5fd2d434a and CoffeeScale 29fd14a09e06a3b9435b2396624ac2357d4b87ad. The CK863 update on 2026-12-11 uses the current Beanzen driver and bundled catalog.

@@ -679,8 +679,8 @@
         "physicalButtonEvents": false
       },
       "notes": {
-        "en": "",
-        "ru": ""
+        "en": "The Android test build reads live beverage weight in Espresso mode and detects tare presses on the scale.",
+        "ru": "Тестовая сборка для Android считывает вес напитка в режиме Espresso и распознаёт нажатие тары на весах."
       },
       "evidence": [],
       "status": "protocol",
@@ -689,6 +689,31 @@
         "ru": ""
       },
       "search_names": "INSMART 863A"
+    },
+    {
+      "id": "mibru-mss226a",
+      "name": "MiBru MSS226A",
+      "group": "insmart-scale",
+      "capabilities": {
+        "weight": true,
+        "tare": true,
+        "timerStart": false,
+        "timerPause": false,
+        "timerReset": false,
+        "scaleTimerRead": false,
+        "physicalButtonEvents": false
+      },
+      "notes": {
+        "en": "Available in the Android test build. It reads live beverage weight in Espresso mode and detects tare presses on the scale.",
+        "ru": "Модель поддерживается в тестовой сборке для Android. Приложение считывает вес напитка в режиме Espresso и распознаёт нажатие тары на весах."
+      },
+      "evidence": [],
+      "status": "protocol",
+      "evidence_text": {
+        "en": "",
+        "ru": ""
+      },
+      "search_names": "MiBru MSS226A MiBru Smart Coffee Scale"
     },
     {
       "id": "felicita",

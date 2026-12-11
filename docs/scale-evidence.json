@@ -8,14 +8,14 @@
   },
   "counts": {
     "adapters": 19,
-    "catalogRecords": 26,
+    "catalogRecords": 27,
     "catalogHardwareVerifiedFlags": 5,
-    "expandedNamedVariants": 34,
+    "expandedNamedVariants": 35,
     "assumedRelatedVariants": 2
   },
   "countExplanation": {
-    "en": "34 named variants include hardware models, open-source firmware/projects and the unidentified DSD TECH protocol. Two Felicita relatives are explicitly assumed. This is not 34 tested commercial models. Alias names and DIY firmware variants do not add to the count.",
-    "ru": "34 именованных варианта включают модели весов, открытые прошивки/проекты и неидентифицированный протокол DSD TECH. Две родственные Felicita указаны как предположение. Это не 34 проверенные коммерческие модели. Псевдонимы и варианты прошивок DIY не увеличивают число."
+    "en": "35 named variants include hardware models, open-source firmware/projects and the unidentified DSD TECH protocol. Two Felicita relatives are explicitly assumed. This is not 35 tested commercial models. Alias names and DIY firmware variants do not add to the count.",
+    "ru": "35 именованных варианта включают модели весов, открытые прошивки/проекты и неидентифицированный протокол DSD TECH. Две родственные Felicita указаны как предположение. Это не 35 проверенные коммерческие модели. Псевдонимы и варианты прошивок DIY не увеличивают число."
   },
   "capabilityMeaning": {
     "en": "Implemented means present in the current adapter, not physically verified. False means the app does not send/decode that operation. The app brew timer still works independently. Hardware evidence is scoped by app, platform, model and operation.",
@@ -221,12 +221,18 @@
       "id": "insmart-scale",
       "adapter": "InsmartScale",
       "catalogIds": [
-        "insmart-863a"
+        "insmart-863a",
+        "mibru-mss226a"
       ],
       "models": [
         {
           "id": "insmart-863a",
           "name": "INSMART 863A",
+          "status": "protocol_implemented"
+        },
+        {
+          "id": "mibru-mss226a",
+          "name": "MiBru MSS226A",
           "status": "protocol_implemented"
         }
       ]
@@ -2159,33 +2165,35 @@
       "capabilities": {
         "weight": {
           "implemented": true,
-          "source": "BeanZen:Sources/BeanZen/Scales/InsmartScale.swift:109"
+          "source": "BeanZen:Sources/BeanZen/Scales/InsmartScale.swift:116"
         },
         "tare": {
           "implemented": true,
-          "source": "BeanZen:Sources/BeanZen/Scales/InsmartScale.swift:197"
+          "source": "BeanZen:Sources/BeanZen/Scales/InsmartScale.swift:217"
         },
         "timerStart": {
           "implemented": false,
-          "source": "BeanZen:Sources/BeanZen/Scales/ScaleAdapter.swift:165"
+          "source": "BeanZen:Sources/BeanZen/Scales/ScaleAdapter.swift:176"
         },
         "timerPause": {
           "implemented": false,
-          "source": "BeanZen:Sources/BeanZen/Scales/ScaleAdapter.swift:165"
+          "source": "BeanZen:Sources/BeanZen/Scales/ScaleAdapter.swift:177"
         },
         "timerReset": {
           "implemented": false,
-          "source": "BeanZen:Sources/BeanZen/Scales/ScaleAdapter.swift:165"
+          "source": "BeanZen:Sources/BeanZen/Scales/ScaleAdapter.swift:178"
         },
         "scaleTimerRead": {
           "implemented": false,
-          "source": "BeanZen:Sources/BeanZen/Scales/ScaleAdapter.swift:165"
+          "source": "BeanZen:Sources/BeanZen/Scales/ScaleAdapter.swift:183"
         },
         "physicalButtonEvents": {
-          "implemented": false,
-          "source": "BeanZen:Sources/BeanZen/Scales/ScaleAdapter.swift:165",
-          "events": [],
-          "mechanism": null
+          "implemented": true,
+          "source": "BeanZen:Sources/BeanZen/Scales/InsmartScale.swift:224",
+          "events": [
+            "tare"
+          ],
+          "mechanism": "decoded_packets"
         },
         "timerResume": {
           "commandImplemented": false,
@@ -2200,13 +2208,88 @@
         "android": "not_established"
       },
       "notes": {
-        "en": "Protocol implementation only; no physical validation found. Actual firmware may require further verification.",
-        "ru": "Реализован протокол; проверки на весах не найдено. Конкретная прошивка может потребовать дополнительной проверки."
+        "en": "The current driver reads live beverage weight in Espresso mode and decodes the tare button event. No physical validation with Beanzen is recorded.",
+        "ru": "Текущий драйвер читает вес напитка в режиме Espresso и распознаёт нажатие тары. Проверка на весах с Beanzen не зафиксирована."
       },
       "sources": [
         "BeanZen:Sources/BeanZen/Resources/scales.json#insmart-863a",
         "BeanZen:Sources/BeanZen/Scales/InsmartScale.swift",
-        "CoffeeScale/Scales/Insmart/Insmart_spec.md"
+        "CoffeeScale/Scales/Insmart/Insmart_spec.md",
+        "https://github.com/graphefruit/Beanconqueror/pull/1213"
+      ],
+      "status": "protocol_implemented",
+      "modelFirmwareUncertainty": {
+        "en": "Hardware observations, where present, apply to the documented device and firmware only. Other revisions have not been established.",
+        "ru": "Проверки на весах, где они есть, относятся только к описанному устройству и прошивке. Другие ревизии не подтверждены."
+      }
+    },
+    {
+      "id": "mibru-mss226a",
+      "name": "MiBru MSS226A",
+      "groupId": "insmart-scale",
+      "adapter": "InsmartScale",
+      "catalogHardwareVerified": false,
+      "models": [
+        {
+          "id": "mibru-mss226a",
+          "name": "MiBru MSS226A",
+          "status": "protocol_implemented"
+        }
+      ],
+      "capabilities": {
+        "weight": {
+          "implemented": true,
+          "source": "BeanZen:Sources/BeanZen/Scales/InsmartScale.swift:116"
+        },
+        "tare": {
+          "implemented": true,
+          "source": "BeanZen:Sources/BeanZen/Scales/InsmartScale.swift:217"
+        },
+        "timerStart": {
+          "implemented": false,
+          "source": "BeanZen:Sources/BeanZen/Scales/ScaleAdapter.swift:176"
+        },
+        "timerPause": {
+          "implemented": false,
+          "source": "BeanZen:Sources/BeanZen/Scales/ScaleAdapter.swift:177"
+        },
+        "timerReset": {
+          "implemented": false,
+          "source": "BeanZen:Sources/BeanZen/Scales/ScaleAdapter.swift:178"
+        },
+        "scaleTimerRead": {
+          "implemented": false,
+          "source": "BeanZen:Sources/BeanZen/Scales/ScaleAdapter.swift:183"
+        },
+        "physicalButtonEvents": {
+          "implemented": true,
+          "source": "BeanZen:Sources/BeanZen/Scales/InsmartScale.swift:224",
+          "events": [
+            "tare"
+          ],
+          "mechanism": "decoded_packets"
+        },
+        "timerResume": {
+          "commandImplemented": false,
+          "usesStartCommandDefault": true,
+          "physicallyContinues": null,
+          "source": "BeanZen:Sources/BeanZen/Scales/ScaleAdapter.swift:169"
+        }
+      },
+      "hardwareEvidence": [],
+      "beanzenPlatforms": {
+        "ios": "not_established",
+        "android": "not_established"
+      },
+      "notes": {
+        "en": "The current driver reads live beverage weight in Espresso mode and decodes the tare button event. No physical validation with Beanzen is recorded.",
+        "ru": "Текущий драйвер читает вес напитка в режиме Espresso и распознаёт нажатие тары. Проверка на весах с Beanzen не зафиксирована."
+      },
+      "sources": [
+        "BeanZen:Sources/BeanZen/Resources/scales.json#mibru-mss226a",
+        "BeanZen:Sources/BeanZen/Scales/InsmartScale.swift",
+        "CoffeeScale/Scales/Insmart/Insmart_spec.md",
+        "https://github.com/graphefruit/Beanconqueror/pull/1214"
       ],
       "status": "protocol_implemented",
       "modelFirmwareUncertainty": {
