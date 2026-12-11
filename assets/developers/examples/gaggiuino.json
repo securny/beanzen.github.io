@@ -1,0 +1,26 @@
+{
+  "name": "Beanzen espresso example",
+  "waterTemperature": 93,
+  "phases": [
+    {
+      "name": "Wet the puck",
+      "type": "FLOW",
+      "target": {"start": 0, "end": 2, "curve": "LINEAR", "time": 3000},
+      "restriction": 4,
+      "stopConditions": {"time": 8000, "pressureAbove": 3},
+      "skip": false,
+      "waterTemperature": 0
+    },
+    {
+      "name": "Extract",
+      "type": "PRESSURE",
+      "target": {"end": 8, "curve": "INSTANT", "time": 0},
+      "restriction": 5,
+      "stopConditions": {"time": 24000, "weight": 36},
+      "skip": false,
+      "waterTemperature": 0
+    }
+  ],
+  "globalStopConditions": {"weight": 36},
+  "recipe": {"coffeeIn": 18, "coffeeOut": 36, "ratio": 2}
+}

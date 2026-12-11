@@ -1,0 +1,41 @@
+{
+  "title": "Flow preinfusion, pressure extraction",
+  "author": "Beanzen",
+  "notes": "A two-frame example of Decent Espresso profile JSON v2.",
+  "beverage_type": "espresso",
+  "steps": [
+    {
+      "name": "Preinfusion",
+      "temperature": "93",
+      "sensor": "coffee",
+      "pump": "flow",
+      "transition": "fast",
+      "pressure": "",
+      "flow": "2",
+      "seconds": "8",
+      "volume": "0",
+      "weight": "0",
+      "exit": { "type": "pressure", "condition": "over", "value": "3" }
+    },
+    {
+      "name": "Extraction",
+      "temperature": "93",
+      "sensor": "coffee",
+      "pump": "pressure",
+      "transition": "fast",
+      "pressure": "8",
+      "flow": "",
+      "seconds": "24",
+      "volume": "0",
+      "weight": "0",
+      "limiter": { "value": "5", "range": "0.6" }
+    }
+  ],
+  "tank_temperature": "0",
+  "target_weight": "36",
+  "target_volume": "0",
+  "target_volume_count_start": "0",
+  "legacy_profile_type": "settings_2c",
+  "type": "advanced",
+  "version": "2"
+}

@@ -292,6 +292,25 @@ $profile-placeholder-color: #727279;
 .profileCheck .profileCheckResult p { margin-block: 10px 0; }
 .profileCheck .profileCheckResult li code { white-space: normal; }
 
+.profileConverter .profileConverterJSON { grid-template-columns: minmax(0, 1fr); }
+.profileConverter .profileConverterJSON label { padding-bottom: 0; }
+.profileConverter .profileConverterJSON textarea {
+  font: max(16px, 1em)/1.5 ui-monospace, monospace;
+  field-sizing: fixed;
+}
+.profileConverter [data-converter-changes] { overflow-wrap: anywhere; }
+.profileConverter [data-converter-changes] code { white-space: normal; }
+.page.markdown-body .profileConverter #profile-converter-privacy {
+  margin: 8px 0;
+  color: $feature-text-color;
+  font-size: 1.4rem;
+}
+
+@media (max-width: 480px) {
+  .profileConverter .profileField { grid-template-columns: minmax(0, 1fr); }
+  .profileConverter .profileField label { padding-bottom: 0; }
+}
+
 .profileCheckPreview > h3 { text-align: center; }
 .profilePhone {
   max-inline-size: 410px;

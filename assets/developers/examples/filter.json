@@ -1,0 +1,17 @@
+{
+  "schemaVersion": "0.7",
+  "recipes": [
+    {
+      "id": "019b689a-0000-7000-8000-0046467d5f54",
+      "name": "Scalable pour-over",
+      "method": "filter",
+      "brewRatio": 16,
+      "brewTemperature": 94,
+      "steps": [
+        { "time": 0, "action": "bloom", "target": { "brewRatio": 3 } },
+        { "action": "pause", "duration": 30 },
+        { "action": "pour", "target": { "brewRatio": 16 } }
+      ]
+    }
+  ]
+}

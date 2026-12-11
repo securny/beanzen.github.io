@@ -1,0 +1,30 @@
+{
+  "schemaVersion": "0.7",
+  "recipes": [
+    {
+      "id": "019b689a-0000-7000-8000-0046467d5f52",
+      "name": "Two-stage espresso",
+      "method": "espresso",
+      "dose": 18,
+      "finalWeight": 36,
+      "brewTemperature": 93,
+      "steps": [
+        {
+          "time": 0,
+          "duration": 8,
+          "action": "preinfusion",
+          "comment": "Preinfusion",
+          "target": { "flow": 2.5 },
+          "limit": { "pressure": 5 },
+          "until": { "pressure": { "gt": 4 }, "flow": { "gt": 3.5 } }
+        },
+        {
+          "duration": 22,
+          "comment": "Extraction",
+          "target": { "pressure": 9 },
+          "ramp": { "duration": 4, "shape": "ease-out" }
+        }
+      ]
+    }
+  ]
+}

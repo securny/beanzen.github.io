@@ -1,0 +1,56 @@
+{% assign converter = site.data.profile_converter[page.lang] %}
+<div class="profileObject profileCheck profileConverter" data-profile-converter
+     data-examples="{{ '/assets/developers/examples/' | relative_url }}">
+  <form id="profile-converter-form" hidden>
+    <div class="profileField">
+      <label for="profile-converter-from">{{ converter.from }}</label>
+      <select id="profile-converter-from" name="from">
+        {% for format in converter.formats %}
+          <option value="{{ format[0] }}">{{ format[1] }}</option>
+        {% endfor %}
+      </select>
+    </div>
+    <div class="profileField">
+      <label for="profile-converter-to">{{ converter.to }}</label>
+      <select id="profile-converter-to" name="to">
+        {% for format in converter.formats %}
+          <option value="{{ format[0] }}">{{ format[1] }}</option>
+        {% endfor %}
+      </select>
+    </div>
+    <div class="profileField">
+      <label for="profile-converter-file">{{ converter.file }}</label>
+      <input id="profile-converter-file" name="file" type="file" accept=".json,application/json">
+    </div>
+    <div class="profileField profileConverterJSON">
+      <label for="profile-converter-source">{{ converter.source }}</label>
+      <textarea id="profile-converter-source" name="source" rows="6" spellcheck="false" autocapitalize="off" autocomplete="off" aria-describedby="profile-converter-privacy"></textarea>
+    </div>
+    <p id="profile-converter-privacy">{{ converter.privacy }}</p>
+    <div class="profileCheckActions">
+      <button class="profilePrimary" data-convert type="submit">{{ converter.convert }}</button>
+      <button class="profileTextButton" data-converter-example type="button">{{ converter.example }}</button>
+    </div>
+    <div data-converter-status class="profileCheckResult" role="status" aria-atomic="true"></div>
+    <section data-converter-changes aria-labelledby="profile-converter-changes-title" hidden>
+      <h3 id="profile-converter-changes-title" tabindex="-1">{{ converter.changes }}</h3>
+      <p data-converter-changes-summary></p>
+      <ul data-converter-changes-list></ul>
+      <div class="profileCheckActions" data-converter-confirmation hidden>
+        <button class="profilePrimary" data-converter-confirm type="button">{{ converter.confirm }}</button>
+      </div>
+    </section>
+    <div data-converter-output hidden>
+      <div class="profileField profileConverterJSON">
+        <label for="profile-converter-result">{{ converter.result }}</label>
+        <textarea id="profile-converter-result" name="result" rows="8" spellcheck="false" readonly></textarea>
+      </div>
+      <div class="profileCheckActions">
+        <button class="profilePrimary" data-converter-download type="button">{{ converter.download }}</button>
+      </div>
+    </div>
+  </form>
+  <noscript><p>{{ converter.noScript }}</p></noscript>
+</div>
+<script id="profile-converter-copy" type="application/json">{{ converter | jsonify }}</script>
+<script type="module" src="{{ '/assets/js/profile-converter-ui.mjs' | relative_url }}"></script>

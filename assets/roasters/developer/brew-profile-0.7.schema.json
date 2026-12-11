@@ -1,0 +1,1835 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:beanzen:schema:brew-profile:0.7",
+  "title": "Coffee brew document",
+  "description": "A document for exchanging coffee data. It contains three independent lists of entities: recipes, coffees, and brews. Information about the coffee itself is nested in its record. The beans describe origin and the bags describe purchases. Neither beans nor bags need IDs because no records reference them by ID. Only top-level entities are linked by ID, through coffee.recipeIds, brew.recipeId, and brew.coffeeId. These relationships are many-to-many where applicable. A coffee can have several recommended recipes for different methods, and a recipe can suit many coffees. See docs/brew-profile-schema.md for the original specification, docs/brew-profile-schema-review.md for revisions and rationale, and docs/brew-profile-measurements.md for time series and conversions between brews and recipes. Use grams for mass, seconds for time, degrees Celsius for temperature, bar for pressure, meters above sea level for elevation, and ppm for mineral content. Convert units only for display. Value vocabularies are open. Entries in examples are suggestions for the UI. The schema accepts new values so that new methods, processes, and roast levels can appear between releases. Readers must enforce unique IDs within each list and ensure that each recipeId or coffeeId refers to an entity in the same document. JSON Schema cannot check these rules.",
+  "type": "object",
+  "required": [
+    "schemaVersion"
+  ],
+  "additionalProperties": false,
+  "anyOf": [
+    {
+      "required": [
+        "recipes"
+      ]
+    },
+    {
+      "required": [
+        "coffee"
+      ]
+    },
+    {
+      "required": [
+        "brews"
+      ]
+    }
+  ],
+  "properties": {
+    "schemaVersion": {
+      "description": "Version of the document format. This schema validates 0.7. Check the version before reading the rest of the document.",
+      "type": "string",
+      "const": "0.7"
+    },
+    "recipes": {
+      "description": "Brewing plans. A recipe stands on its own, such as a V60 recipe shared by a champion. A coffee can reference recipes through coffee.recipeIds.",
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "$ref": "#/$defs/recipe"
+      }
+    },
+    "coffee": {
+      "description": "Coffee the user buys and brews. A record contains the roaster, roast level, photos, origins in beans, purchases in bags, and recommendations in recipeIds. Beans and bags are embedded, so readers can load a complete coffee record without resolving their IDs in a separate list.",
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "$ref": "#/$defs/coffee"
+      }
+    },
+    "brews": {
+      "description": "Actual brews.",
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "$ref": "#/$defs/brew"
+      }
+    },
+    "author": {
+      "description": "The person and application that produced the document. Recipes and brews have their own author fields so that shared records retain attribution.",
+      "$ref": "#/$defs/author"
+    },
+    "extensions": {
+      "description": "Application-specific data at document level. Preserve it when reading and writing the document so that it survives an exchange through another application.",
+      "type": "object"
+    }
+  },
+  "$defs": {
+    "uuidV7": {
+      "description": "Entity identifier, UUIDv7. The first 48 bits are the record creation time in Unix milliseconds. Sorting by id therefore sorts records by creation time, and there is no separate createdAt field. The exception is brew.id, whose application-generated timestamp comes from the start of brewing when START is pressed, the same instant as brew.date. Keep brew.date because the ID carries no time zone. IDs on imported or backdated records may carry a different timestamp. Use brew.date to determine when the brew took place. The pattern enforces UUIDv7 to preserve this ordering.",
+      "type": "string",
+      "format": "uuid",
+      "pattern": "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-7[0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}$"
+    },
+    "recipe": {
+      "description": "A brewing plan. Use dose and finalWeight for a fixed serving or brewRatio for a scalable serving. A brewing program can also omit serving size and ratio. Measurements and tasting notes belong to records of actual brews.",
+      "type": "object",
+      "required": [
+        "id",
+        "steps"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/uuidV7"
+        },
+        "name": {
+          "type": "string",
+          "maxLength": 200
+        },
+        "method": {
+          "$ref": "#/$defs/method"
+        },
+        "brewTemperature": {
+          "description": "Recommended brewing temperature in °C. Use a number for an exact value, or [min, max] for an acceptable range such as [92, 94]. A recipe can recommend a range. A brew records a single value from the kettle or machine in brew.brewTemperature. Writers use a number for a single value and write a pair only when min < max. Readers treat [a, a] as a. The document is invalid when min > max. The schema cannot enforce that comparison.",
+          "oneOf": [
+            {
+              "$ref": "#/$defs/brewTemperature"
+            },
+            {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/brewTemperature"
+              },
+              "minItems": 2,
+              "maxItems": 2
+            }
+          ]
+        },
+        "dose": {
+          "$ref": "#/$defs/dose"
+        },
+        "finalWeight": {
+          "description": "Target scale reading at the end of brewing, in grams. Its meaning depends on what sits on the scale. For espresso it measures the beverage in the cup. For pour-over and immersion it measures all water added.",
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "volume": {
+          "description": "Maximum total volume of brewing water delivered, in mL, for any brewing method. Count from the start of brewing, including preinfusion. Reaching this limit ends the brew even if the current step is still running or finalWeight has not been reached.",
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "brewTime": {
+          "description": "Total brewing time in seconds, from the start of the first pour through the end of drawdown, including bloom. Use a number for an exact time or [min, max] for an acceptable range. Use [150, 180] for 2:30 to 3:00.",
+          "oneOf": [
+            {
+              "type": "number",
+              "exclusiveMinimum": 0
+            },
+            {
+              "type": "array",
+              "items": {
+                "type": "number",
+                "exclusiveMinimum": 0
+              },
+              "minItems": 2,
+              "maxItems": 2
+            }
+          ]
+        },
+        "steps": {
+          "description": "Read recipe steps in array order. The first step with time marks the boundary between preparation and brewing. Each earlier step must match preparationStep. After that boundary, a step without time starts when the previous step finishes. An explicit time is measured from the start of brewing. The reader checks the boundary and the order, as JSON Schema cannot express them for an array of arbitrary length. A step with action pause has a duration in seconds. Use intervalForm for planned quantities or pointForm for recorded scale weights.",
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/step"
+          },
+          "contains": {
+            "type": "object",
+            "required": [
+              "time"
+            ]
+          },
+          "anyOf": [
+            {
+              "items": {
+                "$ref": "#/$defs/intervalForm"
+              }
+            },
+            {
+              "items": {
+                "$ref": "#/$defs/pointForm"
+              }
+            }
+          ]
+        },
+        "brewer": {
+          "$ref": "#/$defs/brewer"
+        },
+        "water": {
+          "$ref": "#/$defs/water"
+        },
+        "grinder": {
+          "description": "One grinder setup for this recipe, or a nonempty list of alternatives. Each alternative can have its own burrs and recommended grind setting.",
+          "oneOf": [
+            {
+              "$ref": "#/$defs/grinder"
+            },
+            {
+              "type": "array",
+              "minItems": 1,
+              "items": {
+                "$ref": "#/$defs/grinder",
+                "minProperties": 1
+              }
+            }
+          ]
+        },
+        "recommendedFor": {
+          "description": "The beans for which the recipe is recommended. Applications may highlight a match and rank the recipe higher. The recommendation does not limit what users can brew. The nested coffee and bean fields have the same names and vocabularies as the corresponding records. Match any value in a field's array and every field across an object. Absent fields impose no constraint. A recipe without recommendedFor applies to any coffee. Trim leading and trailing spaces and lowercase strings before comparing them exactly. Use alpha-2 codes for country, as in bean. A bean's variety is an array and matches if at least one entry overlaps. Missing bean fields do not match. Elevation is optional and often unavailable. In coffee.beans[], one matching bean is enough for the bean branch, so a blend can match through one of its components. Evaluate the coffee and bean branches only if the document contains the relevant coffee. A brew refers to it by coffeeId, while an exchanged recipe may omit coffee. Explicit roaster recommendations in coffee.recipeIds take precedence over bean categories.",
+          "type": "object",
+          "minProperties": 1,
+          "additionalProperties": false,
+          "properties": {
+            "coffee": {
+              "description": "Coffee package characteristics that describe who roasted the coffee and to what level. Field names match $defs/coffee.",
+              "type": "object",
+              "minProperties": 1,
+              "additionalProperties": false,
+              "properties": {
+                "roaster": {
+                  "description": "Roasters for whose coffee the recipe was developed.",
+                  "type": "array",
+                  "minItems": 1,
+                  "items": {
+                    "type": "string",
+                    "maxLength": 200
+                  }
+                },
+                "roast": {
+                  "description": "Roast levels. The vocabulary is open, as it is in the coffee record.",
+                  "type": "array",
+                  "minItems": 1,
+                  "items": {
+                    "type": "string",
+                    "maxLength": 200,
+                    "examples": [
+                      "light",
+                      "medium-light",
+                      "medium",
+                      "medium-dark",
+                      "dark",
+                      "filter",
+                      "espresso",
+                      "omni"
+                    ]
+                  }
+                }
+              }
+            },
+            "bean": {
+              "description": "Bean characteristics such as origin and processing. Field names match $defs/bean.",
+              "type": "object",
+              "minProperties": 1,
+              "additionalProperties": false,
+              "properties": {
+                "country": {
+                  "description": "Countries, given as ISO 3166-1 alpha-2 codes.",
+                  "type": "array",
+                  "minItems": 1,
+                  "items": {
+                    "type": "string",
+                    "maxLength": 200,
+                    "examples": [
+                      "ET",
+                      "KE",
+                      "CO",
+                      "BR"
+                    ]
+                  }
+                },
+                "region": {
+                  "description": "Growing regions.",
+                  "type": "array",
+                  "minItems": 1,
+                  "items": {
+                    "type": "string",
+                    "maxLength": 200
+                  }
+                },
+                "farm": {
+                  "description": "Farms.",
+                  "type": "array",
+                  "minItems": 1,
+                  "items": {
+                    "type": "string",
+                    "maxLength": 200
+                  }
+                },
+                "producer": {
+                  "description": "Producers.",
+                  "type": "array",
+                  "minItems": 1,
+                  "items": {
+                    "type": "string",
+                    "maxLength": 200
+                  }
+                },
+                "processing": {
+                  "description": "Processing methods. The vocabulary is open, as it is in the bean record.",
+                  "type": "array",
+                  "minItems": 1,
+                  "items": {
+                    "type": "string",
+                    "maxLength": 200,
+                    "examples": [
+                      "washed",
+                      "natural",
+                      "honey",
+                      "anaerobic",
+                      "carbonic-maceration",
+                      "wet-hulled"
+                    ]
+                  }
+                },
+                "variety": {
+                  "description": "Varieties. A bean stores an array of varieties and matches if at least one entry overlaps.",
+                  "type": "array",
+                  "minItems": 1,
+                  "items": {
+                    "type": "string",
+                    "maxLength": 200
+                  }
+                },
+                "elevation": {
+                  "description": "Inclusive elevation range [min, max] in meters above sea level. Match overlapping ranges because exact elevations rarely coincide. Treat a single bean elevation x as [x, x].",
+                  "type": "array",
+                  "minItems": 2,
+                  "maxItems": 2,
+                  "items": {
+                    "type": "number",
+                    "minimum": 0
+                  }
+                }
+              }
+            }
+          },
+          "examples": [
+            {
+              "coffee": {
+                "roast": [
+                  "light",
+                  "medium-light"
+                ]
+              },
+              "bean": {
+                "country": [
+                  "ET"
+                ],
+                "processing": [
+                  "natural"
+                ]
+              }
+            }
+          ]
+        },
+        "author": {
+          "$ref": "#/$defs/author"
+        },
+        "notes": {
+          "type": "string",
+          "maxLength": 4000
+        },
+        "extensions": {
+          "type": "object"
+        },
+        "brewRatio": {
+          "description": "Target finalWeight divided by dose. Use beverage mass in the cup for espresso and total water added for pour-over and immersion. A value of 2.5 means 45 g of espresso from an 18 g dose. A value of 16 means 240 g of water for a 15 g filter dose. A scalable recipe may omit dose, finalWeight or both. When either mass is known, use the ratio to calculate the other.",
+          "type": "number",
+          "exclusiveMinimum": 0
+        }
+      }
+    },
+    "brew": {
+      "description": "A recorded brew. coffeeId refers to the coffee rather than embedding it. One bag can supply dozens of brews, and a reference avoids copying the same coffee into each record.",
+      "type": "object",
+      "required": [
+        "id"
+      ],
+      "dependentRequired": {
+        "bagCode": [
+          "coffeeId"
+        ]
+      },
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/uuidV7"
+        },
+        "date": {
+          "type": "string",
+          "format": "date-time",
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?[+-]\\d{2}:\\d{2}$",
+          "description": "Local brew time with an explicit UTC offset (RFC 3339). The offset preserves the local time of day, including for brews made while traveling. Use an explicit offset rather than the Z suffix, which the pattern forbids. The application uses the same start instant for the UUIDv7 in brew.id and brew.date, so they agree to the millisecond when recorded live. Their timestamps may differ in imported or backdated records. Use brew.date when the two disagree.",
+          "examples": [
+            "2026-09-21T07:32:10+03:00"
+          ]
+        },
+        "recipeId": {
+          "description": "The recipe used for this brew. The referenced recipe must be present in the same document.",
+          "$ref": "#/$defs/uuidV7"
+        },
+        "coffeeId": {
+          "description": "The coffee used for this brew. The referenced coffee must be present in the same document.",
+          "$ref": "#/$defs/uuidV7"
+        },
+        "bagCode": {
+          "description": "The code of the specific bag used, from the bags array of the coffee referenced by coffeeId. A bag has no ID, so this reference uses the code printed in its QR code when available. Specify coffeeId alongside it. If omitted, the bag is unknown and the application determines how to handle days off roast.",
+          "type": "string",
+          "minLength": 1
+        },
+        "name": {
+          "type": "string",
+          "maxLength": 200
+        },
+        "method": {
+          "$ref": "#/$defs/method"
+        },
+        "brewTemperature": {
+          "$ref": "#/$defs/brewTemperature"
+        },
+        "dose": {
+          "description": "Dry coffee dose in grams. Omit it when the dose is unknown.",
+          "$ref": "#/$defs/dose"
+        },
+        "finalWeight": {
+          "description": "Scale reading at the end of brewing, in grams. For espresso, weigh the beverage in the cup. For pour-over and immersion, use the total water poured.",
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "beverageWeight": {
+          "description": "Weight of the beverage in the cup, in grams. In pour-over it differs from finalWeight because the grounds retain about 2 g of water per gram of coffee. Used to calculate extraction yield.",
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "tds": {
+          "description": "Beverage TDS as a percentage measured with a refractometer. Like beverageWeight, this is a measured result. Calculate extraction yield when tds, dose, and beverageWeight are all known.",
+          "type": "number",
+          "minimum": 0,
+          "maximum": 30
+        },
+        "meter": {
+          "description": "The instrument used to measure tds.",
+          "$ref": "#/$defs/meter"
+        },
+        "brewTime": {
+          "description": "Total measured brew time in seconds, from the start of the first pour to the end of drawdown. Use a single value for the recorded duration.",
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "steps": {
+          "description": "Brew steps as recorded. Every step has an explicit time in seconds from the start of brewing. Use one quantity representation throughout the array: measured scale weights or planned targets. Separate observed pressure and temperature may appear next to their targets.",
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/step",
+            "required": [
+              "time"
+            ]
+          },
+          "anyOf": [
+            {
+              "items": {
+                "$ref": "#/$defs/intervalForm"
+              }
+            },
+            {
+              "items": {
+                "$ref": "#/$defs/pointForm"
+              }
+            }
+          ]
+        },
+        "measurements": {
+          "$ref": "#/$defs/measurements"
+        },
+        "brewer": {
+          "$ref": "#/$defs/brewer"
+        },
+        "water": {
+          "$ref": "#/$defs/water"
+        },
+        "grinder": {
+          "$ref": "#/$defs/grinder"
+        },
+        "scale": {
+          "$ref": "#/$defs/scale"
+        },
+        "tasting": {
+          "$ref": "#/$defs/tasting"
+        },
+        "photos": {
+          "description": "Photos of the brew setup, extraction, puck, or cup. Uses the same format as coffee photos. If present, include between one and ten photos.",
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 10,
+          "items": {
+            "$ref": "#/$defs/photo"
+          }
+        },
+        "notes": {
+          "type": "string",
+          "maxLength": 4000
+        },
+        "author": {
+          "$ref": "#/$defs/author"
+        },
+        "extensions": {
+          "type": "object"
+        }
+      }
+    },
+    "bean": {
+      "description": "Origin of one coffee component, including country, farm, process, and varieties. Use one component for a single origin or several for a blend, with each component's share in percentage. A component belongs to its containing coffee and has no separate ID or references. Identically described components in different catalog entries are tracked separately.",
+      "type": "object",
+      "minProperties": 1,
+      "additionalProperties": false,
+      "properties": {
+        "name": {
+          "type": "string",
+          "description": "Lot name used by the roaster or supplier."
+        },
+        "percentage": {
+          "description": "This component's percentage of the coffee. Omit for a single origin. Blend percentages should total 100. The schema does not enforce the sum because roasters may omit proportions or publish rounded values.",
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "maximum": 100
+        },
+        "url": {
+          "type": "string",
+          "format": "uri",
+          "description": "The roaster's page for the lot."
+        },
+        "country": {
+          "type": "string",
+          "description": "Country where the coffee was grown. Use an ISO 3166-1 alpha-2 code, such as BO, for matching similar coffees. The UI displays the country name."
+        },
+        "region": {
+          "type": "string"
+        },
+        "farm": {
+          "type": "string",
+          "description": "Farm, washing station, or mill."
+        },
+        "producer": {
+          "type": "string",
+          "description": "Farmer or producer."
+        },
+        "processing": {
+          "description": "Processing method. The vocabulary is open to new and experimental processes.",
+          "type": "string",
+          "examples": [
+            "washed",
+            "natural",
+            "honey",
+            "anaerobic",
+            "carbonic-maceration",
+            "wet-hulled"
+          ]
+        },
+        "variety": {
+          "description": "Botanical varieties in this coffee component.",
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "elevation": {
+          "description": "Growing elevation in metres above sea level, as a number or a [min, max] range. Write a single elevation as a number and a range only when min < max. Readers accept [a, a] as a. A reversed range violates the document rules, although the schema does not enforce this.",
+          "oneOf": [
+            {
+              "type": "number",
+              "minimum": 0
+            },
+            {
+              "type": "array",
+              "minItems": 2,
+              "maxItems": 2,
+              "items": {
+                "type": "number",
+                "minimum": 0
+              }
+            }
+          ]
+        },
+        "harvest": {
+          "description": "Harvest season, for example 2024 or 2024/25. Distinguishes harvests even when the roast date is the same.",
+          "type": "string",
+          "maxLength": 40
+        },
+        "extensions": {
+          "type": "object"
+        }
+      }
+    },
+    "coffee": {
+      "description": "A catalog item covering one roaster, name, roast level, and origin or blend. Its beans describe the composition, recipeIds point to recommended brewing recipes, and bags describe specific purchased or packed bags. Bean components and bags do not have their own IDs.",
+      "type": "object",
+      "required": [
+        "id",
+        "beans"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/uuidV7"
+        },
+        "roaster": {
+          "type": "string",
+          "description": "Coffee roaster."
+        },
+        "name": {
+          "type": "string",
+          "description": "Name printed on the bag, such as Ethiopia Yirgacheffe for a single origin or Strong Blend No. 3 for a blend."
+        },
+        "code": {
+          "type": "string",
+          "description": "Catalog product code from the bag's QR code or sticker."
+        },
+        "url": {
+          "type": "string",
+          "format": "uri",
+          "description": "The roaster's page for the bag."
+        },
+        "roast": {
+          "description": "Roast level or intended brew style in a single string. The open vocabulary supports professional roast labels, everyday terms, and labels such as for milk drinks or for cezve. The UI can suggest known values and accept custom ones.",
+          "type": "string",
+          "examples": [
+            "light",
+            "medium-light",
+            "medium",
+            "medium-dark",
+            "dark",
+            "Cinnamon",
+            "City",
+            "City+",
+            "Full City",
+            "Full City+",
+            "Vienna",
+            "French",
+            "filter",
+            "espresso",
+            "omni",
+            "for milk",
+            "for cezve"
+          ]
+        },
+        "recipeIds": {
+          "description": "Recipes recommended for this coffee. A roaster may link V60, espresso, and cezve recipes to one catalog item. Recommendations apply to the whole coffee, including a blend, rather than to individual components. The relation is many-to-many and explicit only here. To find the coffees that reference a recipe, scan the list. Each referenced recipe must be present in the document.",
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/uuidV7"
+          }
+        },
+        "photos": {
+          "description": "Photos of the bag, such as its label, QR code, or beans. Each entry uses a uri or the name of a file in the profile archive, as for brew photos. The limit of ten entries applies per record. The application that assembles the document is responsible for the total size of photos in the archive.",
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 10,
+          "items": {
+            "$ref": "#/$defs/photo"
+          }
+        },
+        "beans": {
+          "description": "Coffee composition. One entry denotes a single origin and several denote a blend. Use percentage for each component's share. An empty array indicates that the composition is unknown.",
+          "type": "array",
+          "minItems": 0,
+          "items": {
+            "$ref": "#/$defs/bean"
+          }
+        },
+        "bags": {
+          "description": "Individual bags of this coffee, one per purchase. A roaster's catalog item can omit the list. A buyer can record each bag with its own roast date and weight.",
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/bag"
+          }
+        },
+        "scores": {
+          "description": "Coffee scores in published cupping systems, such as SCA Q 85.5 with tasting notes. Scores apply to the coffee, including the whole blend. Entries may repeat a scoring system.",
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/cuppingScore"
+          }
+        },
+        "extensions": {
+          "type": "object"
+        }
+      }
+    },
+    "bag": {
+      "description": "An individual bag of coffee, with its roast date, weight, and identifying code when available. A bag has no ID of its own. If several bags are recorded and a bag has no code, a brew cannot identify it precisely or reliably determine its age after roasting.",
+      "type": "object",
+      "minProperties": 1,
+      "additionalProperties": false,
+      "properties": {
+        "code": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 4296,
+          "description": "The bag's exact QR-code contents, such as a product code or a URL. Unlike coffee.code, it identifies the individual bag referenced by brew.bagCode. Codes must be unique within the containing coffee. The schema does not check this. Treat the string as untrusted. If an application interprets it as a URL, apply the photo.uri rules: allow HTTPS only and perform no request without the user's knowledge. The limit of 4,296 characters comes from a version 40 QR code in alphanumeric mode and also accommodates its 2,953-byte binary mode."
+        },
+        "roastDate": {
+          "type": "string",
+          "format": "date",
+          "description": "Roast date in ISO 8601 YYYY-MM-DD format. A bag has one roast date. A later batch of the same coffee is a different bag."
+        },
+        "weight": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "description": "Bag weight in grams, for example 250 g or 1,000 g."
+        },
+        "info": {
+          "type": "string",
+          "description": "Bag storage and packaging, such as pre-ground, nitrogen flushed, frozen, or vacuum container."
+        }
+      }
+    },
+    "method": {
+      "description": "The type of coffee beverage. Specify the brewing device in brewer.type. The vocabulary in docs/catalogs/methods.json is open.",
+      "type": "string",
+      "examples": [
+        "espresso",
+        "filter",
+        "flashbrew",
+        "coldbrew",
+        "turkish",
+        "moka",
+        "cupping"
+      ]
+    },
+    "brewTemperature": {
+      "description": "Brewing temperature in °C, a brewing setting. A recorded brew uses one measured value, while recipe.brewTemperature accepts a number or a [min, max] pair. Individual steps can override the recipe temperature.",
+      "type": "number",
+      "minimum": 0,
+      "maximum": 100
+    },
+    "dose": {
+      "description": "Mass of ground coffee in grams. Applies to espresso and other brewing methods.",
+      "type": "number",
+      "exclusiveMinimum": 0,
+      "maximum": 1000
+    },
+    "preparationStep": {
+      "description": "An action performed before the timer starts. Its position at the start of recipe.steps determines when to perform it.",
+      "type": "object",
+      "required": [
+        "action"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "action": {
+          "type": "string",
+          "minLength": 1,
+          "examples": [
+            "attachFilter",
+            "addGrounds"
+          ]
+        },
+        "comment": {
+          "type": "string",
+          "maxLength": 500
+        }
+      }
+    },
+    "step": {
+      "description": "A brewing step. The time field gives its start in seconds from the start of brewing. The duration field gives its length, when known. In recipe steps after the first timed step, omit time to start when the previous step completes. Values inside target are planned. Observations outside target describe conditions by the end of the step. Supply a target, an observed weight or an action.",
+      "type": "object",
+      "additionalProperties": false,
+      "anyOf": [
+        {
+          "required": [
+            "target"
+          ]
+        },
+        {
+          "required": [
+            "weight"
+          ]
+        },
+        {
+          "required": [
+            "action"
+          ]
+        }
+      ],
+      "dependentRequired": {
+        "limit": [
+          "target"
+        ]
+      },
+      "dependentSchemas": {
+        "ramp": {
+          "description": "A ramp applies to a numeric pressure or flow target. A target set to current uses the reading at the start of the step as a fixed setpoint.",
+          "required": [
+            "target"
+          ],
+          "properties": {
+            "target": {
+              "anyOf": [
+                {
+                  "required": [
+                    "pressure"
+                  ],
+                  "properties": {
+                    "pressure": {
+                      "type": "number"
+                    }
+                  }
+                },
+                {
+                  "required": [
+                    "flow"
+                  ],
+                  "properties": {
+                    "flow": {
+                      "type": "number"
+                    }
+                  }
+                }
+              ]
+            }
+          }
+        },
+        "until": {
+          "description": "An exit condition belongs to a step the machine or barista performs, so it requires a target or an action. A weight reading by itself describes a completed observation.",
+          "anyOf": [
+            {
+              "required": [
+                "target"
+              ]
+            },
+            {
+              "required": [
+                "action"
+              ]
+            }
+          ]
+        }
+      },
+      "allOf": [
+        {
+          "description": "A pressure target and pressure limit cannot appear in the same step. The limit constrains the variable that the pump does not target.",
+          "not": {
+            "required": [
+              "target",
+              "limit"
+            ],
+            "properties": {
+              "target": {
+                "type": "object",
+                "required": [
+                  "pressure"
+                ]
+              },
+              "limit": {
+                "type": "object",
+                "required": [
+                  "pressure"
+                ]
+              }
+            }
+          }
+        },
+        {
+          "description": "A flow target and flow limit cannot appear in the same step. The limit constrains the variable that the pump does not target.",
+          "not": {
+            "required": [
+              "target",
+              "limit"
+            ],
+            "properties": {
+              "target": {
+                "type": "object",
+                "required": [
+                  "flow"
+                ]
+              },
+              "limit": {
+                "type": "object",
+                "required": [
+                  "flow"
+                ]
+              }
+            }
+          }
+        },
+        {
+          "description": "A ramp starting value must use the same variable as the numeric target it approaches. A ramp.from.pressure value requires numeric target.pressure.",
+          "not": {
+            "required": [
+              "ramp"
+            ],
+            "properties": {
+              "ramp": {
+                "type": "object",
+                "required": [
+                  "from"
+                ],
+                "properties": {
+                  "from": {
+                    "type": "object",
+                    "required": [
+                      "pressure"
+                    ]
+                  }
+                }
+              },
+              "target": {
+                "type": "object",
+                "not": {
+                  "required": [
+                    "pressure"
+                  ],
+                  "properties": {
+                    "pressure": {
+                      "type": "number"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "description": "A ramp.from.flow value requires numeric target.flow.",
+          "not": {
+            "required": [
+              "ramp"
+            ],
+            "properties": {
+              "ramp": {
+                "type": "object",
+                "required": [
+                  "from"
+                ],
+                "properties": {
+                  "from": {
+                    "type": "object",
+                    "required": [
+                      "flow"
+                    ]
+                  }
+                }
+              },
+              "target": {
+                "type": "object",
+                "not": {
+                  "required": [
+                    "flow"
+                  ],
+                  "properties": {
+                    "flow": {
+                      "type": "number"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "required": [
+              "action"
+            ],
+            "properties": {
+              "action": {
+                "const": "pause"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "duration"
+            ]
+          }
+        },
+        {
+          "if": {
+            "required": [
+              "weight"
+            ]
+          },
+          "then": {
+            "required": [
+              "time"
+            ]
+          }
+        }
+      ],
+      "properties": {
+        "time": {
+          "description": "Start in seconds from the start of brewing. In a recipe, a step after the first timed step may omit time to start when the preceding step finishes. Recorded brew steps always give time.",
+          "type": "number",
+          "minimum": 0
+        },
+        "duration": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "description": "Step duration in seconds. Provide it for a pause. Omit it when the duration is unknown, for example when it depends on the selected serving size."
+        },
+        "target": {
+          "description": "Planned values by the end of this step. Specify a cumulative quantity using scale weight or the ratio of that weight to the dry coffee dose. An explicit step temperature or the unheated mode overrides the recipe temperature. Pump pressure and flow remain step controls, distinct from measurements.",
+          "type": "object",
+          "minProperties": 1,
+          "additionalProperties": false,
+          "properties": {
+            "weight": {
+              "description": "Cumulative target scale reading at the end of this step, in grams.",
+              "type": "number",
+              "minimum": 0
+            },
+            "temperature": {
+              "description": "Target water temperature for the step in °C. Overrides brewTemperature.",
+              "type": "number",
+              "minimum": 0,
+              "maximum": 100
+            },
+            "pressure": {
+              "description": "Target pressure for the step in bar, such as 3 bar for preinfusion and 9 bar for extraction. With current, read the pressure once at the start of the step and use that value as the setpoint until the step ends. Record the measured curve in measurements.pressure.",
+              "oneOf": [
+                {
+                  "type": "number",
+                  "minimum": 0
+                },
+                {
+                  "const": "current"
+                }
+              ]
+            },
+            "flow": {
+              "description": "Target water flow for the step in mL/s. With current, read the flow once at the start of the step and use that value as the setpoint until the step ends. Profiling machines can target flow instead of pressure. A Slayer profile can, for example, use 2.0 and 1.6 mL/s steps under the same 9 bar limit. During preinfusion the pump can already deliver water before any beverage reaches the scale. Record the measured curve in measurements.flow.",
+              "oneOf": [
+                {
+                  "type": "number",
+                  "minimum": 0
+                },
+                {
+                  "const": "current"
+                }
+              ]
+            },
+            "brewRatio": {
+              "description": "Cumulative target weight at the end of this step divided by the dry coffee dose. When the dose is known, multiply target.brewRatio by the dose to calculate the target weight. Reaching that weight ends the step just as reaching target.weight does. Use beverage mass in the cup for espresso and cumulative water added for pour-over and immersion. With an 18 g espresso dose, 2.5 means 45 g of beverage in the cup by the end of the step. With a 15 g filter dose, 2.5 means 37.5 g of water added since the start of brewing. The amount to pour in this step is the difference from the previous cumulative water target.",
+              "type": "number",
+              "minimum": 0
+            },
+            "temperatureMode": {
+              "description": "Use the available water without heating it during this step. This overrides recipe.brewTemperature, including when an unheated pour follows a hot bloom. An explicit Celsius target for this step is a separate alternative.",
+              "const": "unheated"
+            }
+          },
+          "not": {
+            "anyOf": [
+              {
+                "required": [
+                  "weight",
+                  "brewRatio"
+                ]
+              },
+              {
+                "required": [
+                  "temperature",
+                  "temperatureMode"
+                ]
+              }
+            ]
+          }
+        },
+        "limit": {
+          "description": "Upper bound on a second variable while the machine holds the target. For example, a Slayer profile may target 2.0 mL/s with a 9 bar pressure limit. The machine pursues the target up to the limit on the other variable. The same variable cannot be both a target and a limit in a step. Omitting a limit can change the meaning of the step. The sample profiles set one in 51 of 79 Gaggiuino steps (restriction) and 26 of 42 GaggiMate phases (pump).",
+          "type": "object",
+          "minProperties": 1,
+          "additionalProperties": false,
+          "properties": {
+            "pressure": {
+              "description": "Maximum pressure in bar. In a flow-controlled step, the pump pursues the flow target until it reaches this pressure.",
+              "type": "number",
+              "minimum": 0
+            },
+            "flow": {
+              "description": "Maximum flow in mL/s. In a pressure-controlled step, the pump pursues the pressure target until it reaches this flow.",
+              "type": "number",
+              "minimum": 0
+            }
+          }
+        },
+        "ramp": {
+          "description": "How the machine approaches a numeric pressure or flow target from its starting value. Set shape for a gradual transition and use at most one of duration, weight or volume to define its progress. If all three are omitted, the machine determines the ramp duration. The step holds the target after the ramp finishes. With no ramp, the machine applies the target immediately.",
+          "type": "object",
+          "required": [
+            "shape"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "duration": {
+              "description": "Seconds from the start of the step to reach the target. When both durations are provided, the application checks that the ramp duration is at most the step duration.",
+              "type": "number",
+              "exclusiveMinimum": 0
+            },
+            "weight": {
+              "description": "Increase in the scale reading, in grams, from the start of the step to reach the target. Use beverage mass in the cup for espresso and the mass of water added for pour-over and immersion.",
+              "type": "number",
+              "exclusiveMinimum": 0
+            },
+            "volume": {
+              "description": "Volume of brewing water delivered, in mL, from the start of the step to reach the target.",
+              "type": "number",
+              "exclusiveMinimum": 0
+            },
+            "shape": {
+              "description": "Approach curve. With smooth, the machine determines the curve. For other shapes, t is the fraction of the configured duration, weight gain or water volume reached since the start of the step, bounded to 0 through 1. The fraction p of the change in setpoint is p = t for linear, p = t^2 for ease-in, p = 1 - (1-t)^2 for ease-out, and p = 2t^2 when t < 0.5 or p = 1 - 2(1-t)^2 otherwise for ease-in-out.",
+              "enum": [
+                "linear",
+                "ease-in",
+                "ease-out",
+                "ease-in-out",
+                "smooth"
+              ]
+            },
+            "from": {
+              "description": "Ramp starting value. If absent, use the actual sensor reading at the start of the step. This is the default across the three sample machines and is used in 21 of 25 ramps. The starting value must use the same variable as the target.",
+              "type": "object",
+              "minProperties": 1,
+              "maxProperties": 1,
+              "additionalProperties": false,
+              "properties": {
+                "pressure": {
+                  "description": "Starting ramp pressure in bar.",
+                  "type": "number",
+                  "minimum": 0
+                },
+                "flow": {
+                  "description": "Starting ramp flow in mL/s.",
+                  "type": "number",
+                  "minimum": 0
+                }
+              }
+            }
+          },
+          "not": {
+            "anyOf": [
+              {
+                "required": [
+                  "duration",
+                  "weight"
+                ]
+              },
+              {
+                "required": [
+                  "duration",
+                  "volume"
+                ]
+              },
+              {
+                "required": [
+                  "weight",
+                  "volume"
+                ]
+              }
+            ]
+          }
+        },
+        "until": {
+          "description": "Early sensor-based exit. Evaluate each pressure and flow comparison independently, including when several apply to the same measurement. End the step when any comparison is satisfied or the water volume threshold is reached, even before duration elapses. Set the time limit in duration. The step also ends on reaching target.weight or the weight calculated from target.brewRatio when the dose is known. The sample profiles use early exits in 49 of 79 Gaggiuino steps (stopConditions), 12 of 42 GaggiMate phases (targets), and 9 of 11 Decent steps (exit). A fixed timeline without these conditions would miss the earlier transitions that occur on the machine.",
+          "type": "object",
+          "minProperties": 1,
+          "additionalProperties": false,
+          "properties": {
+            "pressure": {
+              "description": "Compare measured pressure with thresholds in bar.",
+              "$ref": "#/$defs/thresholdComparisons"
+            },
+            "flow": {
+              "description": "Compare measured water flow with thresholds in mL/s.",
+              "$ref": "#/$defs/thresholdComparisons"
+            },
+            "volume": {
+              "description": "End the step when this volume of water has been delivered, in mL. Count from the start of this step. Use recipe.volume for a limit counted from the start of brewing.",
+              "type": "number",
+              "exclusiveMinimum": 0
+            }
+          }
+        },
+        "weight": {
+          "description": "Measured scale reading at the end of the step in grams, recorded as a point on the chart. Derive flow from weight and time.",
+          "type": "number"
+        },
+        "temperature": {
+          "description": "Measured water temperature at the end of the step in °C. Store the target in target.temperature.",
+          "type": "number",
+          "minimum": 0,
+          "maximum": 100
+        },
+        "pressure": {
+          "description": "Measured pressure at the end of the step in bar. Store the target in target.pressure.",
+          "type": "number",
+          "minimum": 0
+        },
+        "action": {
+          "description": "Machine-readable action from an open vocabulary. Use pause with a duration for an explicit waiting step. Use other actions to distinguish bloom, preinfusion, stirring or handling steps when the quantities alone are insufficient.",
+          "type": "string",
+          "examples": [
+            "pour",
+            "bloom",
+            "preinfusion",
+            "wait",
+            "pause",
+            "stir",
+            "swirl",
+            "press",
+            "flip",
+            "remove",
+            "drawdown"
+          ]
+        },
+        "comment": {
+          "type": "string",
+          "maxLength": 500,
+          "description": "Human-readable text that supplements the action code."
+        }
+      }
+    },
+    "thresholdComparisons": {
+      "type": "object",
+      "minProperties": 1,
+      "additionalProperties": false,
+      "properties": {
+        "gt": {
+          "description": "The reading is greater than this value.",
+          "type": "number",
+          "minimum": 0
+        },
+        "gte": {
+          "description": "The reading is greater than or equal to this value.",
+          "type": "number",
+          "minimum": 0
+        },
+        "lt": {
+          "description": "The reading is less than this value.",
+          "type": "number",
+          "minimum": 0
+        },
+        "lte": {
+          "description": "The reading is less than or equal to this value.",
+          "type": "number",
+          "minimum": 0
+        }
+      }
+    },
+    "intervalForm": {
+      "description": "Interval representation for planned steps. Use target.weight or target.brewRatio for a cumulative quantity and provide duration when known. Measured scale weights belong to the separate point representation.",
+      "not": {
+        "required": [
+          "weight"
+        ]
+      }
+    },
+    "pointForm": {
+      "description": "Point representation for a measured scale weight at a time. Points have no duration, target.weight or target.brewRatio. Other targets, such as temperature or pressure, can coexist with measured weights.",
+      "not": {
+        "anyOf": [
+          {
+            "required": [
+              "duration"
+            ]
+          },
+          {
+            "required": [
+              "target"
+            ],
+            "properties": {
+              "target": {
+                "anyOf": [
+                  {
+                    "required": [
+                      "weight"
+                    ]
+                  },
+                  {
+                    "required": [
+                      "brewRatio"
+                    ]
+                  }
+                ]
+              }
+            }
+          }
+        ]
+      }
+    },
+    "measurements": {
+      "description": "Raw time series from the scale or brewer, stored as parallel arrays of equal length. Supply seconds and at least one nonempty data series. Omit weight if no scale readings were recorded. Entry i in each column corresponds to seconds[i]. Keep source values. Smoothed weight and the rate of beverage weight gain are derived from weight and depend on the algorithm version. Water flow measures pump output before the puck and cannot be reconstructed from scale weight.",
+      "type": "object",
+      "minProperties": 2,
+      "required": [
+        "seconds"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "seconds": {
+          "description": "Strictly increasing seconds from the start of brewing.",
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "number",
+            "minimum": 0
+          }
+        },
+        "weight": {
+          "description": "Scale readings in grams.",
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "number"
+          }
+        },
+        "temperature": {
+          "description": "Temperature in °C when measured by the source.",
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "number"
+          }
+        },
+        "pressure": {
+          "description": "Pressure in bar when supplied by the source, such as an espresso machine.",
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "number"
+          }
+        },
+        "flow": {
+          "description": "Pump water flow in mL/s. This value cannot be derived from scale weight. During preinfusion, the pump delivers water to the puck before it reaches the cup. For example, a GaggiMate trace reports 33.9 mL pumped in 21 seconds while the cup gains 11.3 g. Calculate the rate of weight gain separately from weight and seconds.",
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "number"
+          }
+        },
+        "target": {
+          "description": "Setpoint curves describe what the machine targeted at each sample. Comparing them with measurements shows how the shot followed the plan. A recipe's steps specify discrete targets, while these curves record the ramp between phases. In 31 sampled GaggiMate brews, target pressure changed in all 31 and target flow changed in 26. The temperature, pressure, and flow keys match the corresponding step targets.",
+          "type": "object",
+          "minProperties": 1,
+          "additionalProperties": false,
+          "properties": {
+            "temperature": {
+              "description": "Target temperature in °C.",
+              "type": "array",
+              "minItems": 1,
+              "items": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              }
+            },
+            "pressure": {
+              "description": "Target pressure in bar.",
+              "type": "array",
+              "minItems": 1,
+              "items": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              }
+            },
+            "flow": {
+              "description": "Target water flow in mL/s.",
+              "type": "array",
+              "minItems": 1,
+              "items": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              }
+            }
+          }
+        },
+        "custom": {
+          "description": "Additional series for a particular machine or sensor, such as pump flow, group temperature, or motor current. Keeping them in this object lets validation catch misspellings of standard columns. The values array must have the same length as seconds. Use null for samples the source did not report. Prefer a vendor prefix followed by a dot, such as gaggimate.puckResistance, to distinguish different formulas. Use a standard column for measurements shared across machines so the same quantity can be compared on one chart.",
+          "type": "object",
+          "minProperties": 1,
+          "propertyNames": {
+            "pattern": "^[a-zA-Z][a-zA-Z0-9]*(\\.[a-zA-Z0-9]+)*$"
+          },
+          "additionalProperties": {
+            "type": "object",
+            "required": [
+              "values"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "values": {
+                "description": "Values at the sample times in seconds. Use null when a sample is unavailable.",
+                "type": "array",
+                "minItems": 1,
+                "items": {
+                  "type": [
+                    "number",
+                    "null"
+                  ]
+                }
+              },
+              "unit": {
+                "description": "Display unit, such as bar, mL/s, or °C. The schema treats it as a label.",
+                "type": "string",
+                "maxLength": 20
+              },
+              "label": {
+                "description": "Human-readable axis label for an application unfamiliar with this measurement.",
+                "type": "string",
+                "maxLength": 100
+              }
+            }
+          }
+        }
+      }
+    },
+    "brewer": {
+      "description": "Brewing device.",
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "type": {
+          "description": "Device geometry category. The vocabulary in docs/catalogs/brewer-types.json is open.",
+          "type": "string",
+          "examples": [
+            "cone-dripper",
+            "flat-bottom-dripper",
+            "aeropress",
+            "espresso-machine",
+            "moka",
+            "french-press"
+          ]
+        },
+        "brand": {
+          "description": "Brand printed on the device, as a user would search for it. It may differ from the legal manufacturer or overlap with the model name.",
+          "type": "string"
+        },
+        "model": {
+          "type": "string"
+        },
+        "info": {
+          "type": "string",
+          "description": "Device settings used for this brew."
+        },
+        "notes": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 4000,
+          "description": "Notes about the device itself, such as its condition, purchase source, and modifications. These apply across brews with the device."
+        },
+        "parts": {
+          "description": "Parts selected for the brew, such as a filter, basket, or screen. Record one for each slot.",
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "type"
+            ],
+            "properties": {
+              "type": {
+                "description": "Part slot. The vocabulary in docs/catalogs/brewer-parts.json is open.",
+                "type": "string",
+                "examples": [
+                  "filter",
+                  "basket",
+                  "cap"
+                ]
+              },
+              "brand": {
+                "type": "string"
+              },
+              "model": {
+                "type": "string"
+              }
+            }
+          }
+        }
+      }
+    },
+    "water": {
+      "description": "Water composition and properties. Brewing temperature is recorded separately as brewTemperature.",
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200,
+          "description": "The user's display name for the water. For custom blends, the formula can serve as the name, for example 15K+5Na+20MgCl2+10MgSO4+10CaCl2. An application can derive a label from composition and should preserve a name entered by the user."
+        },
+        "composition": {
+          "description": "Water composition by additive, ion, or salt. Contributions add together. For example, 20 from MgCl2 and 10 from MgSO4, both in ppm as CaCO3, give a magnesium hardness of 30. Avoid recording the same material as both an ion and its salt, which double-counts its contribution. The schema checks neither balance nor conversions from salts to ions. Record aggregate hardness, alkalinity, and tds separately.",
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 20,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "compound",
+              "amount",
+              "unit"
+            ],
+            "properties": {
+              "compound": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 20,
+                "description": "Ion or salt as named in the recipe source. The vocabulary is open and the schema does not convert Mg to MgSO4 or vice versa. Use a middle dot for hydrates. With mgPerL the amount is the mass of the hydrate. With ppmCaCO3 the hydrate and anhydrous salt use the same equivalent value.",
+                "examples": [
+                  "K",
+                  "Na",
+                  "Mg",
+                  "Ca",
+                  "NaCl",
+                  "KCl",
+                  "MgCl2",
+                  "MgSO4",
+                  "CaCl2",
+                  "CaSO4",
+                  "NaHCO3",
+                  "KHCO3",
+                  "MgSO4·7H2O",
+                  "CaCl2·2H2O"
+                ]
+              },
+              "amount": {
+                "type": "number",
+                "minimum": 0,
+                "description": "Concentration of the component expressed in unit."
+              },
+              "unit": {
+                "description": "Concentration unit, required for every component. For example, 20 ppm as CaCO3 of magnesium is about 4.9 mg/L of magnesium, a factor of 4.1. SCA and some water calculators use ppm as CaCO3. Barista Hustle and Rao/Perger use mg/L of the ion itself.",
+                "type": "string",
+                "enum": [
+                  "ppmCaCO3",
+                  "mgPerL"
+                ]
+              }
+            }
+          }
+        },
+        "sourceTds": {
+          "type": "number",
+          "minimum": 0,
+          "description": "TDS of the base water before additives, in ppm. This records the starting point for distilled, reverse-osmosis, or bottled water used for a custom blend. Use 0 for distilled water."
+        },
+        "tds": {
+          "type": "number",
+          "minimum": 0,
+          "description": "TDS of the water used for brewing in ppm, including additives. The source document called this ppm. When there are no additives, this equals sourceTds. For unchanged bottled water, this value is sufficient."
+        },
+        "ec": {
+          "type": "number",
+          "minimum": 0,
+          "description": "Electrical conductivity of the solution in µS/cm at 25 °C. The instrument measures EC and derives TDS by applying its conversion factor. EC is comparable across instruments even when their TDS factors differ. This value describes the same solution as tds."
+        },
+        "meter": {
+          "$ref": "#/$defs/meter"
+        },
+        "hardness": {
+          "type": "number",
+          "minimum": 0,
+          "description": "Total hardness (GH), in ppm as CaCO3, using SCA water-standard terminology."
+        },
+        "alkalinity": {
+          "type": "number",
+          "minimum": 0,
+          "description": "Alkalinity (KH), in ppm as CaCO3."
+        },
+        "producer": {
+          "type": "string",
+          "description": "Brand of the water or water treatment system."
+        },
+        "additives": {
+          "type": "string",
+          "description": "Mineral additives as a single string, such as a packet brand or Third Wave Water. Use composition for individual components."
+        },
+        "notes": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 4000,
+          "description": "Notes about the water itself, such as its source, filter, and storage."
+        }
+      }
+    },
+    "grinder": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "brand": {
+          "description": "Brand printed on the device, as a user would search for it. It may differ from the legal manufacturer or overlap with the model name.",
+          "type": "string"
+        },
+        "model": {
+          "type": "string"
+        },
+        "parts": {
+          "description": "Grinder parts used for this brew, such as burrs, a slow feeder, or a blind shaker. Record one per slot. Omit unselected parts, such as the stock burrs.",
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "type"
+            ],
+            "properties": {
+              "type": {
+                "description": "Part slot. The vocabulary in docs/catalogs/grinder-parts.json is open.",
+                "type": "string",
+                "examples": [
+                  "burrs",
+                  "slow-feeder"
+                ]
+              },
+              "brand": {
+                "type": "string"
+              },
+              "model": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "grindSetting": {
+          "description": "Grind setting as shown on the grinder. Use a string because scales differ and can be compound, such as 2 turns + 3 clicks. For a recorded brew, use the displayed tick label. For recipes, a recommendation can be a single setting or a range as published. For models in docs/catalogs/grinders.json, use the model's tick labels.",
+          "type": "string",
+          "maxLength": 100
+        },
+        "grindSizeMicrons": {
+          "description": "Distance between the burrs in micrometres, measured with a feeler gauge or derived from the calibrated scale. This value describes burr spacing rather than particle size.",
+          "type": "number",
+          "minimum": 0
+        },
+        "rpm": {
+          "description": "Burr speed in revolutions per minute. A gearbox may make burr speed differ from motor speed. At the same grind setting, speed affects particle distribution and heating.",
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "info": {
+          "description": "Grinding details for this brew, such as slow feeding, RDT, bellows, or a single-dose hopper.",
+          "type": "string"
+        },
+        "notes": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 4000,
+          "description": "Notes about the grinder itself, such as condition, alignment, or purchase source. These apply across brews with the grinder."
+        }
+      }
+    },
+    "scale": {
+      "description": "The scale used to collect the readings. Its model is optional and helps interpret curves because scales can have different measurement errors.",
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "brand": {
+          "description": "Brand printed on the device, as a user would search for it. It may differ from the legal manufacturer or overlap with the model name.",
+          "type": "string"
+        },
+        "model": {
+          "type": "string"
+        },
+        "firmware": {
+          "description": "Scale firmware version. Data frames may need different parsing across revisions of the same model.",
+          "type": "string"
+        }
+      }
+    },
+    "meter": {
+      "description": "The instrument used for the measurement and its conversion settings. A TDS meter or refractometer applies its own conversion factor to the measured quantity, so recording the device helps compare results. This is a snapshot at the time of measurement, like brewer or grinder.",
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "type": {
+          "description": "Instrument category. It determines what factor converts: from µS/cm to ppm for tds, or from Brix to percent TDS for refractometer. The vocabulary is open.",
+          "type": "string",
+          "examples": [
+            "tds",
+            "conductivity",
+            "refractometer",
+            "titration"
+          ]
+        },
+        "brand": {
+          "description": "Brand printed on the device, as a user would search for it. It may differ from the legal manufacturer or overlap with the model name.",
+          "type": "string"
+        },
+        "model": {
+          "type": "string"
+        },
+        "factor": {
+          "description": "Dimensionless factor the meter applies to its measurement. TDS meter factors include 0.5 (NaCl), 0.55 (KCl), 0.7 (442), and other vendor values. General-purpose Brix refractometers typically use 0.85 to convert Brix to TDS. Omit the factor for coffee refractometers such as VST, Atago PAL-COFFEE, and DiFluid R2, which compute TDS with a nonlinear algorithm.",
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "factorBasis": {
+          "description": "Solution or scale used to calibrate factor. The string is open to accommodate vendor-specific calibration labels.",
+          "type": "string",
+          "examples": [
+            "NaCl",
+            "KCl",
+            "442",
+            "brix"
+          ]
+        },
+        "info": {
+          "type": "string",
+          "description": "Other instrument details, such as calibration date, temperature compensation, and condition."
+        }
+      }
+    },
+    "tasting": {
+      "description": "Sensory results, including the rating, tasting notes, and cupping scores. Record measured TDS and the instrument in brew. The optional fields allow additions such as tasting-wheel details or cupping protocol.",
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "rating": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 10,
+          "description": "The user's subjective rating."
+        },
+        "scores": {
+          "description": "Cupping scores assigned to this brew. Record the roaster's coffee scores in coffee.scores.",
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/cuppingScore"
+          }
+        },
+        "notes": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "Tasting notes."
+        },
+        "comment": {
+          "type": "string",
+          "maxLength": 2000
+        }
+      }
+    },
+    "cuppingScore": {
+      "type": "object",
+      "description": "Cupping score expressed on its system's own scale. It is separate from tasting.rating, and scores from different systems are not directly comparable.",
+      "required": [
+        "system",
+        "score"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "system": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200,
+          "examples": [
+            "sca-q",
+            "sca-cva",
+            "rraf"
+          ],
+          "description": "Scoring system code from the open vocabulary in docs/catalogs/cupping-systems.json."
+        },
+        "score": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 999
+        },
+        "description": {
+          "type": "string",
+          "maxLength": 2000
+        }
+      }
+    },
+    "author": {
+      "description": "The person and application associated with the record. At the document level, identifies who generated the file. On a recipe or brew, identifies the contributor. Anyone with the file can read this information. Avoid including private personal data.",
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "name": {
+          "type": "string",
+          "maxLength": 200,
+          "description": "Roaster, barista, or handle."
+        },
+        "url": {
+          "type": "string",
+          "format": "uri",
+          "description": "The author's page or the profile source."
+        },
+        "app": {
+          "type": "string"
+        },
+        "appVersion": {
+          "type": "string"
+        },
+        "platform": {
+          "type": "string",
+          "examples": [
+            "ios",
+            "android",
+            "web"
+          ]
+        }
+      }
+    },
+    "photo": {
+      "description": "A photo referenced by URL or a file in the profile archive. Treat both fields as untrusted. Fetch uri only with the user's knowledge, since the request reveals the user's IP address and access time to the host. Resolve file only within its archive, even after it passes the schema pattern. Photos may include EXIF dates and coordinates. Applications are responsible for removing that metadata before sharing.",
+      "type": "object",
+      "additionalProperties": false,
+      "anyOf": [
+        {
+          "required": [
+            "uri"
+          ]
+        },
+        {
+          "required": [
+            "file"
+          ]
+        }
+      ],
+      "properties": {
+        "uri": {
+          "description": "HTTPS only. The application opens this URL, and an unencrypted connection would expose the image and the access itself to intermediaries. Schemes such as data:, file:, and javascript: are also disallowed.",
+          "type": "string",
+          "format": "uri",
+          "pattern": "^https://",
+          "maxLength": 2000
+        },
+        "file": {
+          "description": "Relative path to a file within the profile archive. Keep image data outside the JSON. Leading slashes, parent directory segments (..), backslashes, and colons are prohibited to keep untrusted paths within the archive.",
+          "type": "string",
+          "maxLength": 300,
+          "pattern": "^(?!.*(^|/)\\.\\.(/|$))(?!/)[^\\\\:]+$"
+        },
+        "caption": {
+          "type": "string",
+          "maxLength": 300
+        }
+      }
+    }
+  }
+}

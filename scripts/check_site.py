@@ -100,7 +100,7 @@ def main():
               f"{relative}: expected one analytics consent module")
         check("mc.yandex.ru/" not in text, f"{relative}: Metrica must load through consent only")
 
-    required = ("", "features/", "scales/", "guide/", "support/", "privacy/", "delete-data/", "terms/", "roasters/", "roasters/profile-builder/", "roasters/developers/")
+    required = ("", "features/", "scales/", "guide/", "support/", "privacy/", "delete-data/", "terms/", "roasters/", "roasters/profile-builder/", "roasters/developers/", "developers/")
     expected_sitemap = {}
     seen_titles, seen_descriptions = set(), set()
     for locale in locales:
@@ -127,6 +127,18 @@ def main():
             expected_html = {**alternates, "x-default": alternates["en"]}
             check(Counter(document.alternates) == Counter(expected_html.items()), f"{relative}: invalid hreflang links")
             text = (root / relative).read_text()
+            check(f"{base}/{prefix}developers/" in document.links,
+                  f"{relative}: missing localized developers link")
+            if route == "developers/":
+                check({"format", "converter", "sources", "profile-converter-form", "profile-converter-copy"}
+                      <= document.ids, f"{relative}: missing developer guide or profile converter")
+                schema_suffix = ".ru" if lang == "ru" else ""
+                for target in (f"assets/roasters/developer/brew-profile-0.7{schema_suffix}.schema.json",
+                               "assets/developers/examples/beanzen.json",
+                               "assets/developers/examples/filter.json",
+                               "assets/developers/examples/brew-history.json",
+                               "assets/js/profile-converter-ui.mjs"):
+                    check(f"{base}/{target}" in document.links, f"{relative}: missing {target}")
             if route == "roasters/":
                 # Verify rendered code, not just source fences: raw HTML tags are invisible.
                 blocks = re.findall(r"<pre\b[^>]*>(.*?)</pre>", text, re.S)
@@ -245,11 +257,8 @@ def main():
     published_profile = developer / "coffee-with-recipes.json"
     published_catalog = developer / "recipes-only.json"
     published_preparation = developer / "recipe-with-preparation.json"
-    published_schema = developer / "brew-profile-0.6.schema.json"
-    published_validator = root / "assets/js/brew-profile-0.6.validator.mjs"
-    check(all(path.is_file() for path in (published_profile, published_catalog, published_preparation,
-                                          published_schema, published_validator)),
-          "Missing developer profile, schema or validator")
+    check(all(path.is_file() for path in (published_profile, published_catalog, published_preparation)),
+          "Missing roaster profile examples")
     demo = json.loads((source / "_data/roaster_inline_example.json").read_text())
     if published_profile.is_file() and published_catalog.is_file():
         check(json.loads(published_profile.read_text()) == demo, "The developer profile must match the demo data at version 0.6")
@@ -263,10 +272,14 @@ def main():
                                 (root / relative).read_text(), re.S)
             check(len(blocks) == 1 and json.loads(blocks[0]) == {**demo, "schemaVersion": "0.5"},
                   f"{relative}: expected one brew-profile 0.5 block with the demo data")
-    if published_schema.is_file() and published_validator.is_file():
-        digest = hashlib.sha256(published_schema.read_bytes()).hexdigest()
-        check(f"Schema SHA-256: {digest}" in published_validator.read_text(),
-              "Regenerate the browser validator for the current JSON Schema")
+    for version in ("0.6", "0.7"):
+        schema = developer / f"brew-profile-{version}.schema.json"
+        validator = root / f"assets/js/brew-profile-{version}.validator.mjs"
+        check(schema.is_file() and validator.is_file(), f"Missing browser schema or validator for {version}")
+        if schema.is_file() and validator.is_file():
+            digest = hashlib.sha256(schema.read_bytes()).hexdigest()
+            check(f"Schema SHA-256: {digest}" in validator.read_text(),
+                  f"Regenerate the browser validator for JSON Schema {version}")
     check((root / "CNAME").read_text().strip() == "beanzen.ru", "CNAME must contain beanzen.ru")
     for private in ("README.md", "PRODUCT.md", "AGENTS.md", "Gemfile", "docs", "scripts", "LICENSE"):
         check(not (root / private).exists(), f"Internal source published: {private}")

@@ -1,0 +1,78 @@
+en:
+  formats:
+    beanzen: Beanzen
+    gaggiuino: Gaggiuino Gen 3
+    gaggimate: GaggiMate
+    decent: Decent Espresso (JSON v2)
+  from: Convert from
+  to: Convert to
+  file: JSON file
+  source: Source JSON
+  privacy: Conversion runs in your browser. Your profile stays on your device.
+  convert: Convert profile
+  example: Load an example
+  loading: Loading the JSON…
+  loaded: JSON loaded.
+  noScript: Enable JavaScript to convert a profile in your browser.
+  changes: Changes to review
+  review: Review these changes before downloading the machine profile.
+  importedChanges: The Beanzen recipe uses the values shown below. The original machine profile is kept in extensions.
+  added: Not set
+  omitted: Omitted
+  confirm: Accept changes
+  result: Converted JSON
+  ready: The converted profile is ready to download.
+  restored: The original machine profile is ready to download.
+  download: Download JSON
+  errors:
+    size: The JSON is too large to convert.
+    json: The source is not valid JSON.
+    schema: The profile does not match its Beanzen schema. The converter reads versions 0.6 and 0.7.
+    invalid: The selected source format does not accept this value.
+    unsupported: The converter cannot transfer this value to the selected format.
+    route: Choose a conversion to or from Beanzen.
+    recipes: A machine profile can contain one recipe. Provide a Beanzen document with one recipe.
+    method: Machine profiles require an espresso recipe.
+    empty: Choose a JSON file or paste a profile.
+    file: The browser could not read this UTF-8 file.
+    example: The example could not be loaded. Choose a JSON file or paste a profile.
+    other: The profile could not be converted.
+ru:
+  formats:
+    beanzen: Beanzen
+    gaggiuino: Gaggiuino Gen 3
+    gaggimate: GaggiMate
+    decent: Decent Espresso (JSON v2)
+  from: Исходный формат
+  to: Новый формат
+  file: Файл JSON
+  source: Исходный JSON
+  privacy: Конвертер работает в браузере. Профиль остаётся на вашем устройстве.
+  convert: Конвертировать профиль
+  example: Загрузить пример
+  loading: Загружаем JSON…
+  loaded: JSON загружен.
+  noScript: Включите JavaScript, чтобы конвертировать профиль в браузере.
+  changes: Изменения в профиле
+  review: Проверьте изменения перед скачиванием профиля для машины.
+  importedChanges: Рецепт Beanzen использует значения ниже. Исходный профиль машины сохранён в extensions.
+  added: Не задано
+  omitted: Пропущено
+  confirm: Принять изменения
+  result: Результат в JSON
+  ready: Профиль готов к скачиванию.
+  restored: Исходный профиль машины готов к скачиванию.
+  download: Скачать JSON
+  errors:
+    size: Файл слишком велик для конвертации.
+    json: В исходном JSON есть синтаксическая ошибка.
+    schema: Профиль не соответствует своей схеме Beanzen. Конвертер читает версии 0.6 и 0.7.
+    invalid: В исходном профиле недопустимое значение.
+    unsupported: Конвертер не может перенести это значение в выбранный формат.
+    route: Выберите конвертацию в формат Beanzen или из него.
+    recipes: Профиль машины вмещает один рецепт. Используйте документ Beanzen с одним рецептом.
+    method: Для профиля машины нужен рецепт эспрессо.
+    empty: Выберите файл JSON или вставьте профиль.
+    file: Браузер не смог прочитать файл в кодировке UTF-8.
+    example: Не удалось загрузить пример. Выберите файл JSON или вставьте профиль.
+    other: Не удалось конвертировать профиль.

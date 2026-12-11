@@ -1,0 +1,43 @@
+{
+  "schemaVersion": "0.7",
+  "coffee": [
+    {
+      "id": "019b689a-0000-7001-8000-0046467d5f52",
+      "name": "Example coffee",
+      "beans": [],
+      "recipeIds": ["019b689a-0000-7000-8000-0046467d5f53"]
+    }
+  ],
+  "recipes": [
+    {
+      "id": "019b689a-0000-7000-8000-0046467d5f53",
+      "name": "One-pour filter",
+      "method": "filter",
+      "dose": 15,
+      "finalWeight": 250,
+      "brewTemperature": 94,
+      "brewTime": 150,
+      "steps": [
+        { "time": 0, "duration": 30, "action": "bloom", "target": { "weight": 45 } },
+        { "time": 30, "duration": 65, "action": "pour", "target": { "weight": 250 } },
+        { "time": 95, "duration": 55, "action": "drawdown" }
+      ]
+    }
+  ],
+  "brews": [
+    {
+      "id": "019b6f2a-45c0-7000-8000-0046467d5f53",
+      "date": "2025-12-30T12:10:00+00:00",
+      "recipeId": "019b689a-0000-7000-8000-0046467d5f53",
+      "coffeeId": "019b689a-0000-7001-8000-0046467d5f52",
+      "method": "filter",
+      "dose": 15.1,
+      "finalWeight": 249.7,
+      "brewTime": 148,
+      "measurements": {
+        "seconds": [0, 10, 30, 60, 94, 148],
+        "weight": [0, 44.8, 44.8, 144.2, 249.7, 249.7]
+      }
+    }
+  ]
+}
