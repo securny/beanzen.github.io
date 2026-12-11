@@ -679,8 +679,8 @@
         "physicalButtonEvents": false
       },
       "notes": {
-        "en": "The Android test build reads live beverage weight in Espresso mode and detects tare presses on the scale.",
-        "ru": "Тестовая сборка для Android считывает вес напитка в режиме Espresso и распознаёт нажатие тары на весах."
+        "en": "Beanzen reads live beverage weight in Espresso mode and detects tare presses on the scale.",
+        "ru": "Beanzen считывает вес напитка в режиме Espresso и распознаёт нажатие тары на весах."
       },
       "evidence": [],
       "status": "protocol",
@@ -704,8 +704,8 @@
         "physicalButtonEvents": false
       },
       "notes": {
-        "en": "Available in the Android test build. It reads live beverage weight in Espresso mode and detects tare presses on the scale.",
-        "ru": "Модель поддерживается в тестовой сборке для Android. Приложение считывает вес напитка в режиме Espresso и распознаёт нажатие тары на весах."
+        "en": "Beanzen reads live beverage weight in Espresso mode and detects tare presses on the scale.",
+        "ru": "Beanzen считывает вес напитка в режиме Espresso и распознаёт нажатие тары на весах."
       },
       "evidence": [],
       "status": "protocol",
