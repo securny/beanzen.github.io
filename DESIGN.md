@@ -186,7 +186,7 @@ Raw hero screenshots use hero-screen, gallery screenshots gallery-screen, with t
 
 ## Components
 
-- **Android Alpha:** show the region and Google account guidance above a numbered list of three underlined links. Use the same order in both languages. Keep the workflow link below the list.
+- **Android Alpha:** show the Google Play account guidance above a numbered list of three underlined links. Use the same order in both languages. Keep the workflow link below the list.
 - **Secondary exploration link:** underlined blue link with no filled container; leads to the illustrated brewing workflow immediately after the hero. Public App Store and Google Play badges remain conditional on verified configured URLs; both are currently absent.
 - **Navigation:** The header links to the app, roasters and third-party developers. The homepage and app information pages also provide links to Features, Scales, Guide and Support. The active audience and current page use an underline; the current language also uses weight (800). Home defaults use Navigation text; reading pages use Muted text. Language links target equivalent pages.
 - **Audience actions:** The roaster and developer pages place their main tools next to the introductory text. Each uses the existing blue primary action with a secondary text link.
