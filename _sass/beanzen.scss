@@ -38,6 +38,13 @@ a:hover { text-decoration: underline; }
 .appDescription { font-size: clamp(3rem, 3.3vw, 4.2rem); font-weight: 600; line-height: 1.22; letter-spacing: -.025em; text-align: left; text-wrap: balance; }
 .appDetail { margin-top: 18px; font-size: 1.75rem; line-height: 1.7; color: #58585e; max-width: 47ch; }
 .recipeNote { margin-top: 12px; max-width: 56ch; font-size: 1.35rem; line-height: 1.5; color: #58585e; }
+.androidAlpha { width: 100%; margin-top: 24px; text-align: left; font-size: 1.6rem; }
+.androidAlpha h2 { font-size: 1.9rem; line-height: 1.35; }
+.androidAlpha p { max-width: 48ch; margin: 6px 0 8px; font-size: 1.45rem; line-height: 1.5; color: #58585e; }
+.androidAlpha ol { padding-left: 1.5em; }
+.androidAlpha li::marker { font-weight: 700; }
+.androidAlpha a { display: block; width: fit-content; padding: 6px 0; line-height: 1.45; font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+.androidAlpha + .downloadButtonsContainer { margin-top: 8px; }
 .downloadButtonsContainer { display: flex; gap: 18px; flex-wrap: wrap; align-items: center; margin-top: 32px; filter: none; text-align: left; }
 .appResources { display: flex; column-gap: 18px; flex-wrap: wrap; align-items: center; width: 100%; margin-top: 12px; }
 .appResources a { padding: 8px 0; color: #005fcc; font-size: 1.45rem; text-decoration: underline; }

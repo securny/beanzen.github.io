@@ -242,8 +242,12 @@ def main():
                 check("RESET" in text and "Android" in text and "iOS" in text,
                       f"{relative}: missing local deletion instructions")
             if route == "":
-                check('href="https://github.com/securny/beanzen/releases"' in text,
-                      f"{relative}: missing Android APK download")
+                alpha = ["https://groups.google.com/g/beanzen-alpha",
+                         "https://play.google.com/apps/testing/ru.beanzen.app",
+                         "https://play.google.com/store/apps/details?id=ru.beanzen.app"]
+                check([url for url in document.links if url in alpha] == alpha
+                      and "https://github.com/securny/beanzen/releases" not in document.links,
+                      f"{relative}: expected Android Alpha group, opt-in and installation links in order")
                 check('class="playStoreLink"' not in text and 'class="appStoreLink"' not in text,
                       f"{relative}: unverified store badge")
                 check("brew-image" in document.ids and "assets/share/beanzen-share-espresso.jpg" in text,

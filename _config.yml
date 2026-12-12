@@ -9,7 +9,10 @@ ios_app_id: ""
 ios_app_country: us
 appstore_link: ""
 playstore_link: ""
-android_download_link: "https://github.com/securny/beanzen/releases"
+android_alpha:
+  group: "https://groups.google.com/g/beanzen-alpha"
+  testing: "https://play.google.com/apps/testing/ru.beanzen.app"
+  install: "https://play.google.com/store/apps/details?id=ru.beanzen.app"
 enable_smart_app_banner: false
 your_name: Dmitry Berezkin
 email_address: hello@beanzen.ru

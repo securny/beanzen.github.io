@@ -137,7 +137,7 @@ The frontmatter records actual configuration and Sass literals; it does not intr
 ### Primary
 
 - **Link blue:** links, feature glyphs and the search caret.
-- **Action blue / action hover:** filled APK download action and its hover state.
+- **Action blue / action hover:** filled primary action and its hover state.
 - **Focus:** shared visible keyboard outline.
 
 ### Neutral
@@ -186,7 +186,7 @@ Raw hero screenshots use hero-screen, gallery screenshots gallery-screen, with t
 
 ## Components
 
-- **Primary APK action:** blue fill, white text, inline stroke arrow, minimum height (50px), gap (16px), frontmatter padding and radius. It links to `https://github.com/securny/beanzen/releases`; label the distribution APK. Hover uses action-hover. This is the download action; support remains a direct navigation destination.
+- **Android Alpha:** show the region and Google account guidance above a numbered list of three underlined links. Use the same order in both languages. Keep the workflow link below the list.
 - **Secondary exploration link:** underlined blue link with no filled container; leads to the illustrated brewing workflow immediately after the hero. Public App Store and Google Play badges remain conditional on verified configured URLs; both are currently absent.
 - **Navigation:** The header links to the app, roasters and third-party developers. The homepage and app information pages also provide links to Features, Scales, Guide and Support. The active audience and current page use an underline; the current language also uses weight (800). Home defaults use Navigation text; reading pages use Muted text. Language links target equivalent pages.
 - **Audience actions:** The roaster and developer pages place their main tools next to the introductory text. Each uses the existing blue primary action with a secondary text link.
@@ -209,7 +209,7 @@ All keyboard targets use a visible outline (3px solid Focus, offset 5px). Links 
 - **Do** keep English and Russian layouts equivalent and allow navigation to wrap.
 - **Do** preserve visible focus, the skip link, meaningful alt text and reduced-motion behavior.
 - **Do** keep screenshot provenance accurate in docs/screenshot-provenance.json. Use short captions only when they help identify the screen or mode.
-- **Do** keep APK download, support and conditional store badges distinct.
+- **Do** keep Android testing, support and conditional store badges distinct.
 
 ### Don't:
 

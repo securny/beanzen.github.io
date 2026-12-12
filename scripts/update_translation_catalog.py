@@ -16,19 +16,23 @@ STRING = re.compile(r'"((?:\\.|[^"\\\n])*)"')
 INVARIANT = {"", "+", "−", "-:-.-", "Ag", "\u200b", "ℹ️"}
 DIAGNOSTICS = ("History/MavoDiagnosticsPage.swift", "History/MavoGuidedTest.swift")
 
+CARD_CONTROLS = ("History/CardComponents.swift", "History/FormRows.swift")
+
 # Ordered by the screens where users are most likely to encounter a shared string.
 SCREENS = {
     "brew": ("ContentView.swift", "Brew*.swift", "StopWatch.swift", "Views/Brew*.swift",
              "Views/Metrics*.swift", "Views/*Timer*.swift", "Views/*Chart*.swift",
              "Views/ChannelChips.swift", "Views/GuideMessageView.swift"),
     "recipes": ("Recipe/*", "Integration/Recipe*.swift"),
-    "history": ("History/Brew*.swift", "History/History*.swift", "History/AddRecordSheet.swift"),
+    "history": ("History/Brew*.swift", "History/History*.swift", "History/AddRecordSheet.swift",
+                "History/ScoresList.swift", *CARD_CONTROLS),
     "coffee": ("History/*Coffee*.swift", "History/BagSheet.swift", "History/*Score*.swift",
-               "History/Rating*.swift"),
+               "History/Rating*.swift", *CARD_CONTROLS),
     "scanner": ("Integration/RoasterScan*.swift", "Integration/RoasterCapture*.swift",
                 "Integration/RoasterText.swift", "Integration/CoffeeLabelRecognition.swift"),
     "gear": ("History/*Brewer*.swift", "History/*Grinder*.swift", "History/*Water*.swift",
-             "History/PartSheet.swift", "History/ScaleCatalog.swift"),
+             "History/PartSheet.swift", "History/ScaleCatalog.swift", "History/LookupDomain.swift",
+             *CARD_CONTROLS),
     "connections": ("BluetoothManager.swift", "Scales/*", "GaggiMate/*", "Views/*Bluetooth*.swift",
                     "Views/*Scale*.swift", "Views/*Xiaomi*.swift", "Helpers/Xiaomi*.swift"),
     "sharing": ("Share/*",),

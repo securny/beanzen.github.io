@@ -15,10 +15,18 @@
           <p class="appDetail">{{ t.recipe_intro }}<sup><a href="#roaster-recipes-note" role="doc-noteref" aria-label="{{ t.recipe_note_label }}">1</a></sup>. {{ t.description }}</p>
           <p class="recipeNote" id="roaster-recipes-note" role="doc-footnote"><sup aria-hidden="true">1</sup> {{ t.recipe_note }}</p>
         </div>
+        <section class="androidAlpha" aria-labelledby="android-alpha">
+          <h2 id="android-alpha">{{ t.alpha_title }}</h2>
+          <p>{{ t.alpha_note }}</p>
+          <ol>
+            <li><a href="{{ site.android_alpha.group }}">{{ t.alpha_group }}</a></li>
+            <li><a href="{{ site.android_alpha.testing }}">{{ t.alpha_testing }}</a></li>
+            <li><a href="{{ site.android_alpha.install }}">{{ t.alpha_install }}</a></li>
+          </ol>
+        </section>
         <div class="downloadButtonsContainer">
           {% if site.appstore_link != '' %}<a class="appStoreLink" href="{{ site.appstore_link }}"><img class="appStore" src="{{ '/assets/appstore.png' | relative_url }}" alt="{{ t.app_store }}" width="224" height="75"></a>{% endif %}
           {% if site.playstore_link != '' %}<a class="playStoreLink" href="{{ site.playstore_link }}"><img class="playStore" src="{{ '/assets/playstore.png' | relative_url }}" alt="{{ t.google_play }}" width="253" height="75"></a>{% endif %}
-          <a class="primaryButton" href="{{ site.android_download_link }}">{{ t.download_android }} {% include icon.html name='arrow' %}</a>
           <a class="secondaryButton" href="#brew-workflow">{{ t.explore }}</a>
         </div>
         {% include app-resources.html %}

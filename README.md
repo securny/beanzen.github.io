@@ -72,7 +72,7 @@ The workflow retains the `github-pages` build artifact for **1 day**. Retrying o
 - `assets/share/` and `_data/share_images.json`: unchanged native brew-image JPEGs and translated alternatives; provenance in `docs/share-image-provenance.json`.
 - `_sass/share.scss` and `_includes/share-image.html`: the prominent brew-image section after the home hero.
 
-The Android action uses `android_download_link`, currently the public GitHub Releases page. It is labelled Download APK, not Google Play. Store badges stay hidden until `appstore_link` and/or `playstore_link` contain verified public listing URLs. No third-party app ID is shipped. To enable Apple's Smart App Banner, fill `ios_app_id` with Beanzen's numeric ID and set `enable_smart_app_banner: true`.
+The Android Alpha instructions use `android_alpha` in `_config.yml`. Keep the group, test opt-in and Google Play installation links in that order. Update the regional note in both locales if availability changes. Store badges stay hidden until `appstore_link` and/or `playstore_link` contain verified public listing URLs. No third-party app ID is shipped. To enable Apple's Smart App Banner, fill `ios_app_id` with Beanzen's numeric ID and set `enable_smart_app_banner: true`.
 
 ### Add a language
 

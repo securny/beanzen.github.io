@@ -47,7 +47,7 @@ The product name is **Beanzen**, with a lowercase z. Use this spelling in all we
 
 ## Approved expansion (2026-11-06)
 
-Add equivalent English/Russian detailed feature, scale compatibility and brewing guide pages. Use current native screenshots with source provenance kept internally. Android downloads link to https://github.com/securny/beanzen/releases, labelled APK. Distinguish protocol implementation from model/platform/command hardware tests. Do not advertise the unused profile serializer as a user-facing export.
+Add equivalent English/Russian detailed feature, scale compatibility and brewing guide pages. Use current native screenshots with source provenance kept internally. The homepage now guides Android testers through joining Beanzen Alpha, opting in and installing from Google Play. Distinguish protocol implementation from model/platform/command hardware tests. Do not advertise the unused profile serializer as a user-facing export.
 
 The owner rejected the brown/cream palette and finally selected variant 1: a fully light native palette with white and light-gray surfaces, dark text and blue accents. The briefly selected graphite header/hero is superseded. Keep the chosen upstream template structure, the app icon and Jekyll/GitHub Pages compatibility. Pages artifact retention remains one day.
 
