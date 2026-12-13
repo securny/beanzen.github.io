@@ -109,7 +109,8 @@ def main():
               f"{relative}: expected one analytics consent module")
         check("mc.yandex.ru/" not in text, f"{relative}: Metrica must load through consent only")
 
-    required = ("", "features/", "scales/", "guide/", "support/", "translations/", "privacy/", "delete-data/", "terms/", "roasters/", "roasters/profile-builder/", "roasters/developers/", "developers/")
+    comparison = "compare/beanconqueror/"
+    required = ("", "features/", "scales/", "guide/", "support/", comparison, "translations/", "privacy/", "delete-data/", "terms/", "roasters/", "roasters/profile-builder/", "roasters/developers/", "developers/")
     translation_asset = "assets/translations/catalog.json"
     translation_path = root / translation_asset
     check(translation_path.is_file(), "Missing application translation snapshot")
@@ -152,7 +153,7 @@ def main():
             audience_routes = ("", "roasters/", "developers/")
             active_audience = route if route in audience_routes else None
             app_resources = ("features/", "scales/", "guide/", "support/")
-            if route in app_resources or route == "translations/":
+            if route in app_resources or route in ("translations/", comparison):
                 active_audience = ""
             elif route.startswith("roasters/"):
                 active_audience = "roasters/"
@@ -165,7 +166,7 @@ def main():
             expected_resources = [
                 (f"{base}/{prefix}{target}", "page" if route == target else None)
                 for target in app_resources
-            ] if route == "" or route in app_resources else None
+            ] if route in ("", comparison) or route in app_resources else None
             check(document.nav_links.get("appResources") == expected_resources,
                   f"{relative}: incorrect app resources navigation")
             check((f"{base}/{prefix}support/", None) in document.nav_links.get("footerLinks", []),
@@ -241,7 +242,16 @@ def main():
             if route == "delete-data/":
                 check("RESET" in text and "Android" in text and "iOS" in text,
                       f"{relative}: missing local deletion instructions")
+            if route == comparison:
+                check({"compare", "v60", "import", "sources"} <= document.ids,
+                      f"{relative}: missing comparison sections")
+                for target in ("guide/#recipes", "scales/", "features/#beanconqueror-import"):
+                    check(f"{base}/{prefix}{target}" in document.links,
+                          f"{relative}: missing localized comparison link to {target}")
             if route == "":
+                check(f"{base}/{prefix}{comparison}" in document.links
+                      and f"{base}/{prefix}features/#beanconqueror-import" in document.links,
+                      f"{relative}: retain the import details and link to the comparison")
                 alpha = ["https://groups.google.com/g/beanzen-alpha",
                          "https://play.google.com/apps/testing/ru.beanzen.app",
                          "https://play.google.com/store/apps/details?id=ru.beanzen.app"]

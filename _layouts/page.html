@@ -1,5 +1,5 @@
 {% assign language = page.lang | default: 'en' %}{% assign t = site.data.locales[language] %}{% assign locale = site.data.languages | where: 'code', language | first %}{% assign prefix = locale.prefix | default: '' %}
-{% assign app_sections = 'features,scales,guide,support' | split: ',' %}
+{% assign app_sections = 'features,scales,guide,support,compare-beanconqueror' | split: ',' %}
 {% assign app_section = false %}{% if app_sections contains page.key %}{% assign app_section = true %}{% endif %}
 {% assign app_audience = app_section %}{% if page.key == 'translations' %}{% assign app_audience = true %}{% endif %}
 <!doctype html>

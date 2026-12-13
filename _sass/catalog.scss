@@ -9,6 +9,7 @@
 .iphonePreview figcaption { position: static; width: 100%; margin-top: 12px; font-size: 1.2rem; }
 .featureText h3 a:link, .featureText h3 a:visited { color: $feature-title-color; }
 .featureText h3 a:hover { color: $accent-color; }
+.featureText p a { font-weight: 700; text-decoration: underline; }
 .featureOverviewLink { width: 100%; font-size: 1.6rem; }
 .featureOverviewLink a, .homeSection > a { display: inline-flex; align-items: center; gap: 12px; font-weight: 700; }
 .homeSection { margin-top: 64px; }
@@ -31,6 +32,15 @@
 .featureDetail .featureIcon { width: 48px; height: 48px; align-items: center; justify-content: center; }
 .featureDetailCopy { min-width: 0; padding-top: 9px; }
 .page.markdown-body .featureDetail h3 { font-size: 2.1rem; margin-top: 0; margin-bottom: 14px; }
+.brewComparison { margin-bottom: 24px; border-bottom: 1px solid #d1d1d6; }
+.brewComparison section { padding: 24px 0; border-top: 1px solid #d1d1d6; }
+.page.markdown-body .brewComparison h3 { margin: 0 0 16px; }
+.page.markdown-body .brewComparison dl { display: grid; gap: 16px 32px; margin: 0; padding: 0; }
+@media (min-width: 760px) {
+  .page.markdown-body .brewComparison dl { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+.page.markdown-body .brewComparison dt { padding: 0; margin: 0 0 4px; font-size: 1.5rem; color: $feature-text-color; font-style: normal; font-weight: 700; }
+.page.markdown-body .brewComparison dd { margin: 0; padding: 0; line-height: 1.65; }
 .page.markdown-body .featureDetail p { margin-bottom: 12px; }
 .featureNote { color: $feature-text-color; font-size: 1.5rem; }
 .scaleIntro { max-width: 80ch; }

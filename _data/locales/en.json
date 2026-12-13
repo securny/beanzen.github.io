@@ -75,7 +75,8 @@
     {
       "icon": "transfer",
       "title": "Beanconqueror import",
-      "description": "Bring your brews, coffee, equipment and photos into Beanzen.",
+      "description": "Import a copy of your history at any time. Your records in Beanconqueror stay unchanged.",
+      "comparison": "Compare with Beanconqueror",
       "anchor": "beanconqueror-import"
     }
   ],

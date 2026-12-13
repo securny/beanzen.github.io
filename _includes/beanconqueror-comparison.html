@@ -1,0 +1,11 @@
+<div class="brewComparison">
+  {% for item in page.comparisons %}
+  <section>
+    <h3>{{ item.task | escape }}</h3>
+    <dl>
+      <div><dt>Beanzen</dt><dd>{{ item.beanzen | escape }}</dd></div>
+      <div><dt>Beanconqueror</dt><dd>{{ item.beanconqueror | escape }}</dd></div>
+    </dl>
+  </section>
+  {% endfor %}
+</div>

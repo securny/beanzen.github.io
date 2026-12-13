@@ -75,7 +75,8 @@
     {
       "icon": "transfer",
       "title": "Импорт Beanconqueror",
-      "description": "Перенеси в Beanzen заваривания, кофе, оборудование и фотографии.",
+      "description": "Добавь в Beanzen копию истории в любой момент. Записи в Beanconqueror останутся без изменений.",
+      "comparison": "Сравнить с Beanconqueror",
       "anchor": "beanconqueror-import"
     }
   ],
