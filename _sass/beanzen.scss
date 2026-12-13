@@ -39,6 +39,10 @@ a:hover { text-decoration: underline; }
 .appDetail { margin-top: 18px; font-size: 1.75rem; line-height: 1.7; color: #58585e; max-width: 47ch; }
 .recipeNote { margin-top: 12px; max-width: 56ch; font-size: 1.35rem; line-height: 1.5; color: #58585e; }
 .appDescriptionContainer .secondaryButton { display: inline-block; line-height: 1.5; }
+.recipeTasks { display: grid; grid-template-columns: max-content 1fr; column-gap: 16px; font-size: 1.45rem; line-height: 1.45; }
+.recipeTasks a { display: grid; grid-column: 1 / -1; grid-template-columns: subgrid; padding: 6px 0; color: #005fcc; text-decoration: none; }
+.recipeTasks a span:first-child { color: #58585e; }
+.recipeTasks a span:last-child { text-decoration: underline; text-underline-offset: 3px; }
 .androidAlpha { width: 100%; margin-top: 8px; text-align: left; font-size: 1.6rem; }
 .androidAlpha summary { width: fit-content; padding: 10px 0; color: #005fcc; font-weight: 700; cursor: pointer; }
 .androidAlpha summary:hover { text-decoration: underline; }

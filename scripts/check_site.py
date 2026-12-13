@@ -33,7 +33,7 @@ class Document(HTMLParser):
         if tag == "h1":
             self.h1 += 1
         if tag == "nav":
-            if attrs.get("id") == "audience-nav" or attrs.get("class") in ("appResources", "footerLinks"):
+            if attrs.get("id") == "audience-nav" or attrs.get("class") in ("appResources", "footerLinks", "recipeTasks"):
                 self.nav = attrs.get("id") or attrs["class"]
                 self.nav_links[self.nav] = []
         if tag == "a" and self.nav and "href" in attrs:
@@ -110,7 +110,7 @@ def main():
         check("mc.yandex.ru/" not in text, f"{relative}: Metrica must load through consent only")
 
     comparison = "compare/beanconqueror/"
-    required = ("", "features/", "scales/", "guide/", "support/", comparison, "translations/", "privacy/", "delete-data/", "terms/", "roasters/", "roasters/profile-builder/", "roasters/developers/", "developers/")
+    required = ("", "features/", "scales/", "guide/", "support/", comparison, "translations/", "privacy/", "delete-data/", "terms/", "cafes/", "roasters/", "roasters/profile-builder/", "roasters/developers/", "developers/")
     translation_asset = "assets/translations/catalog.json"
     translation_path = root / translation_asset
     check(translation_path.is_file(), "Missing application translation snapshot")
@@ -242,6 +242,10 @@ def main():
             if route == "delete-data/":
                 check("RESET" in text and "Android" in text and "iOS" in text,
                       f"{relative}: missing local deletion instructions")
+            if route == "cafes/":
+                for target in ("guide/#recipes", "roasters/"):
+                    check(f"{base}/{prefix}{target}" in document.links,
+                          f"{relative}: missing localized café link to {target}")
             if route == comparison:
                 check({"compare", "v60", "import", "sources"} <= document.ids,
                       f"{relative}: missing comparison sections")
@@ -249,6 +253,9 @@ def main():
                     check(f"{base}/{prefix}{target}" in document.links,
                           f"{relative}: missing localized comparison link to {target}")
             if route == "":
+                tasks = [(f"{base}/{prefix}{target}/", None) for target in ("cafes", "roasters", "developers")]
+                check(document.nav_links.get("recipeTasks") == tasks,
+                      f"{relative}: missing localized links for cafés, roasters or developers")
                 check(f"{base}/{prefix}{comparison}" in document.links
                       and f"{base}/{prefix}features/#beanconqueror-import" in document.links,
                       f"{relative}: retain the import details and link to the comparison")

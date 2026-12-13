@@ -3,7 +3,7 @@ layout: page
 title: "For coffee roasters"
 seo_title: "Brewing Recipes via QR Codes for Coffee Roasters"
 description: "Make your recipes available in Beanzen from the QR code on your coffee bag. Embed them on your site or link to a JSON profile or API."
-intro: "Put your brewing recipes one scan away. Customers can scan the bag’s QR code, open your recipe in Beanzen and follow it as they brew."
+intro: "Share the recipe you dialed in for this lot. At home or in a café, a barista can scan the bag, enter a dose and follow your recipe pour by pour."
 lang: en
 key: roasters
 permalink: /roasters/
@@ -12,9 +12,13 @@ actions:
   - { title: "Check a QR destination", url: "/roasters/developers/#check" }
 ---
 
-Keep the QR code you already print if it opens a page you control. Add the recipe to that page or link it to a JSON file or API. [See the example your customer can scan]({{ '/roasters/examples/inline-profile/' | relative_url }}).
+If the QR code points to a page you control, **you can keep the packaging you already printed**. Add one or more recipes to that page. For example, let customers choose between V60 and French press. Beanzen adjusts the water to the dose they use.
 
-If you’re connecting a store, the [store integration guide]({{ '/roasters/developers/' | relative_url }}) has a quick start for your IDE, the JSON Schema and a complete example.
+[Try both recipes in Beanzen]({{ '/guide/#recipes' | relative_url }}) or [see how a café can dial in a new coffee]({{ '/cafes/' | relative_url }}).
+
+## Add a recipe to your website
+
+Embed the data in HTML or link to a JSON file or API. If the recipes are already in your store catalog, share the [store integration guide]({{ '/roasters/developers/' | relative_url }}) with your developer. It includes a quick start for your IDE, the JSON Schema and a complete example.
 
 ## 1. Embed the data in your page
 
@@ -48,11 +52,13 @@ Link: <https://your-roastery.example/profiles/coffee.json>; rel="https://beanzen
 
 Include all parameters your API needs in the profile URL. Serve the page and profile over HTTPS. Beanzen looks for the HTTP `Link` header first, then the HTML `<link>` tag, then the embedded `<script>`.
 
-## Try the example
+## Check the result
 
-[Open the inline-profile example]({{ '/roasters/examples/inline-profile/' | relative_url }}). It contains one sample coffee, one sample bag and two complete recipes.
+[Check the URL on your bag]({{ '/roasters/developers/#check' | relative_url }}), then scan the QR code in Beanzen. Verify the coffee name, the number of recipes and the steps for each brewing method.
 
-Open the example on a computer and scan its QR with Beanzen. The app should show **Beanzen Demo Coffee**, a **250 g** bag and the roast date **2026-11-01**. The profile includes **Demo V60** and **Demo French press**. Then see [how to brew with a recipe]({{ '/guide/#recipe' | relative_url }}).
+To try it without a website, open the [QR code in the guide]({{ '/guide/#recipes' | relative_url }}) on another screen and scan it. This version 0.6 example opens **Demo V60** and **Demo French press** without adding a sample coffee.
+
+The [version 0.5 example]({{ '/roasters/examples/inline-profile/' | relative_url }}) also includes **Beanzen Demo Coffee** and a 250 g bag.
 
 ## Write the embedded block by hand
 

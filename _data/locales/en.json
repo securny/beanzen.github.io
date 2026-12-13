@@ -8,6 +8,11 @@
     "enable": "Allow analytics",
     "revoke": "Withdraw consent"
   },
+  "recipe_tasks": "More ways to use a recipe",
+  "cafes": "Cafés",
+  "cafes_goal": "Use fewer beans to dial in a coffee",
+  "roasters_goal": "Share recipes via a bag’s QR code",
+  "developers_goal": "Exchange recipes between apps",
   "roasters": "For roasters",
   "developers": "For developers",
   "home": "Home",

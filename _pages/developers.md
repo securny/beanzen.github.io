@@ -2,8 +2,8 @@
 layout: page
 title: "Beanzen Brew Profile"
 seo_title: "Beanzen Brew Profile for app and service developers"
-description: "Adopt the Beanzen Brew Profile JSON Schema and convert espresso profiles to and from Gaggiuino, GaggiMate and Decent Espresso."
-intro: "Add import and export to your brewing app or service so users can take their recipes, machine profiles and brew history with them."
+description: "Exchange recipes and brew history between apps. Download a JSON Schema and examples or convert espresso profiles for Gaggiuino, GaggiMate and Decent Espresso."
+intro: "Let people open a recipe from another service with the steps and timing already filled in. Add support for importing and exporting recipes in the Beanzen Brew Profile format."
 lang: en
 key: developers
 permalink: /developers/
@@ -12,10 +12,16 @@ actions:
   - { title: "Open the profile converter", url: "/developers/#converter" }
 ---
 
-## Use the Beanzen format
+## Test a recipe import
 {: #format}
 
-We think **Beanzen Brew Profile** is the best choice for apps that exchange both filter and espresso brewing data. The same JSON format covers a hand-poured filter recipe, a programmable espresso profile and the record of an actual brew. Share a recipe on its own or include the coffee, equipment, tasting notes and measurements needed to recreate the brew.
+A roaster publishes a recipe in your catalog. Someone downloads it and opens it in a compatible brewing app. The timing and water targets for each pour are already there.
+
+Test your importer with the <a href="{{ '/assets/developers/examples/filter.json' | relative_url }}" download>sample pour-over recipe</a>. For a 15 g dose, the first target is 45 g of water. After a 30-second pause, pour to 240 g total. The file expresses each target as a ratio of water to coffee.
+
+## What a single file can carry
+
+The same format can carry an espresso machine profile or a brew record with measurements.
 
 | What your app exchanges | Where it goes |
 | --- | --- |
@@ -27,7 +33,7 @@ We think **Beanzen Brew Profile** is the best choice for apps that exchange both
 2. Set `schemaVersion` to the value of `properties.schemaVersion.const` in the schema you chose. Keep each entity’s UUIDv7 stable across exports and include the records referenced by ID in the same file.
 3. Keep unfamiliar `extensions` when you import and re-export a document. Namespace any fields specific to your own app.
 
-Try a <a href="{{ '/assets/developers/examples/filter.json' | relative_url }}" download>filter recipe</a>, an <a href="{{ '/assets/developers/examples/beanzen.json' | relative_url }}" download>espresso machine profile</a> or a <a href="{{ '/assets/developers/examples/brew-history.json' | relative_url }}" download>brew history example</a>.
+Try an <a href="{{ '/assets/developers/examples/beanzen.json' | relative_url }}" download>espresso machine profile</a> or a <a href="{{ '/assets/developers/examples/brew-history.json' | relative_url }}" download>brew history example</a>.
 
 ## Convert a machine profile
 {: #converter}
