@@ -34,7 +34,6 @@
   "recipe_example": "V60 and French press recipes by QR code",
   "get_support": "Get support",
   "explore": "See how it works",
-  "hero_note": "Beanzen has no accounts, ads or subscriptions.",
   "features_title": "Tools for your daily brew",
   "screenshot_caption": "",
   "app_store": "Download on the App Store",
@@ -131,14 +130,9 @@
   "scale_more": "Connection steps and troubleshooting",
   "screenshot_language": "",
   "catalog_notes": "Timer behavior",
-  "share_title": "Create a picture of your brew",
-  "share_description": "Add the coffee, equipment, water, tasting score or brew parameters to a photo from your journal.",
-  "share_steps": [
-    "Open a brew with a photo.",
-    "Pick the details to include.",
-    "Tap Share to save or send it."
-  ],
-  "share_guide": "How to create a picture",
+  "share_title": "Share your brew",
+  "share_description": "Add your dose, grind setting and tasting score to a photo so a friend can try your recipe.",
+  "share_guide": "How to add brew details to a photo",
   "share_open": "Open the full-size brew image",
   "workflow": {
     "title": "Your first brew with a new bag",
@@ -153,7 +147,7 @@
       },
       "brew": {
         "title": "Remember what worked",
-        "description": "Save your grind setting and tasting notes in your journal to decide what to change next time. Share a photo with your brew details."
+        "description": "Save your grind setting and tasting notes in your journal to decide what to change next time."
       }
     }
   },
