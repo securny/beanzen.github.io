@@ -1,0 +1,3 @@
+<img src="{{ '/assets/roasters/guide-' | append: page.lang | append: '.png' | relative_url }}" width="234" height="234" alt="{{ include.alt | escape }}" style="max-width:100%;height:auto">
+{%- capture catalog -%}{% include recipes-only.json %}{%- endcapture -%}
+<script id="beanzen-brew-profile" type="application/json">{{ catalog | replace: '<', '\u003c' }}</script>

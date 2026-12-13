@@ -262,6 +262,8 @@ def main():
                           f"{relative}: missing illustrated workflow step: {step}")
                 check("roaster-recipes-note" in document.ids and "#roaster-recipes-note" in document.links,
                       f"{relative}: missing recipe availability footnote")
+                check(f"{base}/{prefix}guide/#recipes" in document.links,
+                      f"{relative}: missing link to the recipe QR")
                 gallery = text.partition('id="app-screens"')[2].partition("</section>")[0]
                 expected_gallery = [f"{base}/{screen['path']}" for screen in screens if screen.get("home")]
                 check([img.get("src") for img in Document(gallery).images if img.get("alt")] == expected_gallery,
@@ -274,6 +276,13 @@ def main():
             if route == "guide/":
                 check({"scan", "recipe", "share-image"} <= document.ids,
                       f"{relative}: missing scanning, recipe or image creation guide")
+                check("recipes" in document.ids and any(
+                    img.get("src") == f"{base}/assets/roasters/guide-{lang}.png" and img.get("alt")
+                    for img in document.images), f"{relative}: missing localized recipe QR")
+                blocks = re.findall(r'<script id="beanzen-brew-profile" type="application/json">(.*?)</script>', text, re.S)
+                check(len(blocks) == 1 and json.loads(blocks[0]) == json.loads(
+                    (root / "assets/roasters/developer/recipes-only.json").read_text()),
+                    f"{relative}: expected exactly one embedded recipes-only catalog")
             if route == "scales/":
                 for scale in json.loads((source / "_data/scales.json").read_text())["rows"]:
                     check(scale["id"] in document.ids, f"{relative}: scale missing: {scale['id']}")
