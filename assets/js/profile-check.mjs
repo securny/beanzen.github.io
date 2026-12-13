@@ -1,4 +1,5 @@
-import validateSchema from "./brew-profile-0.6.validator.mjs";
+import validate05 from "./brew-profile-0.5.validator.mjs";
+import validate06 from "./brew-profile-0.6.validator.mjs";
 import { renderPhonePreview } from "./profile-preview.mjs";
 
 const relation = "https://beanzen.ru/rel/brew-profile";
@@ -114,7 +115,8 @@ export function inspectProfile(text) {
     throw new CheckError("json");
   }
   if (!value || typeof value !== "object" || Array.isArray(value)) throw new CheckError("document");
-  if (value.schemaVersion !== "0.6") throw new CheckError("version");
+  const validateSchema = value.schemaVersion === "0.5" ? validate05 : value.schemaVersion === "0.6" ? validate06 : null;
+  if (!validateSchema) throw new CheckError("version");
   if (Object.hasOwn(value, "brews")) throw new CheckError("brews");
   if (Object.hasOwn(value, "gear")) throw new CheckError("gear");
   if (Object.hasOwn(value, "coffee") && Array.isArray(value.coffee) && value.coffee.length !== 1) {

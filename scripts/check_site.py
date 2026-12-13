@@ -355,7 +355,7 @@ def main():
                                 (root / relative).read_text(), re.S)
             check(len(blocks) == 1 and json.loads(blocks[0]) == {**demo, "schemaVersion": "0.5"},
                   f"{relative}: expected one brew-profile 0.5 block with the demo data")
-    for version in ("0.6", "0.7"):
+    for version in ("0.5", "0.6", "0.7"):
         schema = developer / f"brew-profile-{version}.schema.json"
         validator = root / f"assets/js/brew-profile-{version}.validator.mjs"
         check(schema.is_file() and validator.is_file(), f"Missing browser schema or validator for {version}")

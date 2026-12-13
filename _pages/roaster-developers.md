@@ -62,7 +62,7 @@ Before publishing, [check the URL or JSON](#check), then scan the QR in Beanzen 
 
 | Field | Use |
 | --- | --- |
-| `schemaVersion` | Always `"0.6"`. |
+| `schemaVersion` | Use `"0.6"` for new profiles. Beanzen also reads `"0.5"` profiles. |
 | `coffee` | One coffee with `id` and `beans`. Add `name` and `roaster` so the user can identify it. Use `beans: []` if the origin is unknown. |
 | `recipes` and `coffee[0].recipeIds` | Every linked recipe in full. The list of IDs must match the recipe IDs exactly. If you have no recipes, omit both fields. |
 | `coffee[0].bags` | Optional. Include a single bag only when the QR identifies that bag and you know its details. |
@@ -82,4 +82,6 @@ Enter the URL that the QR opens, or enter the URL of the JSON itself. If the bro
 
 {% include roaster-profile-check.html %}
 
-After publishing, scan the actual QR in Beanzen. Check the coffee, open a recipe and select **Brew**. For a catalog, check that the selected recipe appears in the library afterwards. [Try the example QR]({{ '/roasters/examples/inline-profile/' | relative_url }}).
+After publishing, scan the QR code on the bag in Beanzen. Check the coffee details, open a recipe and tap **Brew**. Make sure the recipe appears in your library.
+
+To test without a website, try [a coffee with one bag and two recipes]({{ '/roasters/examples/inline-profile/' | relative_url }}) in version 0.5 or [the V60 and French press catalog]({{ '/guide/#recipes' | relative_url }}) in version 0.6. The catalog opens just the recipes.
