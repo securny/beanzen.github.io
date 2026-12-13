@@ -3,6 +3,7 @@
   {% assign site_section = page.url | remove_first: prefix | remove_first: '/' | split: '/' | first %}
   <nav class="scroll" id="audience-nav" aria-label="{{ t.navigation }}"><ul>
     <li><a href="{{ prefix | append: '/' | relative_url }}"{% if page.key == 'home' %} aria-current="page"{% elsif include.app_section %} aria-current="location"{% endif %}>{{ t.app }}</a></li>
+    <li><a href="{{ prefix | append: '/cafes/' | relative_url }}"{% if page.key == 'cafes' %} aria-current="page"{% endif %}>{{ t.cafes }}</a></li>
     <li><a href="{{ prefix | append: '/roasters/' | relative_url }}"{% if page.key == 'roasters' %} aria-current="page"{% elsif site_section == 'roasters' %} aria-current="location"{% endif %}>{{ t.roasters }}</a></li>
     <li><a href="{{ prefix | append: '/developers/' | relative_url }}"{% if page.key == 'developers' %} aria-current="page"{% endif %}>{{ t.developers }}</a></li>
   </ul></nav>

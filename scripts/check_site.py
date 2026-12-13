@@ -33,7 +33,7 @@ class Document(HTMLParser):
         if tag == "h1":
             self.h1 += 1
         if tag == "nav":
-            if attrs.get("id") == "audience-nav" or attrs.get("class") in ("appResources", "footerLinks", "recipeTasks"):
+            if attrs.get("id") == "audience-nav" or attrs.get("class") in ("appResources", "footerLinks"):
                 self.nav = attrs.get("id") or attrs["class"]
                 self.nav_links[self.nav] = []
         if tag == "a" and self.nav and "href" in attrs:
@@ -150,7 +150,7 @@ def main():
             expected_html = {**alternates, "x-default": alternates["en"]}
             check(Counter(document.alternates) == Counter(expected_html.items()), f"{relative}: invalid hreflang links")
             text = (root / relative).read_text()
-            audience_routes = ("", "roasters/", "developers/")
+            audience_routes = ("", "cafes/", "roasters/", "developers/")
             active_audience = route if route in audience_routes else None
             app_resources = ("features/", "scales/", "guide/", "support/")
             if route in app_resources or route in ("translations/", comparison):
@@ -162,7 +162,7 @@ def main():
                 for target in audience_routes
             ]
             check(document.nav_links.get("audience-nav") == expected_audience_links,
-                  f"{relative}: expected three localized audience links and the matching active section")
+                  f"{relative}: expected four localized audience links and the matching active section")
             expected_resources = [
                 (f"{base}/{prefix}{target}", "page" if route == target else None)
                 for target in app_resources
@@ -253,9 +253,6 @@ def main():
                     check(f"{base}/{prefix}{target}" in document.links,
                           f"{relative}: missing localized comparison link to {target}")
             if route == "":
-                tasks = [(f"{base}/{prefix}{target}/", None) for target in ("cafes", "roasters", "developers")]
-                check(document.nav_links.get("recipeTasks") == tasks,
-                      f"{relative}: missing localized links for cafés, roasters or developers")
                 check(f"{base}/{prefix}{comparison}" in document.links
                       and f"{base}/{prefix}features/#beanconqueror-import" in document.links,
                       f"{relative}: retain the import details and link to the comparison")
@@ -277,8 +274,9 @@ def main():
                 for step in workflow_steps:
                     check(f"{base}/{screens_by_id[step]['path']}" in image_paths,
                           f"{relative}: missing illustrated workflow step: {step}")
-                check("roaster-recipes-note" in document.ids and "#roaster-recipes-note" in document.links,
-                      f"{relative}: missing recipe availability footnote")
+                guidance = json.loads((source / f"_data/locales/{lang}.json").read_text())["recipe_guidance"]
+                check(guidance and guidance in text and "roaster-recipes-note" not in document.ids,
+                      f"{relative}: expected inline recipe guidance without a footnote")
                 check(f"{base}/{prefix}guide/#recipes" in document.links,
                       f"{relative}: missing link to the recipe QR")
                 gallery = text.partition('id="app-screens"')[2].partition("</section>")[0]

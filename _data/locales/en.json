@@ -8,18 +8,14 @@
     "enable": "Allow analytics",
     "revoke": "Withdraw consent"
   },
-  "recipe_tasks": "More ways to use a recipe",
   "cafes": "Cafés",
-  "cafes_goal": "Use fewer beans to dial in a coffee",
-  "roasters_goal": "Share recipes via a bag’s QR code",
-  "developers_goal": "Exchange recipes between apps",
   "roasters": "For roasters",
   "developers": "For developers",
   "home": "Home",
   "navigation": "Main navigation",
   "legal_navigation": "Support and legal information",
   "languages": "Language",
-  "app": "The app",
+  "app": "At home",
   "app_navigation": "App resources",
   "support": "Support",
   "translations": "Help translate",
@@ -35,7 +31,7 @@
   "platforms": "For iOS & Android",
   "tagline": "A shortcut to a great cup of coffee",
   "description": "See when and how much to pour, even without Bluetooth scales. Use the measurements in your journal to repeat a brew.",
-  "recipe_guidance": "Enter your dose. Beanzen adjusts each pour and tells you when to start and how much water to add. A regular kitchen scale works too.",
+  "recipe_guidance": "If your roaster has shared a Beanzen recipe, scan the QR code on the bag. Enter your dose to see when and how much to pour. A regular kitchen scale works too.",
   "recipe_example": "V60 and French press recipes by QR code",
   "get_support": "Get support",
   "explore": "See how it works",
@@ -156,8 +152,5 @@
         "description": "Save your grind setting and tasting notes in your journal to decide what to change next time."
       }
     }
-  },
-  "recipe_intro": "Start with the roaster’s recipe from the QR code on your bag",
-  "recipe_note_label": "Recipe availability",
-  "recipe_note": "Recipes are available when the roaster publishes them in the Beanzen format."
+  }
 }

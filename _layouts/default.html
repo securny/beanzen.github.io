@@ -12,16 +12,8 @@
         <div class="appNamePriceContainer"><h1 class="appName">{{ site.app_name }}</h1><p class="appPrice">{{ t.platforms }}</p></div>
         <div class="appDescriptionContainer">
           <p class="appDescription">{{ t.tagline }}</p>
-          <p class="appDetail">{{ t.recipe_intro }}<sup><a href="#roaster-recipes-note" role="doc-noteref" aria-label="{{ t.recipe_note_label }}">1</a></sup>. {{ t.recipe_guidance }}</p>
-          <p class="recipeNote" id="roaster-recipes-note" role="doc-footnote"><sup aria-hidden="true">1</sup> {{ t.recipe_note }}</p>
+          <p class="appDetail">{{ t.recipe_guidance }}</p>
           <a class="secondaryButton" href="{{ prefix | append: '/guide/#recipes' | relative_url }}">{{ t.recipe_example }}</a>
-          <nav class="recipeTasks" aria-label="{{ t.recipe_tasks }}">
-            {% assign audiences = 'cafes,roasters,developers' | split: ',' %}
-            {% for audience in audiences %}
-              {% assign goal = audience | append: '_goal' %}
-              <a href="{{ prefix | append: '/' | append: audience | append: '/' | relative_url }}"><span>{{ t[audience] }}</span> <span>{{ t[goal] }}</span></a>
-            {% endfor %}
-          </nav>
         </div>
         <details class="androidAlpha" id="android-alpha">
           <summary>{{ t.alpha_title }}</summary>

@@ -37,12 +37,7 @@ a:hover { text-decoration: underline; }
 .appDescriptionContainer { margin-top: 32px; }
 .appDescription { font-size: clamp(3rem, 3.3vw, 4.2rem); font-weight: 600; line-height: 1.22; letter-spacing: -.025em; text-align: left; text-wrap: balance; }
 .appDetail { margin-top: 18px; font-size: 1.75rem; line-height: 1.7; color: #58585e; max-width: 47ch; }
-.recipeNote { margin-top: 12px; max-width: 56ch; font-size: 1.35rem; line-height: 1.5; color: #58585e; }
 .appDescriptionContainer .secondaryButton { display: inline-block; line-height: 1.5; }
-.recipeTasks { display: grid; grid-template-columns: max-content 1fr; column-gap: 16px; font-size: 1.45rem; line-height: 1.45; }
-.recipeTasks a { display: grid; grid-column: 1 / -1; grid-template-columns: subgrid; padding: 6px 0; color: #005fcc; text-decoration: none; }
-.recipeTasks a span:first-child { color: #58585e; }
-.recipeTasks a span:last-child { text-decoration: underline; text-underline-offset: 3px; }
 .androidAlpha { width: 100%; margin-top: 8px; text-align: left; font-size: 1.6rem; }
 .androidAlpha summary { width: fit-content; padding: 10px 0; color: #005fcc; font-weight: 700; cursor: pointer; }
 .androidAlpha summary:hover { text-decoration: underline; }
@@ -104,6 +99,7 @@ footer { padding: 42px 0 28px; row-gap: 22px; }
 .contactBlock { padding: 24px 28px; background: #f2f2f7; border-radius: 12px; margin: 26px 0 36px; }
 .contactBlock p:last-child { margin-bottom: 0; }
 @media (max-width: 992px) {
+  .scroll ul { gap: 16px; }
   .container { grid-template-rows: 96px auto; }
   .contentContainer { grid-template-rows: auto auto; }
   .landingMain { grid-template-columns: 40% 1fr; gap: 32px; }
@@ -126,7 +122,7 @@ footer { padding: 42px 0 28px; row-gap: 22px; }
   .headerIcon { width: 36px; height: 36px; border-radius: 8px; }
   .headerName { font-size: 2rem; }
   .scroll { order: 3; width: 100%; }
-  .scroll ul { gap: 12px 24px; }
+  .scroll ul { width: 100%; gap: 10px; justify-content: space-between; }
   .scroll ul a:link, .scroll ul a:visited { font-size: 1.4rem; }
   .languageNav { margin-left: auto; font-size: 1.35rem; }
   .landingMain { grid-template-columns: 1fr; grid-template-areas: "i" "p"; padding: 30px 0; gap: 28px; }
@@ -157,6 +153,9 @@ footer { padding: 42px 0 28px; row-gap: 22px; }
   .page.markdown-body .pageIntro { font-size: 1.75rem; }
   .subPageContainer { grid-template-rows: auto auto auto; }
   .contactBlock { padding: 20px; }
+}
+@media (max-width: 374px) {
+  .scroll ul { display: grid; grid-template-columns: repeat(2, 1fr); gap: 4px 12px; }
 }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
