@@ -62,7 +62,7 @@ Before publishing, [check the URL or JSON](#check), then scan the QR in Beanzen 
 
 | Field | Use |
 | --- | --- |
-| `schemaVersion` | Use `"0.6"` for new profiles. Beanzen also reads `"0.5"` profiles. |
+| `schemaVersion` | The checker accepts `"0.5"`, `"0.6"` and `"0.7"`. Existing QR codes can stay as they are. |
 | `coffee` | One coffee with `id` and `beans`. Add `name` and `roaster` so the user can identify it. Use `beans: []` if the origin is unknown. |
 | `recipes` and `coffee[0].recipeIds` | Every linked recipe in full. The list of IDs must match the recipe IDs exactly. If you have no recipes, omit both fields. |
 | `coffee[0].bags` | Optional. Include a single bag only when the QR identifies that bag and you know its details. |
@@ -74,6 +74,10 @@ For a **recipes-only catalog**, send `schemaVersion` and `recipes` and omit `cof
 Each recipe needs an `id` and `steps`. For guided brewing, include `name`, `method`, `dose`, `finalWeight` and `brewTime`. In steps with `target.weight`, `time` is the start in seconds. `target.weight` is the total weight the scale should show at the end of that step, in grams. For two pours of 50 g and 100 g, use targets of 50 and 150 g. Add `duration` when the recipe specifies how long a pour should take.
 
 To show an instruction before the timer starts, add a step with `action` and an optional `comment`. Omit `time` and put these steps at the beginning of `steps` in the order they should appear. Include at least one timed step. <a href="{{ '/assets/roasters/developer/recipe-with-preparation.json' | relative_url }}" download>Download a recipe with preparation steps</a>.
+
+Use [schema 0.7]({{ '/assets/roasters/developer/brew-profile-0.7.schema.json' | relative_url }}) to convert machine profiles. In this [pour-over example]({{ '/assets/developers/examples/filter.json' | relative_url }}), a 15 g dose means pouring to 45 g, pausing for 30 seconds, then pouring to 240 g. `target.brewRatio` gives the cumulative water weight as a multiple of the dose. To try the example, make a QR code for this page’s URL and scan it in Beanzen.
+
+After the first timed step, a step without `time` starts when the previous one ends. For `pause`, specify `duration` in seconds. Versions of Beanzen that support 0.7 can display and save these sequential recipes. To use the timer, give every brewing step a start time. Keep version 0.6 for older apps.
 
 ## Check an integration
 {: #check}

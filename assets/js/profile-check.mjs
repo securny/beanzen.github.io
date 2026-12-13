@@ -1,5 +1,6 @@
 import validate05 from "./brew-profile-0.5.validator.mjs";
 import validate06 from "./brew-profile-0.6.validator.mjs";
+import validate07 from "./brew-profile-0.7.validator.mjs";
 import { renderPhonePreview } from "./profile-preview.mjs";
 
 const relation = "https://beanzen.ru/rel/brew-profile";
@@ -115,7 +116,7 @@ export function inspectProfile(text) {
     throw new CheckError("json");
   }
   if (!value || typeof value !== "object" || Array.isArray(value)) throw new CheckError("document");
-  const validateSchema = value.schemaVersion === "0.5" ? validate05 : value.schemaVersion === "0.6" ? validate06 : null;
+  const validateSchema = value.schemaVersion === "0.5" ? validate05 : value.schemaVersion === "0.6" ? validate06 : value.schemaVersion === "0.7" ? validate07 : null;
   if (!validateSchema) throw new CheckError("version");
   if (Object.hasOwn(value, "brews")) throw new CheckError("brews");
   if (Object.hasOwn(value, "gear")) throw new CheckError("gear");
@@ -143,7 +144,9 @@ export function inspectProfile(text) {
     for (const [index, step] of recipe.steps.entries()) {
       if (Object.hasOwn(step, "time")) {
         hasTimedStep = true;
-      } else if (hasTimedStep || !step.action.trim()) {
+      } else if (hasTimedStep && value.schemaVersion === "0.7") {
+        continue;
+      } else if (hasTimedStep || !step.action?.trim() || Object.keys(step).some(key => key !== "action" && key !== "comment")) {
         throw new CheckError("preparation", "/recipes/" + i + "/steps/" + index);
       }
     }

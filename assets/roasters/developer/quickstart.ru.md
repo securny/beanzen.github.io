@@ -3,6 +3,7 @@
 Возьмите адрес, который уже открывает QR на пачке. Формируйте профиль из карточки товара и связанных рецептов в шаблоне магазина или отдельном JSON-ответе.
 
 - Схема: https://beanzen.ru/assets/roasters/developer/brew-profile-0.6.schema.json
+- Для конвертации профилей кофемашин укажите версию 0.7 в schemaVersion и используйте https://beanzen.ru/assets/roasters/developer/brew-profile-0.7.ru.schema.json
 - Рецепт с шагами подготовки: https://beanzen.ru/assets/roasters/developer/recipe-with-preparation.json
 - Рабочий пример: https://beanzen.ru/assets/roasters/developer/coffee-with-recipes.json
 - Проверка в браузере: https://beanzen.ru/ru/roasters/developers/#check

@@ -214,6 +214,9 @@ def main():
                       and '<link rel="https://beanzen.ru/rel/brew-profile"' not in text,
                       f"{relative}: instructional HTML must not become active markup")
             if route == "roasters/developers/":
+                declaration = f'<link rel="https://beanzen.ru/rel/brew-profile" type="application/json" href="{base}/assets/developers/examples/filter.json">'
+                check(text.partition("</head>")[0].count(declaration) == 1,
+                      f"{relative}: missing the 0.7 filter example declaration")
                 check({"start", "agent", "fields", "check", "profile-check-form", "profile-check-copy"} <= document.ids,
                       f"{relative}: missing developer guide or checker elements")
                 check(f'data-example="{base}/assets/roasters/developer/coffee-with-recipes.json"' in text,

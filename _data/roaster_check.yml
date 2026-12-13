@@ -25,6 +25,9 @@ en:
     bagWeight: Bag weight
     elevation: Elevation (m)
     harvest: Harvest
+    current: Current value
+    unheated: Unheated
+    afterStep: After the previous step
     grindSize: Grind size (µm)
   more: More errors are present.
   network: "The browser could not read this URL. The store may block CORS. Paste the page source or the JSON response to continue."
@@ -43,7 +46,7 @@ en:
   inlineType: "Use one script with id beanzen-brew-profile and type application/json. Place the JSON inside the script."
   json: "The profile is not valid JSON. Check braces, quotes and trailing commas."
   document: The profile must be a JSON object.
-  version: 'Beanzen reads QR profiles in versions 0.5 and 0.6. For a new profile, set schemaVersion to "0.6".'
+  version: 'Supported schemaVersion values are "0.5", "0.6" and "0.7".'
   brews: Remove brews from the QR profile.
   gear: "Remove gear from the top level. Add brewer or grinder inside the recipe if needed."
   coffeeScope: "Send one coffee for a product page. For a recipes-only catalog, leave coffee out."
@@ -52,7 +55,7 @@ en:
   duplicateID: Each recipe must have its own UUIDv7.
   refs: "coffee[0].recipeIds must match the IDs of the recipes in this document, with no duplicates."
   range: "The lower value must come first in a range."
-  preparation: "A step without time needs an action and must come before the first timed step."
+  preparation: "Before the timer starts, use only action and an optional comment. Steps without time after that require version 0.7."
   schema: "The value fails JSON Schema."
   schemaRules:
     required: Required field is missing.
@@ -100,6 +103,9 @@ ru:
     bagWeight: Вес пачки
     elevation: Высота (м)
     harvest: Урожай
+    current: Текущее значение
+    unheated: Без нагрева
+    afterStep: После предыдущего шага
     grindSize: Размер помола (мкм)
   more: Найдены и другие ошибки.
   network: "Браузер не смог прочитать URL. Возможно, магазин ограничил CORS. Вставьте исходный HTML или ответ JSON."
@@ -118,7 +124,7 @@ ru:
   inlineType: "Используйте один script с id beanzen-brew-profile и type application/json. Поместите JSON внутрь тега."
   json: "Ошибка синтаксиса JSON. Проверьте скобки, кавычки и запятые."
   document: Профиль должен быть объектом JSON.
-  version: 'Beanzen читает QR-профили версий 0.5 и 0.6. Для нового профиля укажите schemaVersion со значением "0.6".'
+  version: 'Укажите поддерживаемую версию schemaVersion — "0.5", "0.6" или "0.7".'
   brews: Уберите поле brews из QR-профиля.
   gear: "Уберите gear из верхнего уровня. При необходимости добавьте brewer или grinder внутрь рецепта."
   coffeeScope: "Отправьте один кофе на странице товара. Для каталога рецептов опустите coffee."
@@ -127,7 +133,7 @@ ru:
   duplicateID: У каждого рецепта должен быть свой UUIDv7.
   refs: "Набор coffee[0].recipeIds должен совпадать с ID рецептов в документе. Уберите повторы."
   range: "Меньшее значение диапазона должно стоять первым."
-  preparation: "У шага без time должно быть действие action. Такой шаг должен идти до первого шага с time."
+  preparation: "Для подготовки укажите только action и при желании comment. Шаги без time после запуска таймера доступны с версии 0.7."
   schema: "Значение не соответствует JSON Schema."
   schemaRules:
     required: Отсутствует обязательное поле.

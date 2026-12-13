@@ -3,6 +3,7 @@
 Use the existing product URL behind the bag QR code. Export the coffee and its recipes from the store’s records when rendering that page or serving a JSON endpoint.
 
 - Schema: https://beanzen.ru/assets/roasters/developer/brew-profile-0.6.schema.json
+- To convert machine profiles, set schemaVersion to "0.7" and use https://beanzen.ru/assets/roasters/developer/brew-profile-0.7.schema.json
 - Recipe with preparation steps: https://beanzen.ru/assets/roasters/developer/recipe-with-preparation.json
 - Working payload: https://beanzen.ru/assets/roasters/developer/coffee-with-recipes.json
 - Browser checker: https://beanzen.ru/roasters/developers/#check

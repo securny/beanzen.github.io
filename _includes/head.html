@@ -6,7 +6,8 @@
   <title>{{ search_title | escape }}</title>
   <meta name="description" content="{{ search_description | escape }}">
   <meta name="theme-color" content="#ffffff">
-  <link rel="canonical" href="{{ page.url | absolute_url }}">
+  <link rel="canonical" href="{{ page.url | absolute_url }}">{% if page.key == 'roaster-developers' %}
+  <link rel="https://beanzen.ru/rel/brew-profile" type="application/json" href="{{ '/assets/developers/examples/filter.json' | relative_url }}">{% endif %}
   {% if page.noindex %}<meta name="robots" content="noindex">{% endif %}
   {% for locale in site.data.languages %}{% assign alternate = site.documents | concat: site.html_pages | where: 'key', page.key | where: 'lang', locale.code | first %}{% if alternate %}<link rel="alternate" hreflang="{{ locale.code }}" href="{{ alternate.url | absolute_url }}">{% if locale.code == 'en' %}<link rel="alternate" hreflang="x-default" href="{{ alternate.url | absolute_url }}">{% endif %}{% endif %}{% endfor %}
   <meta property="og:type" content="website">

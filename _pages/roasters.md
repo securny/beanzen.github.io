@@ -62,6 +62,8 @@ The [version 0.5 example]({{ '/roasters/examples/inline-profile/' | relative_url
 
 ## Write the embedded block by hand
 
+For machine profiles with pauses between pours or ratios in place of grams, [see the 0.7 example]({{ '/roasters/developers/#fields' | relative_url }}). Existing QR codes still work.
+
 The builder uses `brew-profile 0.6`, a JSON format for coffee details and recipes. If you prepare the profile by hand, put it in one block in the source HTML of the coffee page.
 
 ~~~html

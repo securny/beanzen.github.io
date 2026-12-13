@@ -149,7 +149,15 @@ export function renderPhonePreview(screen, { coffee, recipes }, { copy, labels, 
     page.append(backButton, heading(name(recipe), recipeSubtitle(recipe)));
 
     const charts = element("div", undefined, "profileCharts profilePhoneCharts");
-    showRecipeCharts(charts, recipe, copy);
+    const ratio = recipe.brewRatio ?? (recipe.dose > 0 && recipe.finalWeight > 0 ? recipe.finalWeight / recipe.dose : undefined);
+    const dose = recipe.dose ?? (ratio && recipe.finalWeight ? recipe.finalWeight / ratio : undefined);
+    const finalWeight = recipe.finalWeight ?? (ratio && dose ? dose * ratio : undefined);
+    const targetMass = target => target.weight ?? (dose && target.brewRatio !== undefined ? dose * target.brewRatio : undefined);
+    const firstTimed = recipe.steps.findIndex(step => step.time !== undefined);
+    const timed = recipe.steps.slice(firstTimed);
+    const sequential = timed.some(step => step.time === undefined);
+    showRecipeCharts(charts, sequential ? null : { ...recipe, steps: timed.map(step =>
+      step.target ? { ...step, target: { ...step.target, weight: targetMass(step.target) } } : step) }, copy);
     for (const chart of Array.from(charts.children)) {
       const figure = element("figure");
       figure.append(element("figcaption", chart.getAttribute("aria-label")), chart);
@@ -157,9 +165,8 @@ export function renderPhonePreview(screen, { coffee, recipes }, { copy, labels, 
     }
     page.append(charts);
 
-    const ratio = recipe.dose > 0 && recipe.finalWeight > 0 ? recipe.finalWeight / recipe.dose : undefined;
     const metrics = rows([
-      [copy.metricDose, number(recipe.dose)], [copy.metricWeight, number(recipe.finalWeight)],
+      [copy.metricDose, number(dose)], [copy.metricWeight, number(finalWeight)],
       [copy.metricTemperature, range(recipe.brewTemperature)], [copy.metricTime, range(recipe.brewTime, time)],
       [copy.ratio, Number.isFinite(ratio) ? "1:" + number(Math.round(ratio * 10) / 10) : undefined]
     ]);
@@ -171,15 +178,18 @@ export function renderPhonePreview(screen, { coffee, recipes }, { copy, labels, 
     const steps = element("div", undefined, "profileRows");
     for (const [index, step] of recipe.steps.entries()) {
       const target = step.target ?? step;
-      const weight = target.weight === undefined ? undefined : number(target.weight) + " " + copy.weightUnit;
-      const title = lookup(copy.actions, step.action) || copy.step + " " + (index + 1);
+      const mass = targetMass(target);
+      const weight = mass !== undefined ? number(mass) + " " + copy.weightUnit
+        : target.brewRatio !== undefined ? "×" + number(target.brewRatio) : undefined;
+      const title = lookup(copy.actions, step.action === "pause" ? "wait" : step.action) || copy.step + " " + (index + 1);
       const details = element("details", undefined, "profilePhoneDetails");
       const fieldsList = rows([
-        [fields.duration, number(step.duration)], [fields.targetWeight, number(target.weight)],
-        [fields.targetTemperature, number(target.temperature)], [fields.targetFlow, number(target.flow)],
-        [fields.targetPressure, number(target.pressure)], [fields.comment, step.comment]
+        [fields.duration, number(step.duration)], [fields.targetWeight, number(mass)],
+        [fields.targetTemperature, target.temperatureMode === "unheated" ? labels.unheated : number(target.temperature)], [fields.targetFlow, target.flow === "current" ? labels.current : number(target.flow)],
+        [fields.targetPressure, target.pressure === "current" ? labels.current : number(target.pressure)], [fields.comment, step.comment]
       ]);
-      const summary = element("summary", summaryText(time(step.time), title, weight));
+      const start = step.time === undefined && index > firstTimed ? labels.afterStep : time(step.time);
+      const summary = element("summary", summaryText(start, title, weight));
       if (fieldsList.childElementCount) {
         details.append(summary, fieldsList);
         steps.append(details);
@@ -195,11 +205,13 @@ export function renderPhonePreview(screen, { coffee, recipes }, { copy, labels, 
     ]);
     const method = lookup(copy.methods, recipe.method);
     if (method) page.append(section(copy.method, element("p", method, "profileRows profilePhoneEntry")));
-    appendRows(page, copy.grinder, [
-      [fields.grinderBrand, recipe.grinder?.brand], [fields.grinderModel, recipe.grinder?.model],
-      [fields.grindSetting, recipe.grinder?.grindSetting], [labels.grindSize, number(recipe.grinder?.grindSizeMicrons)],
-      [fields.grindInfo, recipe.grinder?.info], [copy.notes, recipe.grinder?.notes]
-    ]);
+    for (const grinder of Array.isArray(recipe.grinder) ? recipe.grinder : [recipe.grinder]) {
+      appendRows(page, copy.grinder, [
+        [fields.grinderBrand, grinder?.brand], [fields.grinderModel, grinder?.model],
+        [fields.grindSetting, grinder?.grindSetting], [labels.grindSize, number(grinder?.grindSizeMicrons)],
+        [fields.grindInfo, grinder?.info], [copy.notes, grinder?.notes]
+      ]);
+    }
     appendRows(page, copy.water, [
       [fields.waterName, recipe.water?.name], [fields.waterTDS, number(recipe.water?.tds)],
       [fields.waterNotes, recipe.water?.notes]
