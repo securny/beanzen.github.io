@@ -15,6 +15,8 @@ concurrency:
 
 jobs:
   build:
+    outputs:
+      pages: ${{ steps.indexnow.outputs.pages }}
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v6
@@ -28,6 +30,9 @@ jobs:
           JEKYLL_ENV: production
       - name: Check public pages, translations and links
         run: python3 scripts/check_site.py _site
+      - name: Fingerprint indexable pages
+        id: indexnow
+        run: python3 scripts/indexnow.py _site >> "$GITHUB_OUTPUT"
       - name: Upload Pages artifact
         if: github.event_name != 'pull_request'
         uses: actions/upload-pages-artifact@v4
@@ -54,3 +59,22 @@ jobs:
         uses: actions/deploy-pages@v4
         with:
           artifact_name: github-pages
+
+  indexnow:
+    needs: [build, deploy]
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          sparse-checkout: scripts
+          persist-credentials: false
+      - uses: actions/cache@v5
+        with:
+          path: .indexnow.json
+          key: indexnow-v1-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: indexnow-v1-
+      - name: Notify IndexNow of new, changed and removed pages
+        env:
+          PAGE_HASHES: ${{ needs.build.outputs.pages }}
+        run: python3 scripts/indexnow.py

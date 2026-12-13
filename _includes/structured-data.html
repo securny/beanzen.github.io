@@ -1,0 +1,37 @@
+{%- capture schema -%}
+{
+  "@context": "https://schema.org",
+  "@type": "WebPage",
+  "url": {{ page.url | absolute_url | jsonify }},
+  "name": {{ search_title | jsonify }},
+  "description": {{ search_description | jsonify }},
+  "inLanguage": {{ language | jsonify }},
+  "isPartOf": {
+    "@type": "WebSite",
+    "@id": {{ '/' | absolute_url | append: '#website' | jsonify }},
+    "url": {{ '/' | absolute_url | jsonify }},
+    "name": {{ site.app_name | jsonify }}
+  }{% if page.key == 'home' %},
+  "mainEntity": {
+    "@type": "MobileApplication",
+    "@id": {{ '/' | absolute_url | append: '#app' | jsonify }},
+    "name": {{ site.app_name | jsonify }},
+    "url": {{ page.url | absolute_url | jsonify }},
+    "description": {{ search_description | jsonify }},
+    "operatingSystem": ["iOS", "Android"],
+    "applicationCategory": "LifestyleApplication",
+    "image": {{ site.app_icon | absolute_url | jsonify }},
+    "author": {"@type": "Person", "name": {{ site.your_name | jsonify }}}
+  }{% elsif page.key == 'guide' %},
+  "hasPart": [
+    {% for recipe in site.data.roaster_inline_example.recipes %}
+    {
+      "@type": "Recipe",
+      "name": {{ recipe.name | jsonify }},
+      "url": {{ page.url | absolute_url | append: '#recipes' | jsonify }}
+    }{% unless forloop.last %},{% endunless %}
+    {% endfor %}
+  ]{% endif %}
+}
+{%- endcapture -%}
+<script type="application/ld+json">{{ schema | replace: '<', '\u003c' }}</script>

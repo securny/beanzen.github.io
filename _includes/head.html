@@ -5,6 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>{{ search_title | escape }}</title>
   <meta name="description" content="{{ search_description | escape }}">
+  {% if page.url == '/' %}<meta name="yandex-verification" content="945aa36b5b7161ec">{% endif %}
+  {% unless page.noindex %}{% include structured-data.html %}{% endunless %}
   <meta name="theme-color" content="#ffffff">
   <link rel="canonical" href="{{ page.url | absolute_url }}">{% if page.key == 'roaster-developers' %}
   <link rel="https://beanzen.ru/rel/brew-profile" type="application/json" href="{{ '/assets/developers/examples/filter.json' | relative_url }}">{% endif %}
