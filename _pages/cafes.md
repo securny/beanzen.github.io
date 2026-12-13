@@ -20,7 +20,7 @@ actions:
 
 ## What does a test brew cost? {#cost}
 
-At $100 per kilogram, an 18 g test brew costs **$1.80** in beans alone. If you need two test brews instead of four before serving the coffee, you save 36 g of beans, or $3.60.
+For an exclusive lot priced at $100 per kilogram, an 18 g test brew costs **$1.80** in beans alone. If you need two test brews instead of four before serving the coffee, you save 36 g of beans, or $3.60.
 
 Try it with your own numbers. Multiply the number of test brews by the dose in grams and the price per kilogram, then divide by 1,000. Compare that with your usual cost to dial in a coffee.
 
