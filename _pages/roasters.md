@@ -56,9 +56,9 @@ Include all parameters your API needs in the profile URL. Serve the page and pro
 
 [Check the URL on your bag]({{ '/roasters/developers/#check' | relative_url }}), then scan the QR code in Beanzen. Verify the coffee name, the number of recipes and the steps for each brewing method.
 
-To try it without a website, open the [QR code in the guide]({{ '/guide/#recipes' | relative_url }}) on another screen and scan it. This version 0.6 example opens **Demo V60** and **Demo French press** without adding a sample coffee.
+To try it without a website, open the [QR code in the guide]({{ '/guide/#recipes' | relative_url }}) on another screen and scan it. This version 0.5 example opens **Demo V60** and **Demo French press** without adding a sample coffee.
 
-The [version 0.5 example]({{ '/roasters/examples/inline-profile/' | relative_url }}) also includes **Beanzen Demo Coffee** and a 250 g bag.
+The [coffee bag example]({{ '/roasters/examples/inline-profile/' | relative_url }}) also includes **Beanzen Demo Coffee** and a 250 g bag.
 
 ## Write the embedded block by hand
 

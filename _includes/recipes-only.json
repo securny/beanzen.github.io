@@ -1,1 +1,1 @@
-{"schemaVersion":"0.6","recipes":{{ site.data.roaster_inline_example.recipes | jsonify }}}
+{"schemaVersion":{{ site.data.roaster_inline_example.schemaVersion | jsonify }},"recipes":{{ site.data.roaster_inline_example.recipes | jsonify }}}

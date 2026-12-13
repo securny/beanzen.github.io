@@ -220,8 +220,8 @@ def main():
                 check({"start", "agent", "fields", "check", "profile-check-form", "profile-check-copy"} <= document.ids,
                       f"{relative}: missing developer guide or checker elements")
                 check(f'data-example="{base}/assets/roasters/developer/coffee-with-recipes.json"' in text,
-                      f"{relative}: the browser checker must load the version 0.6 JSON example")
-                for target in ("brew-profile-0.6.schema.json", "coffee-with-recipes.json", "recipes-only.json",
+                      f"{relative}: the browser checker must load the version 0.5 JSON example")
+                for target in ("brew-profile-0.5.schema.json", "brew-profile-0.6.schema.json", "coffee-with-recipes.json", "recipes-only.json",
                                "recipe-with-preparation.json",
                                "quickstart.ru.md" if lang == "ru" else "quickstart.md"):
                     check(f"{base}/assets/roasters/developer/{target}" in document.links,
@@ -346,9 +346,11 @@ def main():
     check(all(path.is_file() for path in (published_profile, published_catalog, published_preparation)),
           "Missing roaster profile examples")
     demo = json.loads((source / "_data/roaster_inline_example.json").read_text())
+    check(demo["schemaVersion"] == "0.5" and [item["name"] for item in demo["recipes"]] == ["Demo V60", "Demo French press"],
+          "Demo V60 and Demo French press must stay compatible with version 0.5")
     if published_profile.is_file() and published_catalog.is_file():
-        check(json.loads(published_profile.read_text()) == demo, "The developer profile must match the demo data at version 0.6")
-        check(json.loads(published_catalog.read_text()) == {"schemaVersion": "0.6", "recipes": demo["recipes"]},
+        check(json.loads(published_profile.read_text()) == demo, "The developer profile must match the demo data at version 0.5")
+        check(json.loads(published_catalog.read_text()) == {"schemaVersion": "0.5", "recipes": demo["recipes"]},
               "The catalog download must contain only the demo recipes")
     for locale in locales:
         relative = f"{locale['prefix']}/roasters/examples/inline-profile/index.html".lstrip("/")
@@ -356,7 +358,7 @@ def main():
         if relative in documents:
             blocks = re.findall(r'<script id="beanzen-brew-profile" type="application/json">(.*?)</script>',
                                 (root / relative).read_text(), re.S)
-            check(len(blocks) == 1 and json.loads(blocks[0]) == {**demo, "schemaVersion": "0.5"},
+            check(len(blocks) == 1 and json.loads(blocks[0]) == demo,
                   f"{relative}: expected one brew-profile 0.5 block with the demo data")
     for version in ("0.5", "0.6", "0.7"):
         schema = developer / f"brew-profile-{version}.schema.json"

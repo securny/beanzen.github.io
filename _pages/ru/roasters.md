@@ -56,9 +56,9 @@ Link: <https://your-roastery.example/profiles/coffee.json>; rel="https://beanzen
 
 [Проверьте адрес с пачки]({{ '/ru/roasters/developers/#check' | relative_url }}), затем отсканируйте QR в Beanzen. Сверьте название кофе, число рецептов и шаги для каждого способа заваривания.
 
-Для проверки без своего сайта откройте [QR с двумя рецептами в руководстве]({{ '/ru/guide/#recipes' | relative_url }}) на другом экране и отсканируйте его. Этот пример использует формат 0.6. Он открывает **Demo V60** и **Demo French press** без добавления тестового кофе.
+Для проверки без своего сайта откройте [QR с двумя рецептами в руководстве]({{ '/ru/guide/#recipes' | relative_url }}) на другом экране и отсканируйте его. Этот пример в формате 0.5 открывает **Demo V60** и **Demo French press** без добавления тестового кофе.
 
-[Пример для версии 0.5]({{ '/ru/roasters/examples/inline-profile/' | relative_url }}) также содержит данные о кофе **Beanzen Demo Coffee** и пачке 250 г.
+[Пример с пачкой]({{ '/ru/roasters/examples/inline-profile/' | relative_url }}) также содержит данные о кофе **Beanzen Demo Coffee** и пачке 250 г.
 
 ## Как подготовить встроенный блок вручную
 
