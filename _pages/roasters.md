@@ -22,7 +22,7 @@ Embed the data in HTML or link to a JSON file or API. If the recipes are already
 
 ## 1. Embed the data in your page
 
-1. [Open the coffee profile builder]({{ '/roasters/profile-builder/' | relative_url }}), enter your coffee details and add brewing recipes.
+1. [Open the coffee profile builder]({{ '/roasters/profile-builder/' | relative_url }}), enter your coffee details and add brewing recipes. To add instructions before the timer starts, select **+ Add preparation step**. Enter an action and an optional comment.
 2. Select **Generate HTML**, then **Copy HTML**.
 3. Paste the HTML block into the source of the page linked from the bag’s QR code. If a developer manages your site, send them the block.
 

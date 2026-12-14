@@ -13,6 +13,14 @@ en:
   identityHint: When updating a published profile, use its existing coffee and recipe IDs.
   recipe: Recipe
   step: Step
+  addPreparation: + Add preparation step
+  preparation: Preparation
+  preparationExample: Rinse the filter
+  preparationComment: Comment
+  preparationNote: Discard the water.
+  preparationPause: Use a brewing step for a timed pause.
+  moveUp: Move up
+  moveDown: Move down
   addStep: + Add step
   removeOrigin: Remove origin
   removeRecipe: Remove recipe
@@ -30,7 +38,7 @@ en:
   addVariety: Add a variety
   removeVariety: Remove
   stepContent: Choose an action or enter a target weight, temperature, flow, or pressure.
-  firstStep: The first step must start at 0 seconds.
+  firstStep: The first brewing step must start at 0 seconds.
   stepOrder: This step starts before the previous step ends.
   stepEnd: The step must end within the brew time.
   weightDuration: Enter the duration of a step with a target weight so Beanzen can draw the pour.
@@ -206,6 +214,14 @@ ru:
   identityHint: При обновлении опубликованного профиля сохраните прежние ID кофе и рецептов.
   recipe: Рецепт
   step: Шаг
+  addPreparation: + Добавить шаг подготовки
+  preparation: Подготовка
+  preparationExample: Промыть фильтр
+  preparationComment: Комментарий
+  preparationNote: Слейте воду.
+  preparationPause: Для паузы с таймером добавьте шаг заваривания.
+  moveUp: Выше
+  moveDown: Ниже
   addStep: + Добавить шаг
   removeOrigin: Удалить зерно
   removeRecipe: Удалить рецепт
@@ -223,7 +239,7 @@ ru:
   addVariety: Добавить разновидность
   removeVariety: Убрать
   stepContent: Выберите действие или укажите целевой вес, температуру, поток или давление.
-  firstStep: Первый шаг должен начинаться с 0 секунд.
+  firstStep: Первый шаг заваривания должен начинаться с 0 секунд.
   stepOrder: Этот шаг начинается до окончания предыдущего.
   stepEnd: Шаг должен закончиться в пределах времени заваривания.
   weightDuration: Укажите длительность шага с целевым весом, чтобы Beanzen мог построить графики.

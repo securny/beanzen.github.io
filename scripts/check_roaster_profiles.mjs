@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { test } from "node:test";
+import { buildProfile, htmlBlock } from "../assets/js/profile-builder.mjs";
 import { inspectProfile } from "../assets/js/profile-check.mjs";
 
 const read = path => readFileSync(new URL("../" + path, import.meta.url), "utf8");
@@ -38,4 +39,53 @@ test("checks preparation separately from sequential brewing actions", () => {
   assert.throws(() => inspectProfile(JSON.stringify(doc)), /preparation/);
   delete doc.recipes[0].steps[0].duration;
   assert.ok(inspectProfile(JSON.stringify(doc)).recipes.length);
+});
+
+function builderRecipe() {
+  const demo = JSON.parse(read("_data/roaster_inline_example.json"));
+  const recipe = {
+    values: { id: demo.recipes[0].id, recipeName: "V60", dose: 15, finalWeight: 240, brewTime: 180 },
+    preparation: [
+      { values: { action: "attachFilter", comment: "Rinse <filter>" } },
+      { values: { action: "addGrounds", comment: "" } }
+    ],
+    steps: [{ values: { time: 0, duration: 30, action: "pour", targetWeight: 240 } }]
+  };
+  return { recipe, build: () => buildProfile({ values: demo.coffee[0] }, [], [recipe]) };
+}
+
+test("builder exports 0.7 preparation in order without changing timed steps", () => {
+  const { recipe, build } = builderRecipe();
+  const profile = build();
+  assert.equal(profile.schemaVersion, "0.7");
+  const html = htmlBlock(profile);
+  assert.ok(!html.includes("<filter>"));
+  const json = html.slice(html.indexOf("{"), html.lastIndexOf("}") + 1);
+  const steps = inspectProfile(json).recipes[0].steps;
+  assert.deepEqual(steps, [
+    { action: "attachFilter", comment: "Rinse <filter>" },
+    { action: "addGrounds" },
+    { time: 0, duration: 30, action: "pour", target: { weight: 240 } }
+  ]);
+  recipe.preparation.reverse();
+  assert.equal(build().recipes[0].steps[0].action, "addGrounds");
+  recipe.preparation = [];
+  assert.deepEqual(build().recipes[0].steps, steps.slice(2));
+});
+
+test("builder requires a preparation action and a timed start", () => {
+  const { recipe, build } = builderRecipe();
+  const step = recipe.preparation[0];
+  step.fields = {};
+  step.values.action = " ";
+  assert.throws(build, /requiredField/);
+  step.values.action = "pause";
+  assert.throws(build, /preparationPause/);
+  step.values.action = "attachFilter";
+  recipe.steps[0].fields = {};
+  recipe.steps[0].values.time = 5;
+  assert.throws(build, /firstStep/);
+  recipe.fields = {};
+  recipe.steps = [];
+  assert.throws(build, /firstStep/);
 });

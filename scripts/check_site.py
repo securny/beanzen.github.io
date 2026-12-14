@@ -240,7 +240,7 @@ def main():
             if route == "roasters/profile-builder/":
                 check({"profile-form", "profile-snippet", "profile-builder-copy", "profile-builder-catalogs"} <= document.ids,
                       f"{relative}: missing profile builder elements")
-                check(f'src="{base}/assets/js/profile-builder.mjs?v=0.7"' in text,
+                check(any(urlsplit(link).path == f"{base}/assets/js/profile-builder.mjs" for link in document.links),
                       f"{relative}: missing profile builder script")
             if route == "privacy/":
                 check("Dmitry Berezkin" in text and "Xiaomi" in text and "GitHub" in text,

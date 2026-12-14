@@ -71,6 +71,7 @@ function recipePlan(row) {
   const v = row.values;
   let previousEnd = 0;
   let previousWeight = 0;
+  need(row.steps.length, "firstStep", row, "brewTime");
   const steps = row.steps.map((step, index) => {
     const { time, duration, action, comment, targetWeight, targetTemperature, targetFlow, targetPressure } = step.values;
     const target = nested({ weight: targetWeight, temperature: targetTemperature, flow: targetFlow, pressure: targetPressure });
@@ -100,9 +101,16 @@ function recipePlan(row) {
 function recipeProfile(row) {
   const v = row.values;
   need(v.recipeName, "requiredField", row, "recipeName");
+  const preparation = (row.preparation ?? []).map(step => {
+    const { action, comment } = step.values;
+    need(action?.trim(), "requiredField", step, "action");
+    need(action !== "pause", "preparationPause", step, "action");
+    return compact({ action, comment });
+  });
+  const plan = recipePlan(row);
   return compact({
     id: uuid(v.id, row), name: v.recipeName, method: v.method,
-    dose: v.dose, ...recipePlan(row),
+    dose: v.dose, ...plan, steps: [...preparation, ...plan.steps],
     brewTemperature: range(v.brewTemperature, v.temperatureMax, row, "temperatureMax"),
     notes: v.notes,
     brewer: nested({ type: v.brewerType, brand: v.brewerBrand, model: v.brewerModel }),
@@ -388,7 +396,11 @@ function mount(root, copy, catalogs) {
   }
 
   function readRecipe(recipe) {
-    return { ...data(recipe.fields), steps: recipe.steps.map(step => data(step.fields)) };
+    return {
+      ...data(recipe.fields),
+      preparation: recipe.preparation.map(step => data(step.fields)),
+      steps: recipe.steps.map(step => data(step.fields))
+    };
   }
 
   function rangeText(lower, upper, format) {
@@ -401,14 +413,21 @@ function mount(root, copy, catalogs) {
     const v = draft.values;
     recipe.heading.textContent = v.recipeName || withIndex(copy.recipe, index);
     const brewer = [v.brewerBrand, v.brewerModel].filter(Boolean).join(" ") || v.brewerType || copy.methods[v.method];
-    const countLabel = copy.stepCounts[plurals.select(recipe.steps.length)] ?? copy.stepCounts.other;
+    const count = recipe.preparation.length + recipe.steps.length;
+    const countLabel = copy.stepCounts[plurals.select(count)] ?? copy.stepCounts.other;
     const commonTemperature = !draft.steps.some(step => step.values.targetTemperature !== undefined);
     const temperature = commonTemperature && v.brewTemperature !== undefined
       ? rangeText(v.brewTemperature, v.temperatureMax, numbers.format) + " °C" : "";
-    recipe.subtitle.textContent = [brewer, recipe.steps.length + " " + countLabel, temperature].filter(Boolean).join(" · ");
+    recipe.subtitle.textContent = [brewer, count + " " + countLabel, temperature].filter(Boolean).join(" · ");
     recipe.ratio.textContent = v.dose > 0 && v.finalWeight > 0 ? "1:" + numbers.format(Math.round(v.finalWeight / v.dose * 10) / 10) : "—";
     recipe.time.textContent = rangeText(v.brewTime, v.timeMax, formatTime);
     recipe.finishTime.textContent = recipe.time.textContent;
+    recipe.preparation.forEach((step, i) => {
+      step.clock.textContent = (i + 1) + ".";
+      step.title.textContent = draft.preparation[i].values.action || copy.preparation;
+      step.up.hidden = i === 0;
+      step.down.hidden = i === recipe.preparation.length - 1;
+    });
     let previous = 0;
     for (const [index, step] of draft.steps.entries()) {
       const { time, targetWeight, action, targetTemperature, targetFlow, targetPressure } = step.values;
@@ -451,6 +470,59 @@ function mount(root, copy, catalogs) {
     return step;
   }
 
+  function preparationSteps(recipe, parent) {
+    const list = element("div", { class: "profilePreparation" });
+    const add = element("button", { type: "button", class: "profileTextButton" }, copy.addPreparation);
+    parent.append(list, add);
+    const items = [];
+    recipe.preparation = items;
+
+    function update(focus) {
+      invalidate();
+      refreshRecipe(recipe, recipes.indexOf(recipe), false);
+      focus.focus();
+    }
+
+    add.addEventListener("click", () => {
+      const step = stepRow(list, copy.preparation, true);
+      const editable = rows(step.body);
+      step.fields = fields(editable, {
+        action: { required: true },
+        comment: { type: "textarea", length: 500, title: copy.preparationComment }
+      });
+      step.fields.action.placeholder = copy.preparationExample;
+      step.fields.comment.placeholder = copy.preparationNote;
+      const controls = element("div");
+      editable.append(controls);
+
+      function moveButton(label, offset) {
+        const button = element("button", { type: "button", class: "profileTextButton" }, label);
+        button.addEventListener("click", () => {
+          const index = items.indexOf(step);
+          const other = items[index + offset];
+          if (!other) return;
+          if (offset < 0) other.region.before(step.region);
+          else other.region.after(step.region);
+          items[index] = other;
+          items[index + offset] = step;
+          update(step.summary);
+        });
+        controls.append(button);
+        return button;
+      }
+
+      step.up = moveButton(copy.moveUp, -1);
+      step.down = moveButton(copy.moveDown, 1);
+      removeButton(controls, copy.removeStep, () => {
+        items.splice(items.indexOf(step), 1);
+        step.region.remove();
+        update(add);
+      });
+      items.push(step);
+      update(step.fields.action);
+    });
+  }
+
   const addRecipe = root.querySelector("[data-add-recipe]");
   addRecipe.addEventListener("click", () => {
     const recipe = disclosure(root.querySelector("[data-recipes]"), "", "profileRecipe", true);
@@ -477,6 +549,7 @@ function mount(root, copy, catalogs) {
     recipe.fields.temperatureMax = field(rows(extra.body), "temperatureMax", temperature);
 
     const steps = section(recipe.body, copy.steps, true);
+    preparationSteps(recipe, steps);
     const stepList = element("div", { class: "profileSteps" });
     const addStep = element("button", { type: "button", class: "profileTextButton" }, copy.addStep);
     steps.append(stepList, addStep);
@@ -582,8 +655,10 @@ function mount(root, copy, catalogs) {
     }
     const index = recipes.findIndex(recipe => recipe.region === container);
     if (index === -1) return;
-    const changesPlan = ["finalWeight", "brewTime", "timeMax", "time", "duration", "action", "targetWeight",
-      "targetTemperature", "targetFlow", "targetPressure"].includes(event.target.name);
+    const changesPlan = !event.target.closest(".profilePreparation") && [
+      "finalWeight", "brewTime", "timeMax", "time", "duration", "action", "targetWeight",
+      "targetTemperature", "targetFlow", "targetPressure"
+    ].includes(event.target.name);
     refreshRecipe(recipes[index], index, changesPlan);
   });
   form.addEventListener("submit", event => {
