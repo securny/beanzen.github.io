@@ -15,17 +15,28 @@
           <p class="appDetail">{{ t.recipe_guidance }}</p>
           <a class="secondaryButton" href="{{ prefix | append: '/guide/#recipes' | relative_url }}">{{ t.recipe_example }}</a>
         </div>
-        <details class="androidAlpha" id="android-alpha">
-          <summary>{{ t.alpha_title }}</summary>
-          <p>{{ t.alpha_note }}</p>
-          <ol>
-            <li><a href="{{ site.android_alpha.group }}">{{ t.alpha_group }}</a></li>
-            <li><a href="{{ site.android_alpha.testing }}">{{ t.alpha_testing }}</a></li>
-            <li><a href="{{ site.android_alpha.install }}">{{ t.alpha_install }}</a></li>
-          </ol>
-        </details>
+        <section class="appInstall">
+          <h2>{{ t.install_title }}</h2>
+          <div class="installActions">
+            <details class="androidAlpha" id="android-alpha">
+              <summary class="primaryButton" aria-label="{{ t.alpha_title }}">
+                {{ t.install_android }}
+                <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+              </summary>
+              <p>{{ t.alpha_note }}</p>
+              <ol>
+                <li><a href="{{ site.android_alpha.group }}">{{ t.alpha_group }}</a></li>
+                <li><a href="{{ site.android_alpha.testing }}">{{ t.alpha_testing }}</a></li>
+                <li><a href="{{ site.android_alpha.install }}">{{ t.alpha_install }}</a></li>
+              </ol>
+            </details>
+            <a class="primaryButton" href="{{ site.testflight_link }}" aria-label="{{ t.testflight_install }}" title="{{ t.testflight_install }}">
+              {{ t.install_iphone }}
+              <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg>
+            </a>
+          </div>
+        </section>
         <div class="downloadButtonsContainer">
-          <a class="secondaryButton" href="{{ site.testflight_link }}">{{ t.testflight_install }}</a>
           {% if site.appstore_link != '' %}<a class="appStoreLink" href="{{ site.appstore_link }}"><img class="appStore" src="{{ '/assets/appstore.png' | relative_url }}" alt="{{ t.app_store }}" width="224" height="75"></a>{% endif %}
           {% if site.playstore_link != '' %}<a class="playStoreLink" href="{{ site.playstore_link }}"><img class="playStore" src="{{ '/assets/playstore.png' | relative_url }}" alt="{{ t.google_play }}" width="253" height="75"></a>{% endif %}
           <a class="secondaryButton" href="#brew-workflow">{{ t.explore }}</a>
