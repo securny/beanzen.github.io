@@ -9,6 +9,7 @@ ios_app_id: ""
 ios_app_country: us
 appstore_link: ""
 playstore_link: ""
+testflight_link: "https://testflight.apple.com/join/rT7jxR2U"
 android_alpha:
   group: "https://groups.google.com/g/beanzen-alpha"
   testing: "https://play.google.com/apps/testing/ru.beanzen.app"

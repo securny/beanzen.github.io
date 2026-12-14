@@ -259,6 +259,8 @@ def main():
                 check(f"{base}/{prefix}{comparison}" in document.links
                       and f"{base}/{prefix}features/#beanconqueror-import" in document.links,
                       f"{relative}: retain the import details and link to the comparison")
+                check(document.links.count("https://testflight.apple.com/join/rT7jxR2U") == 1,
+                      f"{relative}: expected one Beanzen TestFlight invitation")
                 alpha = ["https://groups.google.com/g/beanzen-alpha",
                          "https://play.google.com/apps/testing/ru.beanzen.app",
                          "https://play.google.com/store/apps/details?id=ru.beanzen.app"]

@@ -84,6 +84,7 @@
   "features_nav": "Features",
   "scales_nav": "Scales",
   "guide_nav": "Guide",
+  "testflight_install": "Install on iPhone via TestFlight",
   "alpha_title": "Install Beanzen on Android",
   "alpha_note": "For all three steps, use the same account you use in Google Play on your phone.",
   "alpha_group": "Join the Beanzen Alpha group",

@@ -25,6 +25,7 @@
           </ol>
         </details>
         <div class="downloadButtonsContainer">
+          <a class="secondaryButton" href="{{ site.testflight_link }}">{{ t.testflight_install }}</a>
           {% if site.appstore_link != '' %}<a class="appStoreLink" href="{{ site.appstore_link }}"><img class="appStore" src="{{ '/assets/appstore.png' | relative_url }}" alt="{{ t.app_store }}" width="224" height="75"></a>{% endif %}
           {% if site.playstore_link != '' %}<a class="playStoreLink" href="{{ site.playstore_link }}"><img class="playStore" src="{{ '/assets/playstore.png' | relative_url }}" alt="{{ t.google_play }}" width="253" height="75"></a>{% endif %}
           <a class="secondaryButton" href="#brew-workflow">{{ t.explore }}</a>
