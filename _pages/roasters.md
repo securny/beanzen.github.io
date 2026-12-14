@@ -3,7 +3,7 @@ layout: page
 title: "For coffee roasters"
 seo_title: "Brewing Recipes via QR Codes for Coffee Roasters"
 description: "Make your recipes available in Beanzen from the QR code on your coffee bag. Embed them on your site or link to a JSON profile or API."
-intro: "Share the recipe you dialed in for this lot. At home or in a café, a barista can scan the bag, enter a dose and follow your recipe pour by pour."
+intro: "Share your recipe through the QR code on the bag. Home brewers and café teams can scan the code and enter their dose. Beanzen shows them when and how much to pour."
 lang: en
 key: roasters
 permalink: /roasters/
@@ -12,13 +12,21 @@ actions:
   - { title: "Check a QR destination", url: "/roasters/developers/#check" }
 ---
 
+## Brewing picks up where roasting leaves off
+
+“Ripe cherry” on the bag tells people what to look for in the cup. How would you brew this coffee to bring out both the sweetness of the fruit and that hint of tartness?
+
+When you chose a roast profile for this lot, you already had a particular cup in mind. Share the recipe you used as a reference. For a pour-over, include your dose, water temperature and the timing and size of each pour.
+
+Your customers may use different water and grinders. Your recipe gives them a starting point for the first cup. From there, they can adjust the grind to taste.
+
+## Add a recipe to your website
+
 If the QR code points to a page you control, **you can keep the packaging you already printed**. Add one or more recipes to that page. For example, let customers choose between V60 and French press. Beanzen adjusts the water to the dose they use.
 
 [Try both recipes in Beanzen]({{ '/guide/#recipes' | relative_url }}) or [see how a café can dial in a new coffee]({{ '/cafes/' | relative_url }}).
 
-## Add a recipe to your website
-
-Embed the data in HTML or link to a JSON file or API. If the recipes are already in your store catalog, share the [store integration guide]({{ '/roasters/developers/' | relative_url }}) with your developer. It includes a quick start for your IDE, the JSON Schema and a complete example.
+Choose one of the two options below. If the recipes are already in your store catalog, share the [store integration guide]({{ '/roasters/developers/' | relative_url }}) with your developer. It includes a quick start for your IDE, the JSON Schema and a complete example.
 
 ## 1. Embed the data in your page
 

@@ -3,12 +3,12 @@ layout: page
 title: "Dial in a new coffee for your café"
 seo_title: "How to dial in café filter coffee with a roaster’s recipe"
 description: "Start with a roaster’s recipe from the bag, adjust the grind for your café and work out how much coffee you use on test brews."
-intro: "Opening a special lot? Start with the recipe your roaster has already tested. It can help your baristas find a cup they’re happy to serve with fewer test brews."
+intro: "Brew the first cup with the roaster’s recipe to taste what they wanted to bring out in this coffee. Then adjust the grind for your café’s water and equipment. The fewer test brews you need, the more coffee you have left to serve."
 lang: en
 key: cafes
 permalink: /cafes/
 actions:
-  - { title: "Try a V60 recipe by QR code", url: "/guide/#recipes" }
+  - { title: "Try a V60 recipe", url: "/guide/#recipes" }
   - { title: "Work out the cost of test brews", url: "/cafes/#cost" }
 ---
 

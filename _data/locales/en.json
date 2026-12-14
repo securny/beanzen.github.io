@@ -32,7 +32,7 @@
   "tagline": "A shortcut to a great cup of coffee",
   "description": "See when and how much to pour, even without Bluetooth scales. Use the measurements in your journal to repeat a brew.",
   "recipe_guidance": "If your roaster has shared a Beanzen recipe, scan the QR code on the bag. Enter your dose to see when and how much to pour. A regular kitchen scale works too.",
-  "recipe_example": "V60 and French press recipes by QR code",
+  "recipe_example": "Try the V60 and French press recipes",
   "get_support": "Get support",
   "explore": "See how it works",
   "features_title": "Tools for your daily brew",
@@ -144,8 +144,8 @@
     "title": "Your first brew with a new bag",
     "steps": {
       "scan-result": {
-        "title": "See how the roaster brews it",
-        "description": "Scan the QR code on the bag for the roaster’s recipe. No recipe? Scan the label to fill in the coffee details."
+        "title": "Start with the roaster’s recipe",
+        "description": "Try it to taste the flavors the roaster wanted to bring out. Scan the QR code on the bag. No recipe? Scan the label to fill in the coffee details."
       },
       "recipe-guidance": {
         "title": "Follow each pour",
