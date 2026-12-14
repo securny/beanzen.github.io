@@ -90,6 +90,7 @@ footer { padding: 42px 0 28px; row-gap: 22px; }
 .page.markdown-body h3 { font-size: 1.85rem; margin: 28px 0 12px; }
 .page.markdown-body p, .page.markdown-body ul, .page.markdown-body ol { margin-bottom: 18px; }
 .page.markdown-body li + li { margin-top: 8px; }
+.profileArrays tr > :first-child { white-space: nowrap; }
 .page.markdown-body a { color: #005fcc; text-decoration: underline; }
 .page.markdown-body .pageIntro { font-size: 1.9rem; color: #58585e; margin-top: 18px; max-width: 65ch; }
 .page.markdown-body .appResources { margin-bottom: 20px; }

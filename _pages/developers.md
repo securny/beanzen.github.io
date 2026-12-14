@@ -75,6 +75,7 @@ Some settings change when you move between machines. For example, a Beanzen step
 | `recipes` | Steps, targets, dose, water and equipment settings. |
 | `coffee` | Beans and bags. Use `recipeIds` to link a coffee to recommended recipes. |
 | `brews` | Results, tasting scores and measurements of weight, flow, pressure and temperature. Use `recipeId` and `coffeeId` to link a brew to its recipe and coffee. |
+{: .profileArrays}
 
 ### Test your importer
 
