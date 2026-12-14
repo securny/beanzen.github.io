@@ -18,7 +18,7 @@ sections:
 
 1. <a href="{{ '/assets/roasters/developer/quickstart.ru.md' | relative_url }}" download>Скачайте инструкцию для IDE</a> и откройте её в проекте магазина. В ней есть <a href="{{ '/assets/roasters/developer/brew-profile-0.7.ru.schema.json' | relative_url }}" download>полная JSON Schema 0.7</a> и <a href="{{ '/assets/roasters/developer/coffee-with-recipes.json' | relative_url }}" download>рабочий пример кофе с двумя рецептами</a>.
 2. Соберите JSON из карточки товара и связанных рецептов в вашем движке. Назначьте каждому кофе и рецепту постоянный UUIDv7. При редактировании сохраняйте прежние ID и адрес профиля.
-3. Добавьте тег в исходный HTML страницы, которую уже открывает QR. Отдавайте JSON по публичному HTTPS-адресу с `Content-Type: application/json`.
+3. **Выберите один способ подключения.** Встройте JSON в исходный HTML страницы, которую открывает QR-код, через `<script type="application/json" id="beanzen-brew-profile">`. Отдельный URL для этого не нужен. Если удобнее отдавать JSON отдельным файлом или через API, укажите его публичный HTTPS-адрес в теге `<link>` в `<head>` или в HTTP-заголовке `Link`. Для ответа с JSON задайте `Content-Type: application/json`.
 
 ~~~html
 <link rel="https://beanzen.ru/rel/brew-profile"
@@ -26,7 +26,7 @@ sections:
       type="application/json">
 ~~~
 
-Можно также объявить адрес в HTTP-заголовке `Link` или встроить JSON в `<script type="application/json">`. Все три способа показаны в [инструкции для обжарщиков]({{ '/ru/roasters/' | relative_url }}).
+Примеры для обоих способов есть в [инструкции для обжарщиков]({{ '/ru/roasters/' | relative_url }}).
 
 ## Интеграция с помощью ИИ-агента
 {: #agent}

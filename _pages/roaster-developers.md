@@ -18,7 +18,7 @@ sections:
 
 1. <a href="{{ '/assets/roasters/developer/quickstart.md' | relative_url }}" download>Download the IDE quick start</a> and open it in your project. It links to the <a href="{{ '/assets/roasters/developer/brew-profile-0.7.schema.json' | relative_url }}" download>full JSON Schema 0.7</a> and a <a href="{{ '/assets/roasters/developer/coffee-with-recipes.json' | relative_url }}" download>working coffee profile with two recipes</a>.
 2. Map your product and recipe records to that JSON. Store one stable UUIDv7 per entity. Reuse the same IDs and profile URL when you update an existing coffee or recipe.
-3. On the page the QR already opens, add a discovery tag to the server-rendered HTML. Serve the JSON over public HTTPS with `Content-Type: application/json`.
+3. **Choose one integration method.** Embed the JSON in the original HTML of the page the QR code opens using `<script type="application/json" id="beanzen-brew-profile">`. This requires no separate URL. If you prefer to serve a JSON file or use an API, put its public HTTPS URL in a `<link>` tag in `<head>` or in the HTTP `Link` header. Serve the JSON with `Content-Type: application/json`.
 
 ~~~html
 <link rel="https://beanzen.ru/rel/brew-profile"
@@ -26,7 +26,7 @@ sections:
       type="application/json">
 ~~~
 
-You can also publish the profile through an HTTP `Link` header or embed the JSON in a `<script type="application/json">` block. The [roaster guide]({{ '/roasters/' | relative_url }}) shows all three variants.
+The [roaster guide]({{ '/roasters/' | relative_url }}) includes examples of both methods.
 
 ## Integrate using a coding agent
 {: #agent}
