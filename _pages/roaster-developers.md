@@ -31,31 +31,54 @@ You can also publish the profile through an HTTP `Link` header or embed the JSON
 ## Integrate using a coding agent
 {: #agent}
 
-Open your store’s repository in an IDE with a coding agent. Give it the <a href="{{ '/assets/roasters/developer/quickstart.md' | relative_url }}" download>IDE quick start</a>, the actual URL from the QR code, and one product with its approved recipes. If the QR opens a shared catalog, provide the recipes for that catalog.
-
-Copy the task and fill in the bracketed details.
+Open your store project in your IDE. Copy the task, fill in the three bracketed fields and send it to your coding agent. The task includes links to the schema and example.
 
 ~~~text
-Add Beanzen support to this repository.
-QR URL: [URL]. Product or catalog: [name or ID].
-Approved recipes: [where to find them in the CMS or repository].
+Integrate Beanzen with this store. The app scans the QR code
+on the coffee bag and fetches the linked page. It reads the
+original HTML to find the profile without running JavaScript.
 
-Find the page template and data sources. Build a brew-profile
-document using the attached quick start and schema. Set "schemaVersion": "0.7".
-For a product page, include one coffee and its linked recipes.
-For a recipes-only catalog, omit coffee.
+QR code URL: [exact URL]
+Product or catalog: [name or ID]
+Approved recipes: [where to find them in the CMS or repository]
 
-Use existing store records. Store coffee and recipe UUIDv7 IDs
-with the records and reuse them on updates. Ask me if a recipe
-belongs to an unclear product or if values are missing.
+Beanzen Brew Profile 0.7 schema:
+https://beanzen.ru/assets/roasters/developer/brew-profile-0.7.schema.json
+Example of a coffee with two recipes:
+https://beanzen.ru/assets/roasters/developer/coffee-with-recipes.json
 
-Add the profile declaration in the server response for the QR
-page. Show the page URL, generated JSON and changed files.
-Check that the profile validates and has the expected recipes.
-Wait for my review before publishing.
+Find the page template and build JSON from existing store records.
+Set "schemaVersion": "0.7". For a product, include one entry
+in coffee and its recipes in recipes. List their IDs in
+coffee[0].recipeIds. For a recipes-only catalog, omit coffee.
+Assign each coffee and recipe a stable UUIDv7. Store it with
+the record and reuse it on updates. Ask me if any recipe values
+are unclear or if you are unsure which recipes belong to a product.
+
+Choose one method that fits the site architecture.
+Keep the existing QR code, page URL and appearance unchanged.
+
+1. Separate JSON file or API. Add this tag to <head>:
+<link rel="https://beanzen.ru/rel/brew-profile"
+      href="URL" type="application/json">
+Replace URL with the public HTTPS URL of the profile.
+Serve the full JSON in one response of up to 2 MiB
+with Content-Type: application/json.
+
+2. Inline JSON. If the entire HTML response including the profile
+fits within 256 KiB, add one block to the original HTML:
+<script type="application/json" id="beanzen-brew-profile">
+  JSON
+</script>
+Replace JSON with the serialized profile, escaping every
+< character in it as \u003c.
+
+Check the original HTML, validate the JSON against the schema
+and verify the recipe list. Show the page URL, the final JSON
+and the files you changed. Wait for my approval before publishing.
 ~~~
 
-Before publishing, [check the URL or JSON](#check), then scan the QR in Beanzen and select **Brew** on the intended recipe.
+Before publishing, [check the HTML or JSON](#check). After publishing, scan the QR code in Beanzen and select **Brew** on the intended recipe.
 
 ## What to send
 {: #fields}
