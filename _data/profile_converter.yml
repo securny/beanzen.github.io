@@ -27,7 +27,7 @@ en:
   errors:
     size: The JSON is too large to convert.
     json: The source is not valid JSON.
-    schema: The profile does not match its Beanzen schema. The converter reads versions 0.6 and 0.7.
+    schema: Check the profile against the Beanzen Brew Profile 0.7 schema.
     invalid: The selected source format does not accept this value.
     unsupported: The converter cannot transfer this value to the selected format.
     route: Choose a conversion to or from Beanzen.
@@ -66,7 +66,7 @@ ru:
   errors:
     size: Файл слишком велик для конвертации.
     json: В исходном JSON есть синтаксическая ошибка.
-    schema: Профиль не соответствует своей схеме Beanzen. Конвертер читает версии 0.6 и 0.7.
+    schema: Проверьте профиль по схеме Beanzen Brew Profile 0.7.
     invalid: В исходном профиле недопустимое значение.
     unsupported: Конвертер не может перенести это значение в выбранный формат.
     route: Выберите конвертацию в формат Beanzen или из него.

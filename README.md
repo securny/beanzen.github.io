@@ -108,12 +108,12 @@ Primary screenshot acceptance and the correction of the missing flow chart are d
 ## Roaster integration examples
 
 The English `/roasters/` and Russian `/ru/roasters/` pages explain the inline
-brew-profile 0.6 contract. The linked `/roasters/examples/inline-profile/` page
+brew-profile 0.7 contract. The linked `/roasters/examples/inline-profile/` page
 and its Russian equivalent are synthetic, noindex scanner fixtures. Their single
 source is `_data/roaster_inline_example.json`: one coffee, one bag and two linked
 recipes. `_includes/roaster-inline-profile.html` serializes this data into one
 non-executable `application/json` script in the initial HTML. The QR demo serves
-0.5 for Beanzen 26.12.07. The developer downloads use 0.6.
+0.5 for Beanzen 26.12.07. The developer downloads and builder use 0.7. Both QR pages keep the original version for older apps.
 
 `assets/roasters/inline-profile-qr.png` was generated locally for the exact URL
 `https://beanzen.ru/roasters/examples/inline-profile/`, with error correction M and

@@ -6,7 +6,7 @@ const { resolve } = require("node:path");
 const { validator } = require("@exodus/schemasafe");
 
 const root = resolve(__dirname, "..");
-const version = process.argv[2] ?? "0.6";
+const version = process.argv[2] ?? "0.7";
 if (!/^\d+\.\d+$/.test(version)) throw new Error("Pass a schema version such as 0.7");
 const schema = readFileSync(resolve(root, `assets/roasters/developer/brew-profile-${version}.schema.json`));
 const checksum = createHash("sha256").update(schema).digest("hex");

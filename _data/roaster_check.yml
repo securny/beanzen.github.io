@@ -46,7 +46,7 @@ en:
   inlineType: "Use one script with id beanzen-brew-profile and type application/json. Place the JSON inside the script."
   json: "The profile is not valid JSON. Check braces, quotes and trailing commas."
   document: The profile must be a JSON object.
-  version: 'Supported schemaVersion values are "0.5", "0.6" and "0.7".'
+  version: 'Set schemaVersion to the string "0.7".'
   brews: Remove brews from the QR profile.
   gear: "Remove gear from the top level. Add brewer or grinder inside the recipe if needed."
   coffeeScope: "Send one coffee for a product page. For a recipes-only catalog, leave coffee out."
@@ -124,7 +124,7 @@ ru:
   inlineType: "Используйте один script с id beanzen-brew-profile и type application/json. Поместите JSON внутрь тега."
   json: "Ошибка синтаксиса JSON. Проверьте скобки, кавычки и запятые."
   document: Профиль должен быть объектом JSON.
-  version: 'Укажите поддерживаемую версию schemaVersion — "0.5", "0.6" или "0.7".'
+  version: 'В поле schemaVersion укажите строку "0.7".'
   brews: Уберите поле brews из QR-профиля.
   gear: "Уберите gear из верхнего уровня. При необходимости добавьте brewer или grinder внутрь рецепта."
   coffeeScope: "Отправьте один кофе на странице товара. Для каталога рецептов опустите coffee."

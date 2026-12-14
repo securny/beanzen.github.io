@@ -16,7 +16,7 @@ sections:
 ## Quick start
 {: #start}
 
-1. <a href="{{ '/assets/roasters/developer/quickstart.md' | relative_url }}" download>Download the IDE quick start</a> and open it in your project. It links to the <a href="{{ '/assets/roasters/developer/brew-profile-0.5.schema.json' | relative_url }}" download>full JSON Schema</a> and a <a href="{{ '/assets/roasters/developer/coffee-with-recipes.json' | relative_url }}" download>working coffee profile with two recipes</a>.
+1. <a href="{{ '/assets/roasters/developer/quickstart.md' | relative_url }}" download>Download the IDE quick start</a> and open it in your project. It links to the <a href="{{ '/assets/roasters/developer/brew-profile-0.7.schema.json' | relative_url }}" download>full JSON Schema 0.7</a> and a <a href="{{ '/assets/roasters/developer/coffee-with-recipes.json' | relative_url }}" download>working coffee profile with two recipes</a>.
 2. Map your product and recipe records to that JSON. Store one stable UUIDv7 per entity. Reuse the same IDs and profile URL when you update an existing coffee or recipe.
 3. On the page the QR already opens, add a discovery tag to the server-rendered HTML. Serve the JSON over public HTTPS with `Content-Type: application/json`.
 
@@ -41,7 +41,7 @@ QR URL: [URL]. Product or catalog: [name or ID].
 Approved recipes: [where to find them in the CMS or repository].
 
 Find the page template and data sources. Build a brew-profile
-0.5 document using the attached quick start, schema and example.
+document using the attached quick start and schema. Set "schemaVersion": "0.7".
 For a product page, include one coffee and its linked recipes.
 For a recipes-only catalog, omit coffee.
 
@@ -62,7 +62,7 @@ Before publishing, [check the URL or JSON](#check), then scan the QR in Beanzen 
 
 | Field | Use |
 | --- | --- |
-| `schemaVersion` | The checker accepts `"0.5"`, `"0.6"` and `"0.7"`. Existing QR codes can stay as they are. |
+| `schemaVersion` | Use the string `"0.7"`. |
 | `coffee` | One coffee with `id` and `beans`. Add `name` and `roaster` so the user can identify it. Use `beans: []` if the origin is unknown. |
 | `recipes` and `coffee[0].recipeIds` | Every linked recipe in full. The list of IDs must match the recipe IDs exactly. If you have no recipes, omit both fields. |
 | `coffee[0].bags` | Optional. Include a single bag only when the QR identifies that bag and you know its details. |
@@ -73,11 +73,11 @@ For a **recipes-only catalog**, send `schemaVersion` and `recipes` and omit `cof
 
 Each recipe needs an `id` and `steps`. For guided brewing, include `name`, `method`, `dose`, `finalWeight` and `brewTime`. In steps with `target.weight`, `time` is the start in seconds. `target.weight` is the total weight the scale should show at the end of that step, in grams. For two pours of 50 g and 100 g, use targets of 50 and 150 g. Add `duration` when the recipe specifies how long a pour should take.
 
-To show an instruction before the timer starts, use [schema 0.6]({{ '/assets/roasters/developer/brew-profile-0.6.schema.json' | relative_url }}) or later. Add a step with `action` and an optional `comment`. Omit `time` and put these steps at the beginning of `steps` in the order they should appear. Include at least one timed step. <a href="{{ '/assets/roasters/developer/recipe-with-preparation.json' | relative_url }}" download>Download a recipe with preparation steps</a>.
+For each preparation step before the timer starts, include `action` and an optional `comment`. Omit `time` and put these steps at the beginning of `steps` in the order they should appear. Include at least one timed step. <a href="{{ '/assets/roasters/developer/recipe-with-preparation.json' | relative_url }}" download>Download a recipe with preparation steps</a>.
 
-Use [schema 0.7]({{ '/assets/roasters/developer/brew-profile-0.7.schema.json' | relative_url }}) to convert machine profiles. In this [pour-over example]({{ '/assets/developers/examples/filter.json' | relative_url }}), a 15 g dose means pouring to 45 g, pausing for 30 seconds, then pouring to 240 g. `target.brewRatio` gives the cumulative water weight as a multiple of the dose. To try the example, make a QR code for this page’s URL and scan it in Beanzen.
+In this [pour-over example]({{ '/assets/developers/examples/filter.json' | relative_url }}), a 15 g dose means pouring to 45 g, pausing for 30 seconds, then pouring to 240 g. `target.brewRatio` gives the cumulative water weight as a multiple of the dose. To try the example, make a QR code for this page’s URL and scan it in Beanzen.
 
-After the first timed step, a step without `time` starts when the previous one ends. For `pause`, specify `duration` in seconds. Versions of Beanzen that support 0.7 can display and save these sequential recipes. To use the timer, give every brewing step a start time. Some older builds can read only profiles marked 0.6.
+After the first timed step, a step without `time` starts when the previous one ends. For `pause`, specify `duration` in seconds. Beanzen can display and save these sequential recipes. To use the timer, give every brewing step a start time.
 
 ## Check an integration
 {: #check}
@@ -88,4 +88,4 @@ Enter the URL that the QR opens, or enter the URL of the JSON itself. If the bro
 
 After publishing, scan the QR code on the bag in Beanzen. Check the coffee details, open a recipe and tap **Brew**. Make sure the recipe appears in your library.
 
-To test without a website, try either of these version 0.5 examples. [The first QR code]({{ '/roasters/examples/inline-profile/' | relative_url }}) opens a coffee with one bag and two recipes. [The second]({{ '/guide/#recipes' | relative_url }}) opens just the V60 and French press recipes.
+To test without a website, try either of these examples. [The first QR code]({{ '/roasters/examples/inline-profile/' | relative_url }}) opens a coffee with one bag and two recipes. [The second]({{ '/guide/#recipes' | relative_url }}) opens just the V60 and French press recipes.

@@ -1,4 +1,4 @@
 ---
 layout: null
 ---
-{% include recipes-only.json -%}
+{"schemaVersion":"0.7","recipes":{{ site.data.roaster_inline_example.recipes | jsonify }}}

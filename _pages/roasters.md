@@ -56,20 +56,20 @@ Include all parameters your API needs in the profile URL. Serve the page and pro
 
 [Check the URL on your bag]({{ '/roasters/developers/#check' | relative_url }}), then scan the QR code in Beanzen. Verify the coffee name, the number of recipes and the steps for each brewing method.
 
-To try it without a website, open the [QR code in the guide]({{ '/guide/#recipes' | relative_url }}) on another screen and scan it. This version 0.5 example opens **Demo V60** and **Demo French press** without adding a sample coffee.
+To try it without a website, open the [QR code in the guide]({{ '/guide/#recipes' | relative_url }}) on another screen and scan it. The QR code opens **Demo V60** and **Demo French press** without adding a sample coffee.
 
 The [coffee bag example]({{ '/roasters/examples/inline-profile/' | relative_url }}) also includes **Beanzen Demo Coffee** and a 250 g bag.
 
 ## Write the embedded block by hand
 
-For machine profiles with pauses between pours or ratios in place of grams, [see the 0.7 example]({{ '/roasters/developers/#fields' | relative_url }}). Existing QR codes still work.
+[See a recipe with a pause and water targets based on the coffee dose]({{ '/roasters/developers/#fields' | relative_url }}).
 
-The builder uses `brew-profile 0.6`, a JSON format for coffee details and recipes. If you prepare the profile by hand, put it in one block in the source HTML of the coffee page.
+The builder uses `brew-profile 0.7`, a JSON format for coffee details and recipes. If you prepare the profile by hand, put it in one block in the source HTML of the coffee page.
 
 ~~~html
 <script id="beanzen-brew-profile" type="application/json">
 {
-  "schemaVersion": "0.6",
+  "schemaVersion": "0.7",
   "coffee": [{
     "id": "019a55b0-0000-7000-8000-000000000001",
     "roaster": "Example Roaster",

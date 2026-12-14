@@ -29,8 +29,8 @@ The same format can carry an espresso machine profile or a brew record with meas
 | The coffee that goes with a recipe | `coffee[]` describes beans and bags and links to the associated recipes. |
 | What happened during a brew | `brews[]` holds the results, including time series for weight, flow, pressure and temperature when available. |
 
-1. Use the current schema above or choose a [version in the repository](https://github.com/securny/beanzen.github.io/tree/main/assets/roasters/developer). Use a validator that supports the draft declared in `$schema`.
-2. Set `schemaVersion` to the value of `properties.schemaVersion.const` in the schema you chose. Keep each entity’s UUIDv7 stable across exports and include the records referenced by ID in the same file.
+1. Download the Beanzen Brew Profile 0.7 schema at the top of this page. Use a validator that supports the draft declared in `$schema`.
+2. Set `"schemaVersion": "0.7"` in the document. Keep each entity’s UUIDv7 stable across exports and include the records referenced by ID in the same file.
 3. Keep unfamiliar `extensions` when you import and re-export a document. Namespace any fields specific to your own app.
 
 Try an <a href="{{ '/assets/developers/examples/beanzen.json' | relative_url }}" download>espresso machine profile</a> or a <a href="{{ '/assets/developers/examples/brew-history.json' | relative_url }}" download>brew history example</a>.

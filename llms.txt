@@ -14,7 +14,7 @@ permalink: /llms.txt
 - [Features]({{ '/features/' | absolute_url }}): Follow pours, record brews and review charts.
 - [Cafés]({{ '/cafes/' | absolute_url }})
 - [Coffee roasters]({{ '/roasters/' | absolute_url }}): Publish recipes on coffee bags using QR codes.
-- [Developers]({{ '/developers/' | absolute_url }}): Beanzen Brew Profile schemas and examples.
+- [Developers]({{ '/developers/' | absolute_url }}): Beanzen Brew Profile 0.7 schema and examples.
 - [Support]({{ '/support/' | absolute_url }})
 - [Privacy]({{ '/privacy/' | absolute_url }})
 
@@ -28,6 +28,6 @@ Beanzen — журнал завариваний кофе для iOS и Android. 
 - [Возможности приложения]({{ '/ru/features/' | absolute_url }}) — подсказки при заваривании, журнал и графики.
 - [Для кофеен]({{ '/ru/cafes/' | absolute_url }})
 - [Для обжарщиков]({{ '/ru/roasters/' | absolute_url }}) — как добавить рецепт по QR-коду на пачку кофе.
-- [Для разработчиков]({{ '/ru/developers/' | absolute_url }}) — схемы и примеры Beanzen Brew Profile.
+- [Для разработчиков]({{ '/ru/developers/' | absolute_url }}) — схема Beanzen Brew Profile 0.7 и примеры.
 - [Поддержка]({{ '/ru/support/' | absolute_url }})
 - [Конфиденциальность]({{ '/ru/privacy/' | absolute_url }})

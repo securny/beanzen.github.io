@@ -124,6 +124,7 @@ def main():
             check(bool(row["screens"]) and set(row["screens"]) <= groups
                   and translation_catalog["sourceLanguage"] in row["texts"],
                   f"Translation snapshot is missing context or source text for {row['key']}")
+    demo = json.loads((source / "_data/roaster_inline_example.json").read_text())
     expected_sitemap = {}
     seen_titles, seen_descriptions = set(), set()
     for locale in locales:
@@ -180,10 +181,13 @@ def main():
                 check(f"{base}/assets/js/translations.mjs" in document.links
                       and f'data-src="{base}/{translation_asset}"' in text,
                       f"{relative}: missing translation script or snapshot")
+            if route in ("developers/", "roasters/", "roasters/developers/"):
+                schema_suffix = ".ru" if lang == "ru" else ""
+                check(not re.search(r"\b0\.[56]\b", unescape(re.sub(r"<[^>]+>", "", text))),
+                      f"{relative}: instructions must use only schema 0.7")
             if route == "developers/":
                 check({"format", "converter", "sources", "profile-converter-form", "profile-converter-copy"}
                       <= document.ids, f"{relative}: missing developer guide or profile converter")
-                schema_suffix = ".ru" if lang == "ru" else ""
                 for target in (f"assets/roasters/developer/brew-profile-0.7{schema_suffix}.schema.json",
                                "assets/developers/examples/beanzen.json",
                                "assets/developers/examples/filter.json",
@@ -220,10 +224,15 @@ def main():
                 check({"start", "agent", "fields", "check", "profile-check-form", "profile-check-copy"} <= document.ids,
                       f"{relative}: missing developer guide or checker elements")
                 check(f'data-example="{base}/assets/roasters/developer/coffee-with-recipes.json"' in text,
-                      f"{relative}: the browser checker must load the version 0.5 JSON example")
-                for target in ("brew-profile-0.5.schema.json", "brew-profile-0.6.schema.json", "coffee-with-recipes.json", "recipes-only.json",
-                               "recipe-with-preparation.json",
-                               "quickstart.ru.md" if lang == "ru" else "quickstart.md"):
+                      f"{relative}: the browser checker must load the version 0.7 JSON example")
+                schema_name = f"brew-profile-0.7{schema_suffix}.schema.json"
+                quickstart = f"quickstart{schema_suffix}.md"
+                instructions = (root / "assets/roasters/developer" / quickstart).read_text()
+                check(schema_name in instructions and '"schemaVersion": "0.7"' in instructions
+                      and not re.search(r"\b0\.[56]\b", instructions),
+                      f"{quickstart}: use the localized 0.7 schema")
+                for target in (schema_name, "coffee-with-recipes.json", "recipes-only.json",
+                               "recipe-with-preparation.json", quickstart):
                     check(f"{base}/assets/roasters/developer/{target}" in document.links,
                           f"{relative}: missing developer download {target}")
                 check(f'{base}/assets/js/profile-check.mjs' in document.links,
@@ -231,7 +240,7 @@ def main():
             if route == "roasters/profile-builder/":
                 check({"profile-form", "profile-snippet", "profile-builder-copy", "profile-builder-catalogs"} <= document.ids,
                       f"{relative}: missing profile builder elements")
-                check(f'src="{base}/assets/js/profile-builder.mjs"' in text,
+                check(f'src="{base}/assets/js/profile-builder.mjs?v=0.7"' in text,
                       f"{relative}: missing profile builder script")
             if route == "privacy/":
                 check("Dmitry Berezkin" in text and "Xiaomi" in text and "GitHub" in text,
@@ -300,8 +309,8 @@ def main():
                     img.get("src") == f"{base}/assets/roasters/guide-{lang}.png" and img.get("alt")
                     for img in document.images), f"{relative}: missing localized recipe QR")
                 blocks = re.findall(r'<script id="beanzen-brew-profile" type="application/json">(.*?)</script>', text, re.S)
-                check(len(blocks) == 1 and json.loads(blocks[0]) == json.loads(
-                    (root / "assets/roasters/developer/recipes-only.json").read_text()),
+                check(len(blocks) == 1 and json.loads(blocks[0]) == {
+                    "schemaVersion": demo["schemaVersion"], "recipes": demo["recipes"]},
                     f"{relative}: expected exactly one embedded recipes-only catalog")
             if route == "scales/":
                 for scale in json.loads((source / "_data/scales.json").read_text())["rows"]:
@@ -347,12 +356,15 @@ def main():
     published_preparation = developer / "recipe-with-preparation.json"
     check(all(path.is_file() for path in (published_profile, published_catalog, published_preparation)),
           "Missing roaster profile examples")
-    demo = json.loads((source / "_data/roaster_inline_example.json").read_text())
     check(demo["schemaVersion"] == "0.5" and [item["name"] for item in demo["recipes"]] == ["Demo V60", "Demo French press"],
           "Demo V60 and Demo French press must stay compatible with version 0.5")
+    if published_preparation.is_file():
+        check(json.loads(published_preparation.read_text())["schemaVersion"] == "0.7",
+              "The preparation example must use schema 0.7")
     if published_profile.is_file() and published_catalog.is_file():
-        check(json.loads(published_profile.read_text()) == demo, "The developer profile must match the demo data at version 0.5")
-        check(json.loads(published_catalog.read_text()) == {"schemaVersion": "0.5", "recipes": demo["recipes"]},
+        check(json.loads(published_profile.read_text()) == {**demo, "schemaVersion": "0.7"},
+              "The developer profile must use the demo data with schema 0.7")
+        check(json.loads(published_catalog.read_text()) == {"schemaVersion": "0.7", "recipes": demo["recipes"]},
               "The catalog download must contain only the demo recipes")
     for locale in locales:
         relative = f"{locale['prefix']}/roasters/examples/inline-profile/index.html".lstrip("/")
