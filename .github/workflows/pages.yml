@@ -33,12 +33,17 @@ jobs:
       - name: Fingerprint indexable pages
         id: indexnow
         run: python3 scripts/indexnow.py _site >> "$GITHUB_OUTPUT"
+      - name: Allow only security.txt in hidden paths
+        run: |
+          test -f _site/.well-known/security.txt
+          test -z "$(find _site -path '*/.*' ! -path '_site/.well-known' ! -path '_site/.well-known/security.txt' -print -quit)"
       - name: Upload Pages artifact
         if: github.event_name != 'pull_request'
-        uses: actions/upload-pages-artifact@v4
+        uses: actions/upload-pages-artifact@v5
         with:
           name: github-pages
           path: _site
+          include-hidden-files: true
           retention-days: 1
 
   deploy:
