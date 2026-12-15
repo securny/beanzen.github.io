@@ -115,6 +115,10 @@ recipes. `_includes/roaster-inline-profile.html` serializes this data into one
 non-executable `application/json` script in the initial HTML. The QR demo serves
 0.5 for Beanzen 26.12.07. The developer downloads and builder use 0.7. Both QR pages keep the original version for older apps.
 
+The guide’s recipes-only QR adds the standalone demo from `_data/drip_bag.json`
+to the two recipes above. The sample bag of whole beans and its developer
+downloads keep the original pair.
+
 `assets/roasters/inline-profile-qr.png` was generated locally for the exact URL
 `https://beanzen.ru/roasters/examples/inline-profile/`, with error correction M and
 a four-module quiet zone. Changing that URL requires regenerating the QR.

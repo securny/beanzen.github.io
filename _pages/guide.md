@@ -2,7 +2,7 @@
 layout: page
 title: "Brewing guide"
 seo_title: "How to Brew Coffee with or without Bluetooth Scales"
-description: "Scan the QR code in Beanzen for V60 and French press recipes. Follow the steps with a kitchen scale or Bluetooth scale and save your brew in the journal."
+description: "Scan the QR code in Beanzen for V60, French press and drip bag recipes. Follow the steps with a kitchen scale or Bluetooth scale and save your brew in the journal."
 intro: "Follow a recipe with or without Bluetooth scales and save your brew in the journal."
 lang: en
 key: guide
@@ -17,9 +17,11 @@ Tap the QR icon on the brewing screen. A QR code can open a coffee card, recipes
 
 Open this page on a second screen. In Beanzen, tap the QR icon and point your camera at the code.
 
-{% include guide-recipes.html alt="QR code for this page with V60 and French press recipes" %}
+{% include guide-recipes.html alt="QR code for this page with V60, French press and drip bag recipes" %}
 
-Choose **Demo V60** or **Demo French press** and tap **Brew**. Enter your coffee dose. Beanzen adjusts the water amounts and tells you when to pour. You can [use a regular kitchen scale](#without-bluetooth-scales).
+Choose **Demo V60**, **Demo French press** or **Demo Drip Bag** and tap **Brew**. Enter your coffee dose. Beanzen adjusts the water amounts and tells you when to pour. You can [use a regular kitchen scale](#without-bluetooth-scales).
+
+**For a 12 g drip bag**, open the bag, hang it over a tall cup and zero the scale. Heat the water to 93 °C. Start the timer and pour 60 g of water. At 30 seconds, pour until the scale reads 120 g. At one minute, pour to 180 g. Let the water drain and remove the bag.
 
 The same steps work with a QR code on a coffee bag when the roaster [adds a recipe to the coffee page]({{ '/roasters/' | relative_url }}).
 

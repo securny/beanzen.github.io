@@ -9,7 +9,7 @@ permalink: /llms.txt
 ## English
 
 - [Beanzen]({{ '/' | absolute_url }}): App overview, [iPhone beta via TestFlight]({{ site.testflight_link }}) and Android alpha access.
-- [Brewing guide]({{ '/guide/' | absolute_url }}#recipes): Open Demo V60 and Demo French press in Beanzen.
+- [Brewing guide]({{ '/guide/' | absolute_url }}#recipes): Open V60, French press and drip bag recipes in Beanzen.
 - [Bluetooth scales]({{ '/scales/' | absolute_url }}): Check model compatibility, tested features and limitations.
 - [Features]({{ '/features/' | absolute_url }}): Follow pours, record brews and review charts.
 - [Cafés]({{ '/cafes/' | absolute_url }})
@@ -23,7 +23,7 @@ permalink: /llms.txt
 Beanzen — журнал завариваний кофе для iOS и Android. Если обжарщик опубликовал рецепт для Beanzen, отсканируйте QR-код на пачке. Заварите кофе с обычными или Bluetooth-весами и сохраните результат.
 
 - [Beanzen]({{ '/ru/' | absolute_url }}) — возможности приложения, [бета-версия для iPhone в TestFlight]({{ site.testflight_link }}) и альфа-версия для Android.
-- [Руководство]({{ '/ru/guide/' | absolute_url }}#recipes) — как открыть рецепты V60 и френч-пресса в Beanzen.
+- [Руководство]({{ '/ru/guide/' | absolute_url }}#recipes) — как открыть в Beanzen рецепты для V60, френч-пресса и дрип-пакета.
 - [Каталог Bluetooth-весов]({{ '/ru/scales/' | absolute_url }}) — совместимость моделей, проверенные функции и ограничения.
 - [Возможности приложения]({{ '/ru/features/' | absolute_url }}) — подсказки при заваривании, журнал и графики.
 - [Для кофеен]({{ '/ru/cafes/' | absolute_url }})

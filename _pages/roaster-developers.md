@@ -111,4 +111,4 @@ Enter the URL that the QR opens, or enter the URL of the JSON itself. If the bro
 
 After publishing, scan the QR code on the bag in Beanzen. Check the coffee details, open a recipe and tap **Brew**. Make sure the recipe appears in your library.
 
-To test without a website, try either of these examples. [The first QR code]({{ '/roasters/examples/inline-profile/' | relative_url }}) opens a coffee with one bag and two recipes. [The second]({{ '/guide/#recipes' | relative_url }}) opens just the V60 and French press recipes.
+To test without a website, try either of these examples. [The first QR code]({{ '/roasters/examples/inline-profile/' | relative_url }}) opens a coffee with one bag and two recipes. [The second]({{ '/guide/#recipes' | relative_url }}) opens just the V60, French press and drip bag recipes.

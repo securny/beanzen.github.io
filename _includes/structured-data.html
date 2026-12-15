@@ -24,7 +24,8 @@
     "author": {"@type": "Person", "name": {{ site.your_name | jsonify }}}
   }{% elsif page.key == 'guide' %},
   "hasPart": [
-    {% for recipe in site.data.roaster_inline_example.recipes %}
+    {% assign guide_recipes = site.data.roaster_inline_example.recipes | push: site.data.drip_bag %}
+    {% for recipe in guide_recipes %}
     {
       "@type": "Recipe",
       "name": {{ recipe.name | jsonify }},

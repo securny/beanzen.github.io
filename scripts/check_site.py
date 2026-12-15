@@ -125,6 +125,7 @@ def main():
                   and translation_catalog["sourceLanguage"] in row["texts"],
                   f"Translation snapshot is missing context or source text for {row['key']}")
     demo = json.loads((source / "_data/roaster_inline_example.json").read_text())
+    guide_recipes = [*demo["recipes"], json.loads((source / "_data/drip_bag.json").read_text())]
     expected_sitemap = {}
     seen_titles, seen_descriptions = set(), set()
     for locale in locales:
@@ -310,8 +311,12 @@ def main():
                     for img in document.images), f"{relative}: missing localized recipe QR")
                 blocks = re.findall(r'<script id="beanzen-brew-profile" type="application/json">(.*?)</script>', text, re.S)
                 check(len(blocks) == 1 and json.loads(blocks[0]) == {
-                    "schemaVersion": demo["schemaVersion"], "recipes": demo["recipes"]},
+                    "schemaVersion": demo["schemaVersion"], "recipes": guide_recipes},
                     f"{relative}: expected exactly one embedded recipes-only catalog")
+                metadata = re.findall(r'<script type="application/ld\+json">(.*?)</script>', text, re.S)
+                check(len(metadata) == 1 and [item["name"] for item in json.loads(metadata[0]).get("hasPart", [])]
+                      == [recipe["name"] for recipe in guide_recipes],
+                      f"{relative}: recipe metadata must match the guide catalog")
             if route == "scales/":
                 for scale in json.loads((source / "_data/scales.json").read_text())["rows"]:
                     check(scale["id"] in document.ids, f"{relative}: scale missing: {scale['id']}")

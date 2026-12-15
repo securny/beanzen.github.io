@@ -9,8 +9,9 @@ const read = path => readFileSync(new URL("../" + path, import.meta.url), "utf8"
 test("accepts existing coffee and catalog QR profiles", () => {
   const demo = JSON.parse(read("_data/roaster_inline_example.json"));
   assert.equal(demo.schemaVersion, "0.5");
-  const catalog = inspectProfile(JSON.stringify({ schemaVersion: demo.schemaVersion, recipes: demo.recipes }));
-  assert.deepEqual(catalog.recipes.map(recipe => recipe.name), ["Demo V60", "Demo French press"]);
+  const recipes = [...demo.recipes, JSON.parse(read("_data/drip_bag.json"))];
+  const catalog = inspectProfile(JSON.stringify({ schemaVersion: demo.schemaVersion, recipes }));
+  assert.deepEqual(catalog.recipes.map(recipe => recipe.name), ["Demo V60", "Demo French press", "Demo Drip Bag"]);
   assert.equal(catalog.coffee, undefined);
   for (const schemaVersion of ["0.5", "0.6", "0.7"]) {
     const profile = inspectProfile(JSON.stringify({ ...demo, schemaVersion }));

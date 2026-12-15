@@ -1,0 +1,20 @@
+{
+  "id": "019a8200-1000-7000-8000-000000000004",
+  "name": "Demo Drip Bag",
+  "method": "filter",
+  "dose": 12,
+  "finalWeight": 180,
+  "brewTemperature": 93,
+  "brewTime": 120,
+  "brewer": {
+    "info": "Drip bag supported on a tall cup"
+  },
+  "steps": [
+    { "time": 0, "duration": 15, "action": "pour", "target": { "weight": 60 } },
+    { "time": 15, "duration": 15, "action": "wait" },
+    { "time": 30, "duration": 15, "action": "pour", "target": { "weight": 120 } },
+    { "time": 45, "duration": 15, "action": "wait" },
+    { "time": 60, "duration": 15, "action": "pour", "target": { "weight": 180 } },
+    { "time": 75, "action": "drawdown" }
+  ]
+}

@@ -24,7 +24,7 @@ Your customers may use different water and grinders. Your recipe gives them a st
 
 If the QR code points to a page you control, **you can keep the packaging you already printed**. Add one or more recipes to that page. For example, let customers choose between V60 and French press. Beanzen adjusts the water to the dose they use.
 
-[Try both recipes in Beanzen]({{ '/guide/#recipes' | relative_url }}) or [see how a café can dial in a new coffee]({{ '/cafes/' | relative_url }}).
+[Try the recipes in Beanzen]({{ '/guide/#recipes' | relative_url }}) or [see how a café can dial in a new coffee]({{ '/cafes/' | relative_url }}).
 
 Choose one of the two options below. If the recipes are already in your store catalog, share the [store integration guide]({{ '/roasters/developers/' | relative_url }}) with your developer. It includes a quick start for your IDE, the JSON Schema and a complete example.
 
@@ -64,7 +64,7 @@ Include all parameters your API needs in the profile URL. Serve the page and pro
 
 [Check the URL on your bag]({{ '/roasters/developers/#check' | relative_url }}), then scan the QR code in Beanzen. Verify the coffee name, the number of recipes and the steps for each brewing method.
 
-To try it without a website, open the [QR code in the guide]({{ '/guide/#recipes' | relative_url }}) on another screen and scan it. The QR code opens **Demo V60** and **Demo French press** without adding a sample coffee.
+To try it without a website, open the [QR code in the guide]({{ '/guide/#recipes' | relative_url }}) on another screen and scan it. Beanzen opens the V60, French press and drip bag recipes without adding a sample coffee.
 
 The [coffee bag example]({{ '/roasters/examples/inline-profile/' | relative_url }}) also includes **Beanzen Demo Coffee** and a 250 g bag.
 
