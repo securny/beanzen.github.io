@@ -105,11 +105,20 @@ def export(app, snapshot_date):
                 continue
             if catalog == "app" and key in debug_only:
                 continue
+            # Xcode also extracts bundle names. Only prompts belong on the permissions screen.
+            if catalog == "permissions" and not key.endswith("UsageDescription"):
+                continue
             english = plist[key] if catalog == "permissions" else key
             localized = texts(entry, data["sourceLanguage"], english)
             languages.update(localized)
             context = ["permissions"] if catalog == "permissions" else [s for s in SCREENS if s in groups[key]]
             rows.append({"key": key, "catalog": catalog, "screens": context or ["other"], "texts": localized})
+    # The part picker reads its labels from a lookup catalog. Export no aliases or internal notes.
+    parts = json.loads((ui_path.parent / "brewer-parts.json").read_bytes())
+    for part in parts["entries"]:
+        languages.update(part["labels"])
+        rows.append({"key": part["id"], "catalog": "brewer-parts.json", "screens": ["gear", "recipes"],
+                     "texts": part["labels"]})
     rows.sort(key=lambda row: (screen_order.index(row["screens"][0]),
                                not row["key"][0].isalpha(), row["key"].casefold()))
     revision = sha256(json.dumps(rows, ensure_ascii=False, sort_keys=True).encode()).hexdigest()[:12]

@@ -203,7 +203,7 @@ function mount(root, copy, catalog) {
     return translationEmail(root.dataset.email, {
       language: selected.language,
       screen: copy.screens[group],
-      catalog: entry.catalog === "permissions" ? "InfoPlist.xcstrings" : "Localizable.xcstrings",
+      catalog: {permissions: "InfoPlist.xcstrings", app: "Localizable.xcstrings"}[entry.catalog] ?? entry.catalog,
       key: entry.key,
       snapshot: `${catalog.date} (${catalog.revision})`,
       variant: format,
