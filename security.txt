@@ -1,0 +1,8 @@
+---
+layout: null
+permalink: /.well-known/security.txt
+---
+Contact: mailto:{{ site.email_address }}
+Expires: 2027-12-01T00:00:00Z
+Preferred-Languages: ru, en
+Canonical: {{ page.url | absolute_url }}
