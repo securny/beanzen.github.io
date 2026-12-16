@@ -20,13 +20,17 @@ When you chose a roast profile for this lot, you already had a particular cup in
 
 Your customers may use different water and grinders. Your recipe gives them a starting point for the first cup. From there, they can adjust the grind to taste.
 
-## How a clear recipe can help get your coffee on retail shelves {#retail}
+## Getting your coffee onto retail shelves {#retail}
 
-In a café, customers can ask the barista how to brew this coffee at home. In a supermarket, the bag itself can answer that question.
+In a café, a barista can explain how to brew your coffee at home. In a supermarket, shoppers are on their own with the bag.
 
-When you meet a retail buyer, invite them to scan the QR code on the bag in Beanzen. Have them choose French press and enter the amount of coffee they use for one mug. The app shows how much water to add and when to press the plunger.
+Imagine giving your customers a personal brewing guide with every bag of coffee.
 
-The buyer gets to see how a customer can brew the first cup without a barista’s help. If customers like the coffee, they have a recipe they can use again and a reason to come back for another bag.
+They put a cup on the scale, set their phone beside it and start your recipe. Beanzen tells them when to pour, how much water to add and when to pause. With a Bluetooth scale connected, the app tracks each pour as they brew.
+
+Your customers don’t have to memorize the steps, work out the ratios or keep an eye on a stopwatch.
+
+**You can guide your customers through every cup they brew, even if you sell your coffee in thousands of stores.**
 
 ## Add a recipe to your website
 
