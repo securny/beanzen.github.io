@@ -1,0 +1,10 @@
+{%- assign subject = page.contact.subject | url_encode | replace: '+', '%20' -%}
+{%- assign body = page.contact.body | url_encode | replace: '+', '%20' | replace: '%0A', '%0D%0A' -%}
+<div id="integration-help" class="contactBlock">
+  <p><strong>{{ page.contact.title | escape }}</strong> {{ page.contact.offer | escape }}</p>
+  <div class="pageActions">
+    <a class="primaryButton" href="mailto:{{ site.email_address }}?subject={{ subject }}&amp;body={{ body }}">{{ site.data.translations[page.lang].openEmail }}</a>
+    <span>{{ site.email_address }}</span>
+  </div>
+  <p>{{ page.contact.hint | escape }}</p>
+</div>

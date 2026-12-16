@@ -7,6 +7,17 @@ intro: "Share your recipe through the QR code on the bag. Home brewers and café
 lang: en
 key: roasters
 permalink: /roasters/
+contact:
+  title: Need help connecting your website to Beanzen?
+  offer: We can update your site so customers can open your recipes by scanning the QR code on the bag.
+  hint: Add a link to your coffee’s product page and send the message from your email app.
+  subject: Adding Beanzen to our website
+  body: |-
+    Hello!
+
+    We’d like customers to open our recipes in Beanzen by scanning the QR code on the bag. We need help updating our website.
+
+    Coffee product page — [insert link]
 actions:
   - { title: "Open the profile builder", url: "/roasters/profile-builder/" }
   - { title: "Check a QR destination", url: "/roasters/developers/#check" }
@@ -38,7 +49,9 @@ If the QR code points to a page you control, **you can keep the packaging you al
 
 [Try the recipes in Beanzen]({{ '/guide/#recipes' | relative_url }}) or [see how a café can dial in a new coffee]({{ '/cafes/' | relative_url }}).
 
-Choose one of the two options below. If the recipes are already in your store catalog, share the [store integration guide]({{ '/roasters/developers/' | relative_url }}) with your developer. It includes a quick start for your IDE, the JSON Schema and a complete example.
+{% include roaster-contact.html %}
+
+To set it up yourself, choose one of the two options below. If the recipes are already in your store catalog, share the [store integration guide]({{ '/roasters/developers/' | relative_url }}) with your developer. It includes a quick start for your IDE, the JSON Schema and a complete example.
 
 ## 1. Embed the data in your page
 
