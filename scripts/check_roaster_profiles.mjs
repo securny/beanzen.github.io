@@ -90,3 +90,49 @@ test("builder requires a preparation action and a timed start", () => {
   recipe.steps = [];
   assert.throws(build, /firstStep/);
 });
+
+test("recipes-only HTML imports independent recipes, authors and preparation in order", () => {
+  const { recipe } = builderRecipe();
+  recipe.values.authorName = "Автор </script>";
+  recipe.values.authorURL = "https://example.com/author";
+  const second = builderRecipe().recipe;
+  second.values.id = JSON.parse(read("_data/roaster_inline_example.json")).recipes[1].id;
+  second.values.recipeName = "V60 iced";
+  const profile = buildProfile(null, [], [recipe, second]);
+  assert.deepEqual(Object.keys(profile), ["schemaVersion", "recipes"]);
+  assert.equal(profile.schemaVersion, "0.7");
+  const html = htmlBlock(profile);
+  assert.equal(html.match(/<\/script>/g).length, 1);
+  const parsed = inspectProfile(html.slice(html.indexOf("{"), html.lastIndexOf("}") + 1));
+  assert.equal(parsed.coffee, undefined);
+  assert.deepEqual(parsed.recipes.map(item => item.name), ["V60", "V60 iced"]);
+  assert.deepEqual(parsed.recipes[0].author, { name: "Автор </script>", url: "https://example.com/author" });
+  assert.equal(parsed.recipes[0].steps[0].action, "attachFilter");
+});
+
+test("recipes-only mode requires a recipe and checks IDs, author links and preparation", () => {
+  const { recipe } = builderRecipe();
+  recipe.fields = {};
+  assert.throws(() => buildProfile(null, [], []), /missingRecipe/);
+  assert.throws(() => buildProfile(null, [], [recipe, recipe]), /duplicateID/);
+  recipe.values.authorURL = "http://example.com";
+  assert.throws(() => buildProfile(null, [], [recipe]), /https/);
+  recipe.values.authorURL = "";
+  recipe.preparation[0].fields = {};
+  recipe.preparation[0].values.action = "";
+  assert.throws(() => buildProfile(null, [], [recipe]), /requiredField/);
+});
+
+test("coffee mode retains required details, optional recipes and exact references", () => {
+  const { recipe, build } = builderRecipe();
+  const profile = build();
+  assert.deepEqual(profile.coffee[0].recipeIds, [recipe.values.id]);
+  const coffee = { values: { ...profile.coffee[0] }, fields: {} };
+  const single = buildProfile(coffee, [], []);
+  assert.equal(single.recipes, undefined);
+  assert.equal(single.coffee[0].recipeIds, undefined);
+  assert.ok(inspectProfile(JSON.stringify(single)).coffee);
+  for (const field of ["name", "roaster"]) {
+    assert.throws(() => buildProfile({ ...coffee, values: { ...coffee.values, [field]: "" } }, [], [recipe]), /requiredField/);
+  }
+});

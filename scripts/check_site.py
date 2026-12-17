@@ -110,7 +110,7 @@ def main():
         check("mc.yandex.ru/" not in text, f"{relative}: Metrica must load through consent only")
 
     comparison = "compare/beanconqueror/"
-    required = ("", "features/", "scales/", "guide/", "support/", comparison, "translations/", "privacy/", "delete-data/", "terms/", "cafes/", "roasters/", "roasters/profile-builder/", "roasters/developers/", "developers/")
+    required = ("", "features/", "scales/", "guide/", "support/", "recipe-builder/", comparison, "translations/", "privacy/", "delete-data/", "terms/", "cafes/", "roasters/", "roasters/profile-builder/", "roasters/developers/", "developers/")
     translation_asset = "assets/translations/catalog.json"
     translation_path = root / translation_asset
     check(translation_path.is_file(), "Missing application translation snapshot")
@@ -155,7 +155,7 @@ def main():
             audience_routes = ("", "cafes/", "roasters/", "developers/")
             active_audience = route if route in audience_routes else None
             app_resources = ("features/", "scales/", "guide/", "support/")
-            if route in app_resources or route in ("translations/", comparison):
+            if route in app_resources or route in ("translations/", "recipe-builder/", comparison):
                 active_audience = ""
             elif route.startswith("roasters/"):
                 active_audience = "roasters/"
@@ -168,7 +168,7 @@ def main():
             expected_resources = [
                 (f"{base}/{prefix}{target}", "page" if route == target else None)
                 for target in app_resources
-            ] if route in ("", comparison) or route in app_resources else None
+            ] if route in ("", "recipe-builder/", comparison) or route in app_resources else None
             check(document.nav_links.get("appResources") == expected_resources,
                   f"{relative}: incorrect app resources navigation")
             check((f"{base}/{prefix}support/", None) in document.nav_links.get("footerLinks", []),
@@ -238,7 +238,10 @@ def main():
                           f"{relative}: missing developer download {target}")
                 check(f'{base}/assets/js/profile-check.mjs' in document.links,
                       f"{relative}: browser checker is missing")
-            if route == "roasters/profile-builder/":
+            if route in ("roasters/profile-builder/", "recipe-builder/"):
+                mode = "recipes" if route == "recipe-builder/" else "coffee"
+                check(f'name="profileMode" value="{mode}" checked' in text,
+                      f"{relative}: wrong default builder mode")
                 check({"profile-form", "profile-snippet", "profile-builder-copy", "profile-builder-catalogs"} <= document.ids,
                       f"{relative}: missing profile builder elements")
                 check(any(urlsplit(link).path == f"{base}/assets/js/profile-builder.mjs" for link in document.links),
@@ -304,6 +307,8 @@ def main():
                 check("assets/share/beanzen-share-filter.jpg" in text,
                       f"{relative}: missing filter brew image")
             if route == "guide/":
+                check(f"{base}/{prefix}recipe-builder/" in document.links,
+                      f"{relative}: missing localized recipe builder link")
                 check({"scan", "recipe", "share-image"} <= document.ids,
                       f"{relative}: missing scanning, recipe or image creation guide")
                 check("recipes" in document.ids and any(

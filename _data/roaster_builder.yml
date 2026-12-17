@@ -1,4 +1,9 @@
 en:
+  profileMode: What to include in the HTML
+  withCoffee: Coffee and recipes
+  recipesOnly: Recipes only
+  missingRecipe: Add at least one recipe.
+  recipeInstructions: Paste the block into the HTML of your recipe page and publish it. Create a QR code for the page URL so readers can scan it in Beanzen.
   coffee: Coffee
   addRecipe: + Add recipe
   recipes: Recipes
@@ -10,7 +15,7 @@ en:
   example: See a published example
   guide: Integration guide
   javascript: Enable JavaScript to use the builder.
-  identityHint: When updating a published profile, use its existing coffee and recipe IDs.
+  identityHint: When updating a published profile, keep the original ID.
   recipe: Recipe
   step: Step
   addPreparation: + Add preparation step
@@ -200,6 +205,11 @@ en:
     - title: "Equipment"
       fields: "Brewer and grinder models, grind settings for a selected grinder, and water templates."
 ru:
+  profileMode: Что включить в HTML
+  withCoffee: Кофе и рецепты
+  recipesOnly: Только рецепты
+  missingRecipe: Добавьте хотя бы один рецепт.
+  recipeInstructions: Вставьте блок в HTML страницы с рецептами и опубликуйте её. Создайте QR-код со ссылкой на страницу, чтобы читатели могли открыть рецепты в Beanzen.
   coffee: Кофе
   addRecipe: + Добавить рецепт
   recipes: Рецепты
@@ -211,7 +221,7 @@ ru:
   example: Посмотреть опубликованный пример
   guide: Инструкция по подключению
   javascript: Включите JavaScript, чтобы воспользоваться конструктором.
-  identityHint: При обновлении опубликованного профиля сохраните прежние ID кофе и рецептов.
+  identityHint: При обновлении опубликованного профиля сохраните прежний ID.
   recipe: Рецепт
   step: Шаг
   addPreparation: + Добавить шаг подготовки

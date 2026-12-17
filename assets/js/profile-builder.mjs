@@ -120,30 +120,35 @@ function recipeProfile(row) {
   });
 }
 
-export function buildProfile(coffeeRow, origins, recipeRows) {
+function coffeeProfile(coffeeRow, origins) {
   const v = coffeeRow.values;
   need(v.name, "requiredField", coffeeRow, "name");
   need(v.roaster, "requiredField", coffeeRow, "roaster");
   need(!(v.scoreSystem || v.description) || v.score !== undefined, "missingScore", coffeeRow, "score");
   need(v.score === undefined || v.scoreSystem, "missingScoreSystem", coffeeRow, "scoreSystem");
   const id = uuid(v.id, coffeeRow);
-  const ids = new Set([id]);
+  const photo = secureURL(v.photo, coffeeRow, "photo");
+  return compact({
+    id, name: v.name, roaster: v.roaster, code: v.code,
+    url: secureURL(v.url, coffeeRow, "url"), roast: v.roast,
+    photos: photo ? [{ uri: photo }] : undefined,
+    scores: v.score === undefined ? undefined : [compact({ system: v.scoreSystem, score: v.score, description: v.description })],
+    beans: origins.map(originProfile)
+  });
+}
+
+export function buildProfile(coffeeRow, origins, recipeRows) {
+  if (!coffeeRow && !recipeRows.length) throw new ProfileError("missingRecipe");
+  const coffee = coffeeRow ? coffeeProfile(coffeeRow, origins) : undefined;
+  const ids = new Set(coffee ? [coffee.id] : []);
   const recipes = recipeRows.map(row => {
     const recipe = recipeProfile(row);
     need(!ids.has(recipe.id), "duplicateID", row, "id");
     ids.add(recipe.id);
     return recipe;
   });
-  const photo = secureURL(v.photo, coffeeRow, "photo");
-  const coffee = compact({
-    id, name: v.name, roaster: v.roaster, code: v.code,
-    url: secureURL(v.url, coffeeRow, "url"), roast: v.roast,
-    photos: photo ? [{ uri: photo }] : undefined,
-    scores: v.score === undefined ? undefined : [compact({ system: v.scoreSystem, score: v.score, description: v.description })],
-    beans: origins.map(originProfile),
-    recipeIds: recipes.length ? recipes.map(recipe => recipe.id) : undefined
-  });
-  return compact({ schemaVersion: "0.7", coffee: [coffee], recipes: recipes.length ? recipes : undefined });
+  if (coffee && recipes.length) coffee.recipeIds = recipes.map(recipe => recipe.id);
+  return compact({ schemaVersion: "0.7", coffee: coffee ? [coffee] : undefined, recipes: recipes.length ? recipes : undefined });
 }
 
 export function htmlBlock(profile) {
@@ -265,6 +270,7 @@ function mount(root, copy, catalogs) {
   const notes = { type: "textarea", length: 4000 };
   const link = { type: "url", length: 2000, icon: "website" };
   const identity = { required: true, length: 36 };
+  const coffeeFields = form.querySelector(".profileCoffee");
   const coffeeArea = root.querySelector("[data-coffee]");
   const scoresArea = root.querySelector("[data-scores]");
   const coffeeHeading = root.querySelector("[data-coffee-heading]");
@@ -524,7 +530,13 @@ function mount(root, copy, catalogs) {
   }
 
   const addRecipe = root.querySelector("[data-add-recipe]");
-  addRecipe.addEventListener("click", () => {
+  function removeRecipe(recipe) {
+    recipes.splice(recipes.indexOf(recipe), 1);
+    recipe.region.remove();
+    recipes.forEach((item, index) => refreshRecipe(item, index, false));
+  }
+
+  function appendRecipe() {
     const recipe = disclosure(root.querySelector("[data-recipes]"), "", "profileRecipe", true);
     recipe.heading = element("span", { class: "profileRecipeName" });
     recipe.subtitle = element("span", { class: "profileObjectSubtitle" });
@@ -581,9 +593,7 @@ function mount(root, copy, catalogs) {
     recipe.fields.id = field(more(recipe.body), "id", { ...identity, value: createID() });
     hintAfter(recipe.fields.id, copy.identityHint);
     removeButton(recipe.body, copy.removeRecipe, () => {
-      recipes.splice(recipes.indexOf(recipe), 1);
-      recipe.region.remove();
-      recipes.forEach((item, index) => refreshRecipe(item, index, false));
+      removeRecipe(recipe);
       addRecipe.focus();
       invalidate();
     });
@@ -625,7 +635,11 @@ function mount(root, copy, catalogs) {
       step.fields.time.focus();
       invalidate();
     });
-    recipe.summary.focus();
+    return recipe;
+  }
+
+  addRecipe.addEventListener("click", () => {
+    appendRecipe().summary.focus();
     invalidate();
   });
 
@@ -645,8 +659,36 @@ function mount(root, copy, catalogs) {
     }
   }
 
+  // An untouched starter must not block a coffee-only export when switching back.
+  function addStarterRecipe() {
+    const recipe = appendRecipe();
+    recipe.untouched = true;
+    recipe.region.addEventListener("input", () => { recipe.untouched = false; }, { once: true });
+    recipe.region.addEventListener("click", event => {
+      if (event.target.closest("button")) recipe.untouched = false;
+    });
+  }
+
+  function updateMode() {
+    const recipesOnly = form.elements.profileMode.value === "recipes";
+    coffeeFields.disabled = recipesOnly;
+    coffeeFields.hidden = recipesOnly;
+    root.querySelector("[data-instructions]").textContent = recipesOnly ? copy.recipeInstructions : copy.instructions;
+    root.querySelector("[data-coffee-example]").hidden = recipesOnly;
+    root.querySelector("[data-recipe-example]").hidden = !recipesOnly;
+    if (recipesOnly) {
+      form.querySelector(".profileRecipes").open = true;
+      if (!recipes.length) addStarterRecipe();
+      recipes[0].region.open = true;
+    } else if (recipes[0]?.untouched) {
+      removeRecipe(recipes[0]);
+    }
+    invalidate();
+  }
+
   form.addEventListener("invalid", event => reveal(event.target), true);
   form.addEventListener("input", event => {
+    if (event.target.name === "profileMode") return updateMode();
     invalidate();
     const container = event.target.closest(".profileRecipe");
     if (!container) {
@@ -665,7 +707,8 @@ function mount(root, copy, catalogs) {
     event.preventDefault();
     invalidate();
     try {
-      const profile = buildProfile(data(coffee), origins.map(readOrigin), recipes.map(readRecipe));
+      const profile = buildProfile(coffeeFields.disabled ? null : data(coffee),
+        coffeeFields.disabled ? [] : origins.map(readOrigin), recipes.map(readRecipe));
       snippet.value = htmlBlock(profile);
       status.textContent = copy.generated;
       copyButton.disabled = false;
@@ -673,7 +716,7 @@ function mount(root, copy, catalogs) {
     } catch (failure) {
       if (!(failure instanceof ProfileError)) throw failure;
       error.textContent = copy[failure.message];
-      const field = failure.field;
+      const field = failure.message === "missingRecipe" ? addRecipe : failure.field;
       if (field) {
         field.parentElement.append(error);
         field.setAttribute("aria-invalid", "true");
@@ -698,6 +741,7 @@ function mount(root, copy, catalogs) {
       status.textContent = copy.selected;
     }
   });
+  updateMode();
   root.hidden = false;
 }
 

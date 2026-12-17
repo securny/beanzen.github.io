@@ -16,6 +16,32 @@ $profile-placeholder-color: #727279;
 .profileBuilder p.profileHint { margin: 0 0 12px; font-size: 1.4rem; color: $feature-text-color; }
 .profileRequired { color: $profile-error-color; font-weight: 800; }
 
+.profileMode, .profileCoffee { min-width: 0; margin: 0; padding: 0; border: 0; }
+.profileMode {
+  display: flex;
+  padding: 4px;
+  margin-bottom: 12px;
+  border-radius: 12px;
+  background: $feature-icons-background-color;
+}
+.profileMode label {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 44px;
+  padding: 4px 8px;
+  border-radius: 8px;
+  font-size: 1.5rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+.profileMode input { flex: none; accent-color: $accent-color; }
+.profileMode label:has(:checked) { color: $accent-color; background: $body-color; }
+.profileMode label:has(:focus-visible) { outline: 2px solid $accent-color; }
+.profileCoffee[hidden] + .profileRecipes { margin-top: 0; }
+
 .profileObject, .profileOutput {
   min-width: 0;
   background: $feature-icons-background-color;
@@ -256,6 +282,10 @@ $profile-placeholder-color: #727279;
   .profileField input, .profileField select, .profileField textarea { font-size: max(16px, 1em); }
 }
 .profileRecipe > div { container-type: inline-size; }
+
+@container (max-width: 295px) {
+  .profileMetricUpper { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(96px, 1fr); }
+}
 
 @container (min-width: 520px) {
   .profileMetrics { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); text-align: center; }

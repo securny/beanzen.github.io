@@ -25,6 +25,8 @@ Choose **Demo V60**, **Demo French press** or **Demo Drip Bag** and tap **Brew**
 
 The same steps work with a QR code on a coffee bag when the roaster [adds a recipe to the coffee page]({{ '/roasters/' | relative_url }}).
 
+[Create your own recipe]({{ '/recipe-builder/' | relative_url }}) and share it on your website.
+
 ## 2. Connect your scale {#connect}
 
 If you’re using a regular kitchen scale or just want to try a recipe, skip to [brewing without Bluetooth scales](#without-bluetooth-scales).
