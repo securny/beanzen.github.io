@@ -214,6 +214,8 @@ export function renderPhonePreview(screen, { coffee, recipes }, { copy, labels, 
     }
     appendRows(page, copy.water, [
       [fields.waterName, recipe.water?.name], [fields.waterTDS, number(recipe.water?.tds)],
+      ...(recipe.water?.composition ?? []).map(({ compound, amount, unit }) =>
+        [compound, number(amount) + " " + copy.waterUnits[unit]]),
       [fields.waterNotes, recipe.water?.notes]
     ]);
     if (recipe.notes) page.append(section(copy.notes, element("p", recipe.notes, "profileRows profilePhoneEntry")));

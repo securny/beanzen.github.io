@@ -55,6 +55,39 @@ function builderRecipe() {
   return { recipe, build: () => buildProfile({ values: demo.coffee[0] }, [], [recipe]) };
 }
 
+test("water components preserve units, decimal commas and zero in both modes", () => {
+  const { recipe, build } = builderRecipe();
+  assert.equal(build().recipes[0].water, undefined);
+  recipe.composition = [
+    { values: { compound: " NaCl ", amount: "2,5", unit: "mgPerL" } },
+    { values: { compound: "Mg", amount: "0", unit: "ppmCaCO3" } }
+  ];
+  const expected = [
+    { compound: "NaCl", amount: 2.5, unit: "mgPerL" },
+    { compound: "Mg", amount: 0, unit: "ppmCaCO3" }
+  ];
+  for (const profile of [build(), buildProfile(null, [], [recipe])]) {
+    assert.deepEqual(inspectProfile(JSON.stringify(profile)).recipes[0].water.composition, expected);
+  }
+  recipe.values.waterName = "Test";
+  recipe.composition = [];
+  assert.deepEqual(build().recipes[0].water, { name: "Test" });
+});
+
+test("water components require a substance, concentration and explicit unit", () => {
+  const { recipe, build } = builderRecipe();
+  const valid = { compound: "MgSO4", amount: "2.5", unit: "mgPerL" };
+  for (const invalid of [{ compound: " " }, { compound: "x".repeat(21) }, { amount: "" },
+    { amount: "-1" }, { amount: "Infinity" }, { amount: "1,2.3" }, { unit: "" }, { unit: "ppm" }]) {
+    recipe.composition = [{ values: { ...valid, ...invalid }, fields: {} }];
+    assert.throws(build, /compoundAmount|compoundLength|requiredField/);
+  }
+  recipe.composition = Array(20).fill({ values: valid, fields: {} });
+  assert.equal(build().recipes[0].water.composition.length, 20);
+  recipe.composition.push(recipe.composition[0]);
+  assert.throws(build, /compoundLimit/);
+});
+
 test("builder exports 0.7 preparation in order without changing timed steps", () => {
   const { recipe, build } = builderRecipe();
   const profile = build();

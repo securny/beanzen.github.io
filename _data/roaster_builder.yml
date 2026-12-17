@@ -88,6 +88,9 @@ en:
     grindInfo: Grinding notes
     waterName: Water
     waterTDS: Water TDS (ppm)
+    compound: Compound
+    amount: Amount
+    unit: Unit
     waterNotes: Water notes
     authorName: Author name
     authorURL: Author URL
@@ -128,6 +131,12 @@ en:
   method: "Method"
   grinder: "Grinder"
   water: "Water"
+  addCompound: "+ Add compound"
+  removeCompound: Remove compound
+  waterUnits: { mgPerL: "mg/L", ppmCaCO3: "ppm CaCO₃" }
+  compoundLimit: Add up to 20 compounds.
+  compoundLength: Use up to 20 characters.
+  compoundAmount: Enter zero or a positive number.
   notes: "Notes"
   author: "Author"
   catalogTitle: "Fields with Beanzen catalogs"
@@ -181,6 +190,8 @@ en:
     grindInfo: "Grind slightly finer if the drawdown is too fast."
     waterName: "Remineralized water"
     waterTDS: "90"
+    compound: "MgSO4"
+    amount: "2.5"
     waterNotes: "Use water around 80–100 ppm TDS."
     authorName: "Maria Alves"
     authorURL: "https://example.com/maria"
@@ -294,6 +305,9 @@ ru:
     grindInfo: Заметки о помоле
     waterName: Вода
     waterTDS: TDS воды (ppm)
+    compound: Вещество
+    amount: Количество
+    unit: Единица
     waterNotes: Заметки о воде
     authorName: Автор
     authorURL: Ссылка на автора
@@ -334,6 +348,12 @@ ru:
   method: "Метод"
   grinder: "Кофемолка"
   water: "Вода"
+  addCompound: "+ Добавить вещество"
+  removeCompound: Удалить вещество
+  waterUnits: { mgPerL: "мг/л", ppmCaCO3: "ppm CaCO₃" }
+  compoundLimit: Можно добавить до 20 веществ.
+  compoundLength: Введите не больше 20 символов.
+  compoundAmount: Введите ноль или положительное число.
   notes: "Заметки"
   author: "Автор"
   catalogTitle: "Поля со справочниками Beanzen"
@@ -387,6 +407,8 @@ ru:
     grindInfo: "Смелите чуть мельче, если пролив идёт слишком быстро."
     waterName: "Реминерализованная вода"
     waterTDS: "90"
+    compound: "MgSO4"
+    amount: "2,5"
     waterNotes: "Подойдёт вода с TDS 80–100 ppm."
     authorName: "Мария Алвес"
     authorURL: "https://example.com/maria"

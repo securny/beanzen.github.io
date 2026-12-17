@@ -4,6 +4,7 @@ const UUID_V7 = /^[0-9a-f]{8}-[0-9a-f]{4}-7[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f
 const HTML_LIMIT = 256 * 1024;
 const MAX_BREW_SECONDS = 86400; // RecipeChartProjector accepts recipes up to 24 hours.
 const MAX_FLOAT = 3.402823466e38;
+const MAX_COMPOUNDS = 20;
 
 export function createID() {
   const bytes = crypto.getRandomValues(new Uint8Array(16));
@@ -98,6 +99,21 @@ function recipePlan(row) {
   return { finalWeight: v.finalWeight, brewTime: range(v.brewTime, v.timeMax, row, "timeMax"), steps };
 }
 
+function waterComposition(rows = []) {
+  if (!rows.length) return undefined;
+  need(rows.length <= MAX_COMPOUNDS, "compoundLimit", rows[MAX_COMPOUNDS], "compound");
+  return rows.map(row => {
+    const compound = row.values.compound.trim();
+    const { amount, unit } = row.values;
+    need(compound, "requiredField", row, "compound");
+    need([...compound].length <= 20, "compoundLength", row, "compound");
+    const text = String(amount ?? "").trim().replace(",", ".");
+    need(/^(?:\d+(?:\.\d*)?|\.\d+)$/.test(text) && Number.isFinite(Number(text)), "compoundAmount", row, "amount");
+    need(unit === "mgPerL" || unit === "ppmCaCO3", "requiredField", row, "unit");
+    return { compound, amount: Number(text), unit };
+  });
+}
+
 function recipeProfile(row) {
   const v = row.values;
   need(v.recipeName, "requiredField", row, "recipeName");
@@ -115,7 +131,7 @@ function recipeProfile(row) {
     notes: v.notes,
     brewer: nested({ type: v.brewerType, brand: v.brewerBrand, model: v.brewerModel }),
     grinder: nested({ brand: v.grinderBrand, model: v.grinderModel, grindSetting: v.grindSetting, info: v.grindInfo }),
-    water: nested({ name: v.waterName, tds: v.waterTDS, notes: v.waterNotes }),
+    water: nested({ name: v.waterName, tds: v.waterTDS, composition: waterComposition(row.composition), notes: v.waterNotes }),
     author: nested({ name: v.authorName, url: secureURL(v.authorURL, row, "authorURL") })
   });
 }
@@ -404,6 +420,7 @@ function mount(root, copy, catalogs) {
   function readRecipe(recipe) {
     return {
       ...data(recipe.fields),
+      composition: recipe.composition.map(item => data(item.fields)),
       preparation: recipe.preparation.map(step => data(step.fields)),
       steps: recipe.steps.map(step => data(step.fields))
     };
@@ -428,6 +445,11 @@ function mount(root, copy, catalogs) {
     recipe.ratio.textContent = v.dose > 0 && v.finalWeight > 0 ? "1:" + numbers.format(Math.round(v.finalWeight / v.dose * 10) / 10) : "—";
     recipe.time.textContent = rangeText(v.brewTime, v.timeMax, formatTime);
     recipe.finishTime.textContent = recipe.time.textContent;
+    recipe.composition.forEach((item, i) => {
+      const { compound, amount, unit } = draft.composition[i].values;
+      item.clock.textContent = (i + 1) + ".";
+      item.title.textContent = [compound || copy.fields.compound, amount, copy.waterUnits[unit]].filter(Boolean).join(" ");
+    });
     recipe.preparation.forEach((step, i) => {
       step.clock.textContent = (i + 1) + ".";
       step.title.textContent = draft.preparation[i].values.action || copy.preparation;
@@ -474,6 +496,38 @@ function mount(root, copy, catalogs) {
     step.title = element("span", {}, title);
     step.summary.append(step.clock, step.title);
     return step;
+  }
+
+  function compositionEditor(recipe, parent) {
+    const list = element("div");
+    const add = element("button", { type: "button", class: "profileTextButton" }, copy.addCompound);
+    parent.append(list, add);
+    const items = [];
+    recipe.composition = items;
+    function update(focus) {
+      add.hidden = items.length >= MAX_COMPOUNDS;
+      invalidate();
+      refreshRecipe(recipe, recipes.indexOf(recipe), false);
+      focus.focus();
+    }
+    add.addEventListener("click", () => {
+      if (items.length >= MAX_COMPOUNDS) return;
+      const item = stepRow(list, copy.fields.compound, true);
+      const editor = rows(item.body);
+      item.fields = fields(editor, {
+        compound: { required: true, length: 20 },
+        amount: { required: true },
+        unit: { required: true, choices: copy.waterUnits }
+      });
+      item.fields.amount.inputMode = "decimal";
+      removeButton(editor, copy.removeCompound, () => {
+        items.splice(items.indexOf(item), 1);
+        item.region.remove();
+        update(add);
+      });
+      items.push(item);
+      update(item.fields.compound);
+    });
   }
 
   function preparationSteps(recipe, parent) {
@@ -583,9 +637,12 @@ function mount(root, copy, catalogs) {
     Object.assign(recipe.fields, fields(section(recipe.body, copy.grinder), {
       grinderBrand: { ...optionalText, icon: "grinder" }, grinderModel: optionalText, grindSetting: { length: 100 }, grindInfo: notes
     }));
-    Object.assign(recipe.fields, fields(section(recipe.body, copy.water), {
-      waterName: { ...optionalText, icon: "water" }, waterTDS: { type: "number", min: 0 }, waterNotes: notes
+    const water = section(recipe.body, copy.water);
+    Object.assign(recipe.fields, fields(water, {
+      waterName: { ...optionalText, icon: "water" }, waterTDS: { type: "number", min: 0 }
     }));
+    compositionEditor(recipe, water);
+    recipe.fields.waterNotes = field(water, "waterNotes", notes);
     recipe.fields.notes = field(section(recipe.body, copy.notes), "notes", { ...notes, noLabel: true });
     Object.assign(recipe.fields, fields(section(recipe.body, copy.author), {
       authorName: { ...optionalText, icon: "person" }, authorURL: link
