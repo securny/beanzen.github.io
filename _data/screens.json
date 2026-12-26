@@ -1,82 +1,87 @@
 [
   {
     "id": "main",
-    "path": "assets/screenshot/beanzen-main-scale-flow-261204-v2-ios-en.png",
+    "path": "assets/screenshot/beanzen-main-261226-ios-en.png",
     "home": false,
-    "width": 1290,
-    "height": 2796,
+    "width": 1206,
+    "height": 2622,
     "en": {
       "caption": "Brewing",
       "alt": "Main brewing screen with weight and flow charts, a 20.6 g dose and 46.7 g weight."
     },
     "ru": {
       "caption": "Заваривание",
-      "alt": "Главный экран с графиками веса и потока. Доза 20,6 г, вес 46,7 г."
+      "alt": "Главный экран с графиками веса и потока. Доза 20,6 г, вес 46,7 г.",
+      "path": "assets/screenshot/beanzen-main-261226-ios-ru.png"
     }
   },
   {
     "id": "recipe-guidance",
-    "path": "assets/screenshot/beanzen-recipe-guidance-261204-v2-ios-en.png",
+    "path": "assets/screenshot/beanzen-recipe-guidance-261226-ios-en.png",
     "home": false,
-    "width": 1290,
-    "height": 2796,
+    "width": 1206,
+    "height": 2622,
     "en": {
       "caption": "Brewing by recipe",
-      "alt": "Recipe guidance at 25 seconds. The POUR step asks for 42.7 g more. Red dashed lines show the recipe targets."
+      "alt": "Step 2 of 4. The Pour circle shows 42.7 g left to reach 100 g. Red dashed lines show the recipe targets."
     },
     "ru": {
       "caption": "Заваривание по рецепту",
-      "alt": "На 25-й секунде шаг POUR предлагает долить 42,7 г. Цели рецепта отмечены красным пунктиром."
+      "alt": "Шаг 2 из 4. В круге «Лейте» видно, что до 100 г осталось долить 42,7 г. Красный пунктир показывает план рецепта.",
+      "path": "assets/screenshot/beanzen-recipe-guidance-261226-ios-ru.png"
     }
   },
   {
     "id": "recipe-detail",
-    "path": "assets/screenshot/beanzen-recipe-details-261204-v3-ios-en.png",
+    "path": "assets/screenshot/beanzen-recipe-detail-261226-ios-en.png",
     "home": true,
-    "width": 1290,
-    "height": 2796,
+    "width": 1206,
+    "height": 2622,
     "en": {
       "caption": "Recipe from a roaster",
       "alt": "Demo V60 recipe from a QR code, with weight and flow targets, the first pouring steps and a Brew button."
     },
     "ru": {
       "caption": "Рецепт обжарщика",
-      "alt": "Демонстрационный рецепт V60 по QR-коду. Видны графики целевого веса и потока, начало списка шагов и кнопка Brew."
+      "alt": "Демонстрационный рецепт V60 по QR-коду. Видны графики целевого веса и потока, начало списка шагов и кнопка «Заварить».",
+      "path": "assets/screenshot/beanzen-recipe-detail-261226-ios-ru.png"
     }
   },
   {
     "id": "history",
-    "path": "assets/screenshot/beanzen-history-261204-v3-ios-en.png",
+    "path": "assets/screenshot/beanzen-history-261226-ios-en.png",
     "home": true,
-    "width": 1290,
-    "height": 2796,
+    "width": 1206,
+    "height": 2622,
     "en": {
       "caption": "Brewing history",
       "alt": "Brewing journal showing five filter and espresso records with cover photos, measurements and tasting ratings."
     },
     "ru": {
       "caption": "История завариваний",
-      "alt": "Журнал из пяти завариваний фильтр-кофе и эспрессо с фотографиями, замерами и оценками вкуса."
+      "alt": "Журнал из пяти завариваний фильтр-кофе и эспрессо с фотографиями, замерами и оценками вкуса.",
+      "path": "assets/screenshot/beanzen-history-261226-ios-ru.png"
     }
   },
   {
     "id": "share-preview",
-    "path": "assets/screenshot/beanzen-share-preview-261204-v3-ios-en.png",
+    "path": "assets/screenshot/beanzen-share-preview-261226-ios-en.png",
     "home": true,
-    "width": 1290,
-    "height": 2796,
+    "width": 1206,
+    "height": 2622,
     "en": {
       "caption": "Brew image preview",
       "alt": "Share editor with the Uganda espresso photo, brewing measurements, section switches and a Share button."
     },
     "ru": {
       "caption": "Подготовка картинки заваривания",
-      "alt": "Экран Share с фотографией эспрессо из Уганды, параметрами заваривания и переключателями разделов."
+      "alt": "Экран «Поделиться» с фотографией эспрессо из Уганды, параметрами заваривания и переключателями разделов.",
+      "path": "assets/screenshot/beanzen-share-preview-261226-ios-ru.png"
     }
   },
   {
     "id": "brew",
-    "path": "assets/screenshot/beanzen-saved-espresso-261204-ios-en.png",
+    "path": "assets/screenshot/beanzen-brew-261226-ios-en.png",
     "home": false,
     "width": 1206,
     "height": 2622,
@@ -86,12 +91,13 @@
     },
     "ru": {
       "caption": "Детали заваривания",
-      "alt": "Запись эспрессо Tasty Coffee с фото зелёной чашки. Доза 20,6 г, вес напитка 46,7 г, оценка 8,5."
+      "alt": "Запись эспрессо Tasty Coffee с фото зелёной чашки. Доза 20,6 г, вес напитка 46,7 г, оценка 8,5.",
+      "path": "assets/screenshot/beanzen-brew-261226-ios-ru.png"
     }
   },
   {
     "id": "coffee",
-    "path": "assets/screenshot/beanzen-real-coffee-top-ios-en.png",
+    "path": "assets/screenshot/beanzen-coffee-261226-ios-en.png",
     "home": false,
     "width": 1206,
     "height": 2622,
@@ -101,12 +107,13 @@
     },
     "ru": {
       "caption": "Кофе и пачки",
-      "alt": "Карточка кофе с фотографией упаковки, обжарщиком и обжаркой."
+      "alt": "Карточка кофе с фотографией упаковки, обжарщиком и обжаркой.",
+      "path": "assets/screenshot/beanzen-coffee-261226-ios-ru.png"
     }
   },
   {
     "id": "machine",
-    "path": "assets/screenshot/beanzen-real-multichannel-ios-en.png",
+    "path": "assets/screenshot/beanzen-machine-261226-ios-en.png",
     "home": false,
     "width": 1206,
     "height": 2622,
@@ -116,12 +123,13 @@
     },
     "ru": {
       "caption": "Графики GaggiMate",
-      "alt": "Сохранённые графики GaggiMate: вес, давление, температура и поток."
+      "alt": "Сохранённые графики GaggiMate: вес, давление, температура и поток.",
+      "path": "assets/screenshot/beanzen-machine-261226-ios-ru.png"
     }
   },
   {
     "id": "scan-result",
-    "path": "assets/screenshot/beanzen-scan-coffee-261204-ios-en.png",
+    "path": "assets/screenshot/beanzen-scan-result-261226-ios-en.png",
     "home": false,
     "width": 1206,
     "height": 2622,
@@ -131,12 +139,13 @@
     },
     "ru": {
       "caption": "Кофе по QR-коду",
-      "alt": "Карточка кофе, открытая по тестовому QR-коду. Видны пачка, обжарщик, название и обжарка."
+      "alt": "Карточка кофе, открытая по тестовому QR-коду. Видны пачка, обжарщик, название и обжарка.",
+      "path": "assets/screenshot/beanzen-scan-result-261226-ios-ru.png"
     }
   },
   {
     "id": "recipe-wait",
-    "path": "assets/screenshot/beanzen-recipe-wait-261225-ios-en.png",
+    "path": "assets/screenshot/beanzen-recipe-wait-261226-ios-en.png",
     "home": false,
     "width": 1206,
     "height": 2622,
@@ -144,7 +153,7 @@
       "alt": "One-Cup V60 with a kitchen scale. Step 2 of 7 ends at 0:45. The timer shows 27 seconds to wait."
     },
     "ru": {
-      "path": "assets/screenshot/beanzen-recipe-wait-261225-ios-ru.png",
+      "path": "assets/screenshot/beanzen-recipe-wait-261226-ios-ru.png",
       "alt": "One-Cup V60 без Bluetooth-весов. Шаг 2 из 7 до 0:45. В круге осталось 27 секунд ожидания."
     }
   },

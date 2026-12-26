@@ -1,63 +1,43 @@
 {
   "application": "Beanzen",
-  "captured_at_utc": "2026-11-06T13:50:42.037873+00:00",
-  "version": "26.10.21",
-  "build": "26102101",
+  "version": "26.12.26",
+  "build": "26.12.26 working source, isolated SwiftUI simulator host",
   "source_commit": "90110460fc5b03d1e8ef9f9ca7ff1ab5fd2d434a",
   "application_source_changed": false,
-  "language": "English UI; original product/coffee names preserved in their recorded language",
+  "language": "English and Russian UI. Original coffee names preserved.",
   "source": "User-authorized actual Beanzen journal downloaded read-only from an already trusted paired iPhone. All original device data preserved.",
-  "journal_screenshots": "Captured in isolated iPhone17Pro iOS27 simulator using a separate privacy-filtered journal working copy.",
-  "capture_method": "Individual capture entries document the device, native renderer, recording playback and build as applicable.",
-  "privacy": "Raw database and photos are private temporary inputs and must never be published. Freeform notes/author/contact/extension fields removed from screenshot working copy only. Selected images reviewed for coffee packaging, brewed coffee and equipment; no people, credentials or network addresses.",
+  "journal_screenshots": "Privacy-filtered copy of five brews on an isolated iPhone 17 Pro Simulator running iOS 26.4.",
+  "capture_method": "Unedited simctl screenshots. Temporary host compiled from the current production views and resources. Source commit is the base of a working tree with local changes.",
+  "privacy": "Only the reviewed screens are public. The database, source photos, notes and author data are excluded.",
   "main_brew": {
     "dose_g": 20.6,
     "yield_g": 46.7,
+    "source_scale": "BOOKOO Themis",
     "original_duration_seconds": 25.26121711730957,
     "sample_count": 252,
-    "preserved_channels": [
-      "weight/time"
-    ],
-    "playback_capture_limit": "Unedited simctl PNG of production BrewView. A temporary SwiftUI entry app links the existing Debug BeanZen.framework byte for byte and supplies a simulated connected scale and a recording clock. Recorded weights pass through BluetoothManager.recordWeight and BrewSession.onWeightTick. No physical BLE connection.",
-    "source_final_weight_g": 46.7,
     "displayed_weight_g": 46.7,
-    "derived_flow": "The native session generated 25 flow bars from the recorded raw measurements, 16 nonzero.",
-    "source_scale": "BOOKOO Themis",
-    "last_raw_weight_g": 46.8
+    "derived_flow": "BrewSession calculated flow from the recorded weight series."
   },
   "selected_screenshots": [
     {
-      "scenario": "Ordinary scale brewing paused after replaying the same espresso shown on the homepage share image.",
-      "filename": "beanzen-main-scale-flow-261204-v2-ios-en.png",
-      "sha256": "2f8c2831305ce8a6f74241ea3cf93f250dc842ce7f1f2b1026f7204cb5861d65",
+      "filename": "beanzen-main-261226-ios-en.png",
+      "scenario": "Paused Uganda espresso, the same brew as the share image.",
+      "sha256": "f9d2d36d043be507d0a5274771d7c48b8f69813275cee235197b6925278fd937",
       "dimensions": [
-        1290,
-        2796
+        1206,
+        2622
       ],
       "ui_mode": "scale",
-      "platform": "iPhone 15 Pro Max Simulator, iOS 27.0",
-      "capture_date": "2026-12-04",
-      "build": "26120408 Debug",
-      "framework_sha256": "ddf428672c4897461a59e7037ceeb4c093e2e5ab75c59b0eaf830b1be0c2d4cb",
-      "capture_method": "Unedited simctl PNG of production BrewView. A temporary SwiftUI entry app links the existing Debug BeanZen.framework byte for byte and supplies a simulated connected scale and a recording clock. Recorded weights pass through BluetoothManager.recordWeight and BrewSession.onWeightTick. No physical BLE connection.",
-      "data_source": "Authorized 2026-12-02 iPhone journal backup. Unmodified recorded scale samples. Matching dose, yield, time, equipment and coffee in the owner-approved Uganda espresso.",
+      "language": "en",
+      "platform": "iPhone 17 Pro Simulator, iOS 26.4",
+      "capture_date": "2026-12-26",
+      "build": "26.12.26 working source, isolated SwiftUI simulator host",
+      "capture_method": "Unedited simctl PNG from native production views in a temporary host.",
+      "data_source": "Authorized iPhone journal backup from 2026-12-02, filtered to five records and their photos. Production BrewView. Simulated scale connection, controlled clock and recorded weight samples passed through BluetoothManager.recordWeight and BrewSession.onWeightTick.",
       "playback": true,
       "physical_ble_connection": false,
-      "channels": [
-        "weight",
-        "derived flow"
-      ],
-      "runtime_verification": {
-        "source_samples": 252,
-        "weight_chart_points": 161,
-        "flow_chart_bars": 25,
-        "nonzero_flow_bars": 16,
-        "state": "paused"
-      },
       "visual_review": {
-        "image_sha256": "2f8c2831305ce8a6f74241ea3cf93f250dc842ce7f1f2b1026f7204cb5861d65",
-        "reviewer": "Website editor, separately from the capture operator",
-        "method": "Inspected the complete original PNG, including both charts and the native bottom controls.",
+        "image_sha256": "f9d2d36d043be507d0a5274771d7c48b8f69813275cee235197b6925278fd937",
         "visible_features": [
           "weight_chart",
           "flow_chart",
@@ -66,482 +46,738 @@
           "weight",
           "flow",
           "dose",
-          "ratio",
-          "solid_x_baseline",
-          "left_plot_edge",
-          "right_y_axis"
+          "ratio"
         ],
+        "method": "Full-frame visual inspection of native PNG.",
         "weight_chart_has_data": true,
         "flow_chart_has_data": true,
-        "visible_controls": [
-          "AUTO START off",
-          "HOLD disabled",
-          "GO ON",
-          "FINISH"
-        ],
-        "metrics": {
-          "time": "0:25.2",
-          "weight_g": 46.7,
-          "flow_g_per_second": 2.5,
-          "dose_g": 20.6,
-          "ratio": "1:2.3"
-        },
         "website_review": {
           "engine": "Chromium",
           "viewports_px": [
-            320,
             390,
-            768,
-            1440
+            1280
           ],
-          "languages": [
-            "en",
-            "ru"
-          ],
-          "native_dimensions_preserved": true,
-          "horizontal_overflow": false,
-          "hero_and_primary_feature_identical": true
+          "visible_features_confirmed": true
         }
       }
     },
     {
-      "scenario": "Running guided filter brew with recorded scale measurements and original recipe step values.",
-      "filename": "beanzen-recipe-guidance-261204-v2-ios-en.png",
-      "sha256": "f332211d2b13add54d3623fec968977cc43a22b5176636e333af8ff227fe80f2",
+      "filename": "beanzen-main-261226-ios-ru.png",
+      "scenario": "Paused Uganda espresso, the same brew as the share image.",
+      "sha256": "899582569d3c5b4902143b2dfaa44907fb247fa6e6547cf7ba04718c31250265",
       "dimensions": [
-        1290,
-        2796
+        1206,
+        2622
       ],
-      "ui_mode": "recipe",
-      "platform": "iPhone 15 Pro Max Simulator, iOS 27.0",
-      "capture_date": "2026-12-04",
-      "build": "26120409 Debug",
-      "framework_sha256": "675bd857e4e9bc790831e9fc64a58cadd9c877b25ee5d8c95eaa313a39a45756",
-      "capture_method": "Unedited simctl PNG of production BrewView. A temporary SwiftUI entry app links the existing Debug BeanZen.framework byte for byte and supplies a simulated connected scale and a recording clock. Recorded weights pass through BluetoothManager.recordWeight and BrewSession.onWeightTick. No physical BLE connection.",
-      "data_source": "Authorized 2026-12-02 iPhone journal backup. Unmodified recorded scale samples. Original recipe times and weights retained. Recipe identity and freeform metadata stripped from the capture copy.",
+      "ui_mode": "scale",
+      "language": "ru",
+      "platform": "iPhone 17 Pro Simulator, iOS 26.4",
+      "capture_date": "2026-12-26",
+      "build": "26.12.26 working source, isolated SwiftUI simulator host",
+      "capture_method": "Unedited simctl PNG from native production views in a temporary host.",
+      "data_source": "Authorized iPhone journal backup from 2026-12-02, filtered to five records and their photos. Production BrewView. Simulated scale connection, controlled clock and recorded weight samples passed through BluetoothManager.recordWeight and BrewSession.onWeightTick.",
       "playback": true,
       "physical_ble_connection": false,
-      "channels": [
-        "weight",
-        "derived flow"
-      ],
-      "runtime_verification": {
-        "source_samples": 251,
-        "weight_chart_points": 148,
-        "flow_chart_bars": 25,
-        "nonzero_flow_bars": 15,
-        "state": "running"
-      },
       "visual_review": {
-        "image_sha256": "f332211d2b13add54d3623fec968977cc43a22b5176636e333af8ff227fe80f2",
-        "reviewer": "Website editor, separately from the capture operator",
-        "method": "Inspected the complete original PNG, including both charts and the native bottom controls.",
+        "image_sha256": "899582569d3c5b4902143b2dfaa44907fb247fa6e6547cf7ba04718c31250265",
         "visible_features": [
           "weight_chart",
           "flow_chart",
-          "recipe_targets",
-          "pour_action",
-          "remaining_weight",
-          "countdown_ring",
-          "water_fill",
           "brew_controls",
-          "solid_x_baseline",
-          "left_plot_edge",
-          "right_y_axis",
-          "horizontal_grid_at_red_target"
+          "time",
+          "weight",
+          "flow",
+          "dose",
+          "ratio"
         ],
+        "method": "Full-frame visual inspection of native PNG.",
         "weight_chart_has_data": true,
         "flow_chart_has_data": true,
-        "visible_controls": [
-          "AUTO START off",
-          "HOLD",
-          "PAUSE",
-          "RESET disabled"
-        ],
-        "metrics": {
-          "time": "0:25.1",
-          "weight_g": 57.3,
-          "flow_g_per_second": 3.6,
-          "dose_g": 15.0,
-          "ratio": "1:3.8",
-          "remaining_g": 42.7
-        },
         "website_review": {
           "engine": "Chromium",
           "viewports_px": [
-            320,
             390,
-            768,
-            1440
+            1280
           ],
-          "languages": [
-            "en",
-            "ru"
-          ],
-          "native_dimensions_preserved": true,
-          "horizontal_overflow": false
+          "visible_features_confirmed": true
         }
       }
     },
     {
-      "scenario": "Five actual journal entries with coffee photos, yield, duration and ratings. Includes a The Welder Catherine filter brew and the Uganda espresso shown on the homepage.",
-      "filename": "beanzen-history-261204-v3-ios-en.png",
-      "sha256": "1f9b5a7db46ebcf204484d469828b1a061785dfb8f64e2bb62ed94fdc1e3537f",
-      "dimensions": [
-        1290,
-        2796
-      ],
-      "platform": "iPhone 15 Pro Max Simulator, iOS 27.0",
-      "capture_date": "2026-12-04",
-      "build": "26120410 Debug",
-      "capture_method": "Unedited native XCTest PNG of the Brews (5) list, loaded from the same privacy-filtered journal copy as the previous asset.",
-      "data_source": "Authorized iPhone journal backup. The original measurements and thumbnails were preserved. The Kurlovich brew and photo were excluded.",
-      "visual_review": {
-        "image_sha256": "1f9b5a7db46ebcf204484d469828b1a061785dfb8f64e2bb62ed94fdc1e3537f",
-        "visible_features": [
-          "five_brew_rows",
-          "brew_count",
-          "cover_thumbnails",
-          "The Welder Catherine",
-          "Uganda espresso",
-          "ratings",
-          "history_controls"
-        ],
-        "metrics": {
-          "welder_catherine_dose_g": 15,
-          "welder_catherine_yield_g": 251.1,
-          "welder_catherine_duration": "4:28",
-          "welder_catherine_rating": 8.6
-        },
-        "method": "Inspected the complete native PNG, including the five entries, the status bar, the filter capsule and the Search control.",
-        "website_review": {
-          "engine": "Chromium",
-          "viewports_px": [
-            320,
-            390,
-            768,
-            1440
-          ],
-          "languages": [
-            "en",
-            "ru"
-          ],
-          "native_dimensions_preserved": true,
-          "horizontal_overflow": false
-        },
-        "history_controls": {
-          "height_pt": 70,
-          "bottom_gap_pt": 16,
-          "previous_capture_bottom_gap_pt": 50,
-          "physical_iphone_bottom_gap_pt": 16,
-          "physical_reference": "iPhone 15 Pro Max, iOS 27.2.1, build 26120410"
-        }
-      }
-    },
-    {
-      "scenario": "Saved espresso from the same record as the ordinary brewing and homepage Share images. The original green cup photo is shown.",
-      "filename": "beanzen-saved-espresso-261204-ios-en.png",
-      "sha256": "67f0e8863ec59e14114107571098a32e15bdb41c9fdbeaf1343d648cf9a452c4",
+      "filename": "beanzen-recipe-guidance-261226-ios-en.png",
+      "scenario": "Running filter brew with the recorded four-step plan and weight samples.",
+      "sha256": "bdb43ab639ae284f5a201e0f80d48f45b4b77369c26aaae927b1cfe73d419029",
       "dimensions": [
         1206,
         2622
       ],
+      "ui_mode": "recipe",
+      "language": "en",
       "platform": "iPhone 17 Pro Simulator, iOS 26.4",
-      "capture_date": "2026-12-04",
-      "build": "26120406",
-      "capture_method": "Unedited native screenshot of the current app, navigated through History.",
-      "data_source": "Authorized 2026-12-02 iPhone journal backup. Privacy-filtered working copy with unchanged original measurements and cover photograph. Author and freeform notes removed from the working copy.",
+      "capture_date": "2026-12-26",
+      "build": "26.12.26 working source, isolated SwiftUI simulator host",
+      "capture_method": "Unedited simctl PNG from native production views in a temporary host.",
+      "data_source": "Authorized iPhone journal backup from 2026-12-02, filtered to five records and their photos. Production BrewView. Simulated scale connection, controlled clock and recorded weight samples passed through BluetoothManager.recordWeight and BrewSession.onWeightTick.",
+      "playback": true,
+      "physical_ble_connection": false,
       "visual_review": {
-        "image_sha256": "67f0e8863ec59e14114107571098a32e15bdb41c9fdbeaf1343d648cf9a452c4",
+        "image_sha256": "bdb43ab639ae284f5a201e0f80d48f45b4b77369c26aaae927b1cfe73d419029",
         "visible_features": [
-          "brew_cover",
-          "coffee",
-          "brewer",
-          "time",
-          "yield",
-          "dose",
-          "ratio",
-          "rating"
+          "pour_circle",
+          "+42.7g",
+          "step_2_of_4",
+          "57.3g",
+          "100g_target",
+          "plan_and_actual_weight",
+          "flow_chart",
+          "pause"
         ],
-        "metrics": {
-          "time": "0:25",
-          "weight_g": 46.7,
-          "dose_g": 20.6,
-          "ratio": "1:2.3",
-          "rating": 8.5
-        },
+        "method": "Full-frame visual inspection of native PNG.",
         "website_review": {
           "engine": "Chromium",
           "viewports_px": [
-            320,
             390,
-            768,
-            1440
+            1280
           ],
-          "languages": [
-            "en",
-            "ru"
-          ],
-          "native_dimensions_preserved": true,
-          "horizontal_overflow": false
+          "visible_features_confirmed": true
         }
       }
     },
     {
-      "scenario": "Actual Tasty Coffee Kenya Nairobi coffee card, original coffee package photo and product fields.",
-      "filename": "beanzen-real-coffee-top-ios-en.png",
-      "sha256": "871769cd17a95f95d1c7a53415a87d2cfb567b3e609378e9a01316d3a25c1dd5",
+      "filename": "beanzen-recipe-guidance-261226-ios-ru.png",
+      "scenario": "Running filter brew with the recorded four-step plan and weight samples.",
+      "sha256": "d939dc173a50202ef1b573276e138c209cb7bff241fc1122d33e5b661dcd64ce",
       "dimensions": [
         1206,
         2622
-      ]
+      ],
+      "ui_mode": "recipe",
+      "language": "ru",
+      "platform": "iPhone 17 Pro Simulator, iOS 26.4",
+      "capture_date": "2026-12-26",
+      "build": "26.12.26 working source, isolated SwiftUI simulator host",
+      "capture_method": "Unedited simctl PNG from native production views in a temporary host.",
+      "data_source": "Authorized iPhone journal backup from 2026-12-02, filtered to five records and their photos. Production BrewView. Simulated scale connection, controlled clock and recorded weight samples passed through BluetoothManager.recordWeight and BrewSession.onWeightTick.",
+      "playback": true,
+      "physical_ble_connection": false,
+      "visual_review": {
+        "image_sha256": "d939dc173a50202ef1b573276e138c209cb7bff241fc1122d33e5b661dcd64ce",
+        "visible_features": [
+          "pour_circle",
+          "+42.7g",
+          "step_2_of_4",
+          "57.3g",
+          "100g_target",
+          "plan_and_actual_weight",
+          "flow_chart",
+          "pause"
+        ],
+        "method": "Full-frame visual inspection of native PNG.",
+        "website_review": {
+          "engine": "Chromium",
+          "viewports_px": [
+            390,
+            1280
+          ],
+          "visible_features_confirmed": true
+        }
+      }
     },
     {
-      "scenario": "Actual saved GaggiMate journal record for Tasty Coffee Costa Rica Reposado with original recorded machine channels and target lines. Separate genuine record from Bookoo main-screen brew.",
-      "channels": [
-        "weight",
-        "pressure",
-        "temperature",
-        "pump flow",
-        "puck flow",
-        "targets"
+      "filename": "beanzen-recipe-detail-261226-ios-en.png",
+      "scenario": "Demo V60 from QR result.",
+      "sha256": "2f88836a943717ca83ff8bd5a37b1a2b910a843bbfe880cc0984180aa13b8b6e",
+      "dimensions": [
+        1206,
+        2622
       ],
+      "ui_mode": "recipe-detail",
+      "language": "en",
+      "platform": "iPhone 17 Pro Simulator, iOS 26.4",
+      "capture_date": "2026-12-26",
+      "build": "26.12.26 working source, isolated SwiftUI simulator host",
+      "capture_method": "Unedited simctl PNG from native production views in a temporary host.",
+      "data_source": "Public Beanzen inline profile passed through the scan coordinator using a local resolver. No camera capture.",
       "playback": false,
-      "filename": "beanzen-real-multichannel-ios-en.png",
-      "sha256": "60ae522d6ba64c344fa537061d8694595972c0c1bc450ce2e1119ebd7d9a7563",
-      "dimensions": [
-        1206,
-        2622
-      ]
+      "physical_ble_connection": false,
+      "visual_review": {
+        "image_sha256": "2f88836a943717ca83ff8bd5a37b1a2b910a843bbfe880cc0984180aa13b8b6e",
+        "visible_features": [
+          "weight_targets",
+          "flow_targets",
+          "5_steps",
+          "250g",
+          "3:00",
+          "brew_button"
+        ],
+        "method": "Full-frame visual inspection of native PNG.",
+        "website_review": {
+          "engine": "Chromium",
+          "viewports_px": [
+            390,
+            1280
+          ],
+          "visible_features_confirmed": true
+        }
+      }
     },
     {
-      "scenario": "Scanned coffee card from the public inline-profile demo, showing coffee fields and package photo.",
-      "filename": "beanzen-scan-coffee-261204-ios-en.png",
-      "sha256": "28e999ebfe6590d7af5d6d821b0088e751d2d5a6215d3b866a2c6df5ccbd5398",
+      "filename": "beanzen-recipe-detail-261226-ios-ru.png",
+      "scenario": "Demo V60 from QR result.",
+      "sha256": "08db029fa3c9c4ac7dc58dbba613f3e67325f4722fb012cd3f4b024a6d6ff6f3",
       "dimensions": [
         1206,
         2622
       ],
+      "ui_mode": "recipe-detail",
+      "language": "ru",
       "platform": "iPhone 17 Pro Simulator, iOS 26.4",
-      "capture_date": "2026-12-04",
-      "build": "26120406, with a simulator-only input override",
-      "capture_method": "Unedited native XCTest PNG. The capture runner passes the same destination as the published QR code to the native scan coordinator. Beanzen uses the real HTTPS resolver and renders the result. The physical camera is bypassed.",
-      "data_source": "https://beanzen.ru/roasters/examples/inline-profile/",
+      "capture_date": "2026-12-26",
+      "build": "26.12.26 working source, isolated SwiftUI simulator host",
+      "capture_method": "Unedited simctl PNG from native production views in a temporary host.",
+      "data_source": "Public Beanzen inline profile passed through the scan coordinator using a local resolver. No camera capture.",
+      "playback": false,
+      "physical_ble_connection": false,
       "visual_review": {
-        "image_sha256": "28e999ebfe6590d7af5d6d821b0088e751d2d5a6215d3b866a2c6df5ccbd5398",
+        "image_sha256": "08db029fa3c9c4ac7dc58dbba613f3e67325f4722fb012cd3f4b024a6d6ff6f3",
         "visible_features": [
-          "public_demo_package",
+          "weight_targets",
+          "flow_targets",
+          "5_steps",
+          "250g",
+          "3:00",
+          "brew_button"
+        ],
+        "method": "Full-frame visual inspection of native PNG.",
+        "website_review": {
+          "engine": "Chromium",
+          "viewports_px": [
+            390,
+            1280
+          ],
+          "visible_features_confirmed": true
+        }
+      }
+    },
+    {
+      "filename": "beanzen-history-261226-ios-en.png",
+      "scenario": "Five recorded brews.",
+      "sha256": "a3b007b947556d2df14a861003a468469b61def5e2602c0885d3278094b58999",
+      "dimensions": [
+        1206,
+        2622
+      ],
+      "ui_mode": "history",
+      "language": "en",
+      "platform": "iPhone 17 Pro Simulator, iOS 26.4",
+      "capture_date": "2026-12-26",
+      "build": "26.12.26 working source, isolated SwiftUI simulator host",
+      "capture_method": "Unedited simctl PNG from native production views in a temporary host.",
+      "data_source": "Authorized iPhone journal backup from 2026-12-02, filtered to five records and their photos.",
+      "playback": false,
+      "physical_ble_connection": false,
+      "visual_review": {
+        "image_sha256": "a3b007b947556d2df14a861003a468469b61def5e2602c0885d3278094b58999",
+        "visible_features": [
+          "brew_photos",
+          "names",
+          "ratings",
+          "yields",
+          "durations"
+        ],
+        "method": "Full-frame visual inspection of native PNG.",
+        "website_review": {
+          "engine": "Chromium",
+          "viewports_px": [
+            390,
+            1280
+          ],
+          "visible_features_confirmed": true
+        }
+      }
+    },
+    {
+      "filename": "beanzen-history-261226-ios-ru.png",
+      "scenario": "Five recorded brews.",
+      "sha256": "6769e18f1b05c91f7129949e084e68dac82435fe30b5daece38a1e83321bf977",
+      "dimensions": [
+        1206,
+        2622
+      ],
+      "ui_mode": "history",
+      "language": "ru",
+      "platform": "iPhone 17 Pro Simulator, iOS 26.4",
+      "capture_date": "2026-12-26",
+      "build": "26.12.26 working source, isolated SwiftUI simulator host",
+      "capture_method": "Unedited simctl PNG from native production views in a temporary host.",
+      "data_source": "Authorized iPhone journal backup from 2026-12-02, filtered to five records and their photos.",
+      "playback": false,
+      "physical_ble_connection": false,
+      "visual_review": {
+        "image_sha256": "6769e18f1b05c91f7129949e084e68dac82435fe30b5daece38a1e83321bf977",
+        "visible_features": [
+          "brew_photos",
+          "names",
+          "ratings",
+          "yields",
+          "durations"
+        ],
+        "method": "Full-frame visual inspection of native PNG.",
+        "website_review": {
+          "engine": "Chromium",
+          "viewports_px": [
+            390,
+            1280
+          ],
+          "visible_features_confirmed": true
+        }
+      }
+    },
+    {
+      "filename": "beanzen-share-preview-261226-ios-en.png",
+      "scenario": "Share editor for the Uganda espresso.",
+      "sha256": "579382e1c603aa30cc3228b87c9ad9e16fff3af4e73bf838c75c16cb91238c80",
+      "dimensions": [
+        1206,
+        2622
+      ],
+      "ui_mode": "share-preview",
+      "language": "en",
+      "platform": "iPhone 17 Pro Simulator, iOS 26.4",
+      "capture_date": "2026-12-26",
+      "build": "26.12.26 working source, isolated SwiftUI simulator host",
+      "capture_method": "Unedited simctl PNG from native production views in a temporary host.",
+      "data_source": "Authorized iPhone journal backup from 2026-12-02, filtered to five records and their photos.",
+      "playback": false,
+      "physical_ble_connection": false,
+      "visual_review": {
+        "image_sha256": "579382e1c603aa30cc3228b87c9ad9e16fff3af4e73bf838c75c16cb91238c80",
+        "visible_features": [
+          "cup_photo",
+          "measurements",
+          "rating",
+          "section_switches",
+          "share_button"
+        ],
+        "method": "Full-frame visual inspection of native PNG.",
+        "website_review": {
+          "engine": "Chromium",
+          "viewports_px": [
+            390,
+            1280
+          ],
+          "visible_features_confirmed": true
+        }
+      }
+    },
+    {
+      "filename": "beanzen-share-preview-261226-ios-ru.png",
+      "scenario": "Share editor for the Uganda espresso.",
+      "sha256": "af51cd513b84c58d87be2b98802e3a12185fb18efb92c7b6286aaee2f590f550",
+      "dimensions": [
+        1206,
+        2622
+      ],
+      "ui_mode": "share-preview",
+      "language": "ru",
+      "platform": "iPhone 17 Pro Simulator, iOS 26.4",
+      "capture_date": "2026-12-26",
+      "build": "26.12.26 working source, isolated SwiftUI simulator host",
+      "capture_method": "Unedited simctl PNG from native production views in a temporary host.",
+      "data_source": "Authorized iPhone journal backup from 2026-12-02, filtered to five records and their photos.",
+      "playback": false,
+      "physical_ble_connection": false,
+      "visual_review": {
+        "image_sha256": "af51cd513b84c58d87be2b98802e3a12185fb18efb92c7b6286aaee2f590f550",
+        "visible_features": [
+          "cup_photo",
+          "measurements",
+          "rating",
+          "section_switches",
+          "share_button"
+        ],
+        "method": "Full-frame visual inspection of native PNG.",
+        "website_review": {
+          "engine": "Chromium",
+          "viewports_px": [
+            390,
+            1280
+          ],
+          "visible_features_confirmed": true
+        }
+      }
+    },
+    {
+      "filename": "beanzen-brew-261226-ios-en.png",
+      "scenario": "Saved Uganda espresso.",
+      "sha256": "65b1970d805f48d12e0edad3d241c860de2491051c805522e7a0e46894cc95e2",
+      "dimensions": [
+        1206,
+        2622
+      ],
+      "ui_mode": "brew",
+      "language": "en",
+      "platform": "iPhone 17 Pro Simulator, iOS 26.4",
+      "capture_date": "2026-12-26",
+      "build": "26.12.26 working source, isolated SwiftUI simulator host",
+      "capture_method": "Unedited simctl PNG from native production views in a temporary host.",
+      "data_source": "Authorized iPhone journal backup from 2026-12-02, filtered to five records and their photos.",
+      "playback": false,
+      "physical_ble_connection": false,
+      "visual_review": {
+        "image_sha256": "65b1970d805f48d12e0edad3d241c860de2491051c805522e7a0e46894cc95e2",
+        "visible_features": [
+          "green_cup",
+          "20.6g",
+          "46.7g",
+          "8.5_rating",
+          "coffee",
+          "brewer"
+        ],
+        "method": "Full-frame visual inspection of native PNG.",
+        "website_review": {
+          "engine": "Chromium",
+          "viewports_px": [
+            390,
+            1280
+          ],
+          "visible_features_confirmed": true
+        }
+      }
+    },
+    {
+      "filename": "beanzen-brew-261226-ios-ru.png",
+      "scenario": "Saved Uganda espresso.",
+      "sha256": "a0e3d4107a1efc59c223432e3f7c915a24834d1add7dac96a00288a870f1a2d2",
+      "dimensions": [
+        1206,
+        2622
+      ],
+      "ui_mode": "brew",
+      "language": "ru",
+      "platform": "iPhone 17 Pro Simulator, iOS 26.4",
+      "capture_date": "2026-12-26",
+      "build": "26.12.26 working source, isolated SwiftUI simulator host",
+      "capture_method": "Unedited simctl PNG from native production views in a temporary host.",
+      "data_source": "Authorized iPhone journal backup from 2026-12-02, filtered to five records and their photos.",
+      "playback": false,
+      "physical_ble_connection": false,
+      "visual_review": {
+        "image_sha256": "a0e3d4107a1efc59c223432e3f7c915a24834d1add7dac96a00288a870f1a2d2",
+        "visible_features": [
+          "green_cup",
+          "20.6g",
+          "46.7g",
+          "8.5_rating",
+          "coffee",
+          "brewer"
+        ],
+        "method": "Full-frame visual inspection of native PNG.",
+        "website_review": {
+          "engine": "Chromium",
+          "viewports_px": [
+            390,
+            1280
+          ],
+          "visible_features_confirmed": true
+        }
+      }
+    },
+    {
+      "filename": "beanzen-coffee-261226-ios-en.png",
+      "scenario": "Tasty Coffee Kenya Nairobi.",
+      "sha256": "b13a64f4c6d7d7c87904109a83da9495175374a803c7a8354d9f790120f189c1",
+      "dimensions": [
+        1206,
+        2622
+      ],
+      "ui_mode": "coffee",
+      "language": "en",
+      "platform": "iPhone 17 Pro Simulator, iOS 26.4",
+      "capture_date": "2026-12-26",
+      "build": "26.12.26 working source, isolated SwiftUI simulator host",
+      "capture_method": "Unedited simctl PNG from native production views in a temporary host.",
+      "data_source": "Authorized iPhone journal backup from 2026-12-02, filtered to five records and their photos.",
+      "playback": false,
+      "physical_ble_connection": false,
+      "visual_review": {
+        "image_sha256": "b13a64f4c6d7d7c87904109a83da9495175374a803c7a8354d9f790120f189c1",
+        "visible_features": [
+          "package_photo",
+          "roaster",
+          "roast",
+          "coffee_name"
+        ],
+        "method": "Full-frame visual inspection of native PNG.",
+        "website_review": {
+          "engine": "Chromium",
+          "viewports_px": [
+            390,
+            1280
+          ],
+          "visible_features_confirmed": true
+        }
+      }
+    },
+    {
+      "filename": "beanzen-coffee-261226-ios-ru.png",
+      "scenario": "Tasty Coffee Kenya Nairobi.",
+      "sha256": "def011f0e89dc583d49cee5d450800bc6bab71a2c2799a88b673eabbe4e35fb7",
+      "dimensions": [
+        1206,
+        2622
+      ],
+      "ui_mode": "coffee",
+      "language": "ru",
+      "platform": "iPhone 17 Pro Simulator, iOS 26.4",
+      "capture_date": "2026-12-26",
+      "build": "26.12.26 working source, isolated SwiftUI simulator host",
+      "capture_method": "Unedited simctl PNG from native production views in a temporary host.",
+      "data_source": "Authorized iPhone journal backup from 2026-12-02, filtered to five records and their photos.",
+      "playback": false,
+      "physical_ble_connection": false,
+      "visual_review": {
+        "image_sha256": "def011f0e89dc583d49cee5d450800bc6bab71a2c2799a88b673eabbe4e35fb7",
+        "visible_features": [
+          "package_photo",
+          "roaster",
+          "roast",
+          "coffee_name"
+        ],
+        "method": "Full-frame visual inspection of native PNG.",
+        "website_review": {
+          "engine": "Chromium",
+          "viewports_px": [
+            390,
+            1280
+          ],
+          "visible_features_confirmed": true
+        }
+      }
+    },
+    {
+      "filename": "beanzen-machine-261226-ios-en.png",
+      "scenario": "Saved Costa Rica Reposado espresso. History detail scrolled to charts.",
+      "sha256": "6e94b3de90df7ebee7a11d2bd71c3a032b2d2f207f8c77bb5f4e5d842b64f428",
+      "dimensions": [
+        1206,
+        2622
+      ],
+      "ui_mode": "machine",
+      "language": "en",
+      "platform": "iPhone 17 Pro Simulator, iOS 26.4",
+      "capture_date": "2026-12-26",
+      "build": "26.12.26 working source, isolated SwiftUI simulator host",
+      "capture_method": "Unedited simctl PNG from native production views in a temporary host.",
+      "data_source": "Authorized iPhone journal backup from 2026-12-02, filtered to five records and their photos.",
+      "playback": false,
+      "physical_ble_connection": false,
+      "visual_review": {
+        "image_sha256": "6e94b3de90df7ebee7a11d2bd71c3a032b2d2f207f8c77bb5f4e5d842b64f428",
+        "visible_features": [
+          "weight",
+          "pressure",
+          "temperature",
+          "pump_flow",
+          "puck_flow",
+          "targets"
+        ],
+        "method": "Full-frame visual inspection of native PNG.",
+        "website_review": {
+          "engine": "Chromium",
+          "viewports_px": [
+            390,
+            1280
+          ],
+          "visible_features_confirmed": true
+        }
+      }
+    },
+    {
+      "filename": "beanzen-machine-261226-ios-ru.png",
+      "scenario": "Saved Costa Rica Reposado espresso. History detail scrolled to charts.",
+      "sha256": "8a5c9f3943a5be90aac0a0b9e288157dc9e3a9e4db6228a7d071c34808dc12ff",
+      "dimensions": [
+        1206,
+        2622
+      ],
+      "ui_mode": "machine",
+      "language": "ru",
+      "platform": "iPhone 17 Pro Simulator, iOS 26.4",
+      "capture_date": "2026-12-26",
+      "build": "26.12.26 working source, isolated SwiftUI simulator host",
+      "capture_method": "Unedited simctl PNG from native production views in a temporary host.",
+      "data_source": "Authorized iPhone journal backup from 2026-12-02, filtered to five records and their photos.",
+      "playback": false,
+      "physical_ble_connection": false,
+      "visual_review": {
+        "image_sha256": "8a5c9f3943a5be90aac0a0b9e288157dc9e3a9e4db6228a7d071c34808dc12ff",
+        "visible_features": [
+          "weight",
+          "pressure",
+          "temperature",
+          "pump_flow",
+          "puck_flow",
+          "targets"
+        ],
+        "method": "Full-frame visual inspection of native PNG.",
+        "website_review": {
+          "engine": "Chromium",
+          "viewports_px": [
+            390,
+            1280
+          ],
+          "visible_features_confirmed": true
+        }
+      }
+    },
+    {
+      "filename": "beanzen-scan-result-261226-ios-en.png",
+      "scenario": "Coffee from the public demo QR result.",
+      "sha256": "4a69452f7973be2a2a4f806428185546db78539e4d175a4df766922e33147aca",
+      "dimensions": [
+        1206,
+        2622
+      ],
+      "ui_mode": "scan-result",
+      "language": "en",
+      "platform": "iPhone 17 Pro Simulator, iOS 26.4",
+      "capture_date": "2026-12-26",
+      "build": "26.12.26 working source, isolated SwiftUI simulator host",
+      "capture_method": "Unedited simctl PNG from native production views in a temporary host.",
+      "data_source": "Public Beanzen inline profile passed through the scan coordinator using a local resolver. No camera capture.",
+      "playback": false,
+      "physical_ble_connection": false,
+      "visual_review": {
+        "image_sha256": "4a69452f7973be2a2a4f806428185546db78539e4d175a4df766922e33147aca",
+        "visible_features": [
+          "package_photo",
           "roaster",
           "coffee_name",
           "roast",
-          "coffee_code",
-          "source_url"
+          "add_all"
         ],
-        "website_review": {
-          "engine": "Chromium",
-          "viewports_px": [
-            320,
-            390,
-            768,
-            1440
-          ],
-          "languages": [
-            "en",
-            "ru"
-          ],
-          "native_dimensions_preserved": true,
-          "horizontal_overflow": false
-        }
-      }
-    },
-    {
-      "scenario": "Demo V60 opened from the public roaster QR result. The shared Back and Brew controls appear below the recipe charts and steps.",
-      "filename": "beanzen-recipe-details-261204-v3-ios-en.png",
-      "sha256": "3a33a5a4123c38f5ccdfbff903f763b6b7a6a07c75b2711c87ee305e817bc90f",
-      "dimensions": [
-        1290,
-        2796
-      ],
-      "platform": "iPhone 15 Pro Max Simulator, iOS 27.0",
-      "capture_date": "2026-12-04",
-      "build": "26120408 Debug",
-      "capture_method": "Unedited native XCTest PNG. The simulator supplies the public QR destination to the production scan coordinator and opens Demo V60 from the resolved result.",
-      "data_source": "https://beanzen.ru/roasters/examples/inline-profile/",
-      "visual_review": {
-        "image_sha256": "3a33a5a4123c38f5ccdfbff903f763b6b7a6a07c75b2711c87ee305e817bc90f",
-        "visible_features": [
-          "recipe_title",
-          "weight_target_chart",
-          "flow_target_chart",
-          "recipe_metrics",
-          "initial_recipe_steps",
-          "Back",
-          "Brew",
-          "solid_x_baseline",
-          "left_plot_edge",
-          "right_y_axis"
-        ],
-        "metrics": {
-          "duration": "3:00",
-          "dose_g": 15,
-          "target_weight_g": 250,
-          "temperature_c": 93,
-          "step_count": 5
-        },
-        "method": "Inspected the complete native PNG and measured the footer against the physical iPhone 15 Pro Max.",
-        "website_review": {
-          "engine": "Chromium",
-          "viewports_px": [
-            320,
-            390,
-            768,
-            1440
-          ],
-          "languages": [
-            "en",
-            "ru"
-          ],
-          "native_dimensions_preserved": true,
-          "horizontal_overflow": false
-        },
-        "footer": {
-          "height_pt": 52,
-          "bottom_gap_pt": 16,
-          "contains_back_button": true
-        }
-      },
-      "framework_sha256": "ddf428672c4897461a59e7037ceeb4c093e2e5ab75c59b0eaf830b1be0c2d4cb"
-    },
-    {
-      "scenario": "Share editor for the same Uganda espresso shown in the homepage gallery and share example.",
-      "filename": "beanzen-share-preview-261204-v3-ios-en.png",
-      "sha256": "dba635dd01c9c761bffecc7d671088dc8102df4406ab2cac98a4eaf8c6ce9c4c",
-      "dimensions": [
-        1290,
-        2796
-      ],
-      "platform": "iPhone 15 Pro Max Simulator, iOS 27.0",
-      "capture_date": "2026-12-04",
-      "build": "26120406 Debug candidate with the shared Brew and Share footer",
-      "capture_method": "Native XCTest PNG of the Share editor opened from the saved Uganda espresso, with the photo clear of the status area and all six section switches above the shared footer.",
-      "data_source": "Authorized December 2 iPhone journal backup. The brew measurements and original coffee cover match the approved homepage images.",
-      "visual_review": {
-        "image_sha256": "dba635dd01c9c761bffecc7d671088dc8102df4406ab2cac98a4eaf8c6ce9c4c",
-        "visible_features": [
-          "espresso_photo",
-          "brew_metrics",
-          "tasting_rating",
-          "six_section_switches",
-          "Share",
-          "unobstructed_status_bar"
-        ],
-        "metrics": {
-          "dose_g": 20.6,
-          "weight_g": 46.7,
-          "ratio": "1:2.3",
-          "time": "0:25",
-          "temperature_c": 93,
-          "rating": 8.5
-        },
-        "website_review": {
-          "engine": "Chromium",
-          "viewports_px": [
-            320,
-            390,
-            768,
-            1440
-          ],
-          "languages": [
-            "en",
-            "ru"
-          ],
-          "native_dimensions_preserved": true,
-          "horizontal_overflow": false
-        },
-        "status_bar_clearance_px": 21,
-        "footer": {
-          "height_pt": 52,
-          "bottom_gap_pt": 16,
-          "contains_back_button": true
-        },
-        "method": "Inspected the complete native PNG and measured the footer against the physical iPhone 15 Pro Max."
-      }
-    },
-    {
-      "filename": "beanzen-recipe-wait-261225-ios-en.png",
-      "scenario": "Recipe timer between pours, no Bluetooth scale",
-      "sha256": "81a7c2823d2e2f6422859bb78980f61dfdc47e200071e45f57647d600c1e90c9",
-      "dimensions": [
-        1206,
-        2622
-      ],
-      "ui_mode": "recipe-wait",
-      "platform": "iPhone 17 Pro Simulator, iOS 26.4",
-      "language": "en",
-      "capture_date": "2026-12-25",
-      "build": "26122514 Release",
-      "capture_method": "Original simulator PNG from the running app with NO BT SCALE enabled.",
-      "data_source": "Bundled James Hoffmann One-Cup V60 15g template. Production timer, weight and flow are plan values, not recorded measurements. See BeanZen/progress/2026-12-25-live-steps.md.",
-      "physical_ble_connection": false,
-      "visual_review": {
-        "image_sha256": "81a7c2823d2e2f6422859bb78980f61dfdc47e200071e45f57647d600c1e90c9",
-        "visible_features": [
-          "timer 0:18.3",
-          "50 g",
-          "15 g dose",
-          "WAIT 0:27",
-          "step 2 of 7 until 0:45",
-          "weight and flow charts",
-          "pause button"
-        ],
-        "method": "Full PNG inspected for labels, units, results and personal data.",
+        "method": "Full-frame visual inspection of native PNG.",
         "website_review": {
           "engine": "Chromium",
           "viewports_px": [
             390,
             1280
           ],
-          "visible_features_confirmed": true,
-          "presentation": "Entire screen"
+          "visible_features_confirmed": true
         }
       }
     },
     {
-      "filename": "beanzen-recipe-wait-261225-ios-ru.png",
-      "scenario": "Recipe timer between pours, no Bluetooth scale",
-      "sha256": "49a0046cc27028b3893d4b273909d87c15058bfe14e43b02e6137595eeed29d8",
+      "filename": "beanzen-scan-result-261226-ios-ru.png",
+      "scenario": "Coffee from the public demo QR result.",
+      "sha256": "cb797ed730cfecf19999aaff78c37ec7b7b88d1f40b4dff8cb6dce767c91c69b",
       "dimensions": [
         1206,
         2622
       ],
-      "ui_mode": "recipe-wait",
-      "platform": "iPhone 17 Pro Simulator, iOS 26.4",
+      "ui_mode": "scan-result",
       "language": "ru",
-      "capture_date": "2026-12-25",
-      "build": "26122514 Release",
-      "capture_method": "Original simulator PNG from the running app with NO BT SCALE enabled.",
-      "data_source": "Bundled James Hoffmann One-Cup V60 15g template. Production timer, weight and flow are plan values, not recorded measurements. See BeanZen/progress/2026-12-25-live-steps.md.",
+      "platform": "iPhone 17 Pro Simulator, iOS 26.4",
+      "capture_date": "2026-12-26",
+      "build": "26.12.26 working source, isolated SwiftUI simulator host",
+      "capture_method": "Unedited simctl PNG from native production views in a temporary host.",
+      "data_source": "Public Beanzen inline profile passed through the scan coordinator using a local resolver. No camera capture.",
+      "playback": false,
       "physical_ble_connection": false,
       "visual_review": {
-        "image_sha256": "49a0046cc27028b3893d4b273909d87c15058bfe14e43b02e6137595eeed29d8",
+        "image_sha256": "cb797ed730cfecf19999aaff78c37ec7b7b88d1f40b4dff8cb6dce767c91c69b",
         "visible_features": [
-          "timer 0:18.3",
-          "50 g",
-          "15 g dose",
-          "WAIT 0:27",
-          "step 2 of 7 until 0:45",
-          "weight and flow charts",
-          "pause button"
+          "package_photo",
+          "roaster",
+          "coffee_name",
+          "roast",
+          "add_all"
         ],
-        "method": "Full PNG inspected for labels, units, results and personal data.",
+        "method": "Full-frame visual inspection of native PNG.",
         "website_review": {
           "engine": "Chromium",
           "viewports_px": [
             390,
             1280
           ],
-          "visible_features_confirmed": true,
-          "presentation": "Entire screen"
+          "visible_features_confirmed": true
+        }
+      }
+    },
+    {
+      "filename": "beanzen-recipe-wait-261226-ios-en.png",
+      "scenario": "One-Cup V60, step 2 of 7.",
+      "sha256": "d109cbbfcb5826b93d0995aed08e59d4578b2b5d54c3e2637be7e1e71896860f",
+      "dimensions": [
+        1206,
+        2622
+      ],
+      "ui_mode": "recipe-wait",
+      "language": "en",
+      "platform": "iPhone 17 Pro Simulator, iOS 26.4",
+      "capture_date": "2026-12-26",
+      "build": "26.12.26 working source, isolated SwiftUI simulator host",
+      "capture_method": "Unedited simctl PNG from native production views in a temporary host.",
+      "data_source": "Built-in James Hoffmann One-Cup V60 15g template. Production BrewView in NO BT SCALE mode, clock set to 18.2 seconds. Values follow the recipe, without scale readings.",
+      "playback": false,
+      "physical_ble_connection": false,
+      "visual_review": {
+        "image_sha256": "d109cbbfcb5826b93d0995aed08e59d4578b2b5d54c3e2637be7e1e71896860f",
+        "visible_features": [
+          "wait_circle",
+          "0:27",
+          "step_2_of_7",
+          "0:45",
+          "50g",
+          "pause"
+        ],
+        "method": "Full-frame visual inspection of native PNG.",
+        "website_review": {
+          "engine": "Chromium",
+          "viewports_px": [
+            390,
+            1280
+          ],
+          "visible_features_confirmed": true
+        }
+      }
+    },
+    {
+      "filename": "beanzen-recipe-wait-261226-ios-ru.png",
+      "scenario": "One-Cup V60, step 2 of 7.",
+      "sha256": "8789b6c0a582604d21c84701c65ee3bb05aa97ddc8a0ac6460bd4f6a69e298ed",
+      "dimensions": [
+        1206,
+        2622
+      ],
+      "ui_mode": "recipe-wait",
+      "language": "ru",
+      "platform": "iPhone 17 Pro Simulator, iOS 26.4",
+      "capture_date": "2026-12-26",
+      "build": "26.12.26 working source, isolated SwiftUI simulator host",
+      "capture_method": "Unedited simctl PNG from native production views in a temporary host.",
+      "data_source": "Built-in James Hoffmann One-Cup V60 15g template. Production BrewView in NO BT SCALE mode, clock set to 18.2 seconds. Values follow the recipe, without scale readings.",
+      "playback": false,
+      "physical_ble_connection": false,
+      "visual_review": {
+        "image_sha256": "8789b6c0a582604d21c84701c65ee3bb05aa97ddc8a0ac6460bd4f6a69e298ed",
+        "visible_features": [
+          "wait_circle",
+          "0:27",
+          "step_2_of_7",
+          "0:45",
+          "50g",
+          "pause"
+        ],
+        "method": "Full-frame visual inspection of native PNG.",
+        "website_review": {
+          "engine": "Chromium",
+          "viewports_px": [
+            390,
+            1280
+          ],
+          "visible_features_confirmed": true
         }
       }
     },
@@ -695,5 +931,5 @@
       "reason": "Bookoo weight-only replay rendered in GaggiMate machine mode. The ordinary-scale flow chart is absent. Reject as the primary scale scenario even if renamed."
     }
   ],
-  "updated_at_utc": "2026-12-04T14:02:27.624038+00:00"
+  "updated_at_utc": "2026-12-26T14:49:38.713081+00:00"
 }

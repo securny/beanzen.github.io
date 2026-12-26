@@ -67,7 +67,7 @@ The workflow retains the `github-pages` build artifact for **1 day**. Retrying o
 - `_data/features.json`: bilingual detailed descriptions and implementation evidence.
 - `_data/scales.json`: model names, individual adapter capabilities and scoped hardware observations. Audit and sources: `docs/scale-audit.md` and `docs/scale-evidence.json`.
 - `_data/screens.json`: the single primary screenshot selection (`id: main`), dimensions, localized captions and alt text. The hero and main feature share this record.
-- `assets/screenshot/`: six unchanged native iOS captures from the actual authorized iPhone journal. `docs/screenshot-provenance.json` records source commit, version, measurement provenance, simulator/harness limits, exact-byte visual review and SHA-256 hashes. No Android or live Bluetooth capture is claimed.
+- `assets/screenshot/`: localized native iOS captures from journal records, recipes and the demo profile. `docs/screenshot-provenance.json` records source commit, version, measurement provenance, simulator/harness limits, exact-byte visual review and SHA-256 hashes. No Android or live Bluetooth capture is claimed.
 - `_sass/catalog.scss`: responsive catalog, guide and screenshot presentation.
 - `assets/share/` and `_data/share_images.json`: unchanged native brew-image JPEGs and translated alternatives; provenance in `docs/share-image-provenance.json`.
 - `_sass/share.scss` and `_includes/share-image.html`: the prominent brew-image section after the home hero.

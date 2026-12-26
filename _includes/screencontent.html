@@ -1,2 +1,2 @@
 {% assign screen = site.data.screens | where: 'id', 'main' | first %}
-<img class="iphoneScreen" src="{{ screen.path | relative_url }}" alt="{{ screen[language].alt | escape }}" width="{{ screen.width }}" height="{{ screen.height }}">
+<img class="iphoneScreen" src="{{ screen[language].path | default: screen.path | relative_url }}" alt="{{ screen[language].alt | escape }}" width="{{ screen.width }}" height="{{ screen.height }}">

@@ -33,7 +33,7 @@ class Document(HTMLParser):
         if tag == "h1":
             self.h1 += 1
         if tag == "nav":
-            if attrs.get("id") == "audience-nav" or attrs.get("class") in ("appResources", "footerLinks"):
+            if attrs.get("id") == "audience-nav" or attrs.get("class") in ("appResources", "footerLinks", "brewTools"):
                 self.nav = attrs.get("id") or attrs["class"]
                 self.nav_links[self.nav] = []
         if tag == "a" and self.nav and "href" in attrs:
@@ -89,6 +89,9 @@ def main():
     def check(condition, message):
         if not condition:
             errors.append(message)
+
+    def screen_path(screen, lang):
+        return screen[lang].get("path", screen["path"])
 
     for path in sorted(root.rglob("*.html")):
         text = path.read_text()
@@ -176,7 +179,9 @@ def main():
                   f"{relative}: missing direct support link")
             check((f"{base}/{prefix}translations/", None) in document.nav_links.get("footerLinks", []),
                   f"{relative}: missing localized translation link")
-            if route in ("", "features/", *tools):
+            if route == "":
+                check("brewTools" not in document.nav_links, f"{relative}: unexpected tool navigation on home")
+            if route in ("features/", *tools):
                 for tool in tools:
                     check(f"{base}/{prefix}{tool}" in document.links, f"{relative}: missing localized link to {tool}")
             if route in tools:
@@ -188,7 +193,7 @@ def main():
                 for key in examples:
                     screen = screens_by_id[key]
                     localized = screen[lang]
-                    src = f"{base}/" + localized.get("path", screen["path"])
+                    src = f"{base}/" + screen_path(screen, lang)
                     check(src in document.links and any(img.get("src") == src and img.get("alt") == localized["alt"]
                                                         for img in document.images),
                           f"{relative}: missing linked, localized screenshot {key}")
@@ -308,7 +313,7 @@ def main():
                       f"{relative}: expected linked Scan, Brew and Save & Share stages before the brew image")
                 image_paths = {img.get("src") for img in document.images if img.get("alt")}
                 for step in workflow_steps:
-                    check(f"{base}/{screens_by_id[step]['path']}" in image_paths,
+                    check(f"{base}/{screen_path(screens_by_id[step], lang)}" in image_paths,
                           f"{relative}: missing illustrated workflow step: {step}")
                 guidance = json.loads((source / f"_data/locales/{lang}.json").read_text())["recipe_guidance"]
                 check(guidance and guidance in text and "roaster-recipes-note" not in document.ids,
@@ -316,7 +321,7 @@ def main():
                 check(f"{base}/{prefix}guide/#recipes" in document.links,
                       f"{relative}: missing link to the recipe QR")
                 gallery = text.partition('id="app-screens"')[2].partition("</section>")[0]
-                expected_gallery = [f"{base}/{screen['path']}" for screen in screens if screen.get("home")]
+                expected_gallery = [f"{base}/{screen_path(screen, lang)}" for screen in screens if screen.get("home")]
                 check([img.get("src") for img in Document(gallery).images if img.get("alt")] == expected_gallery,
                       f"{relative}: gallery should show the selected native screens in order")
             if route == "features/":
@@ -443,17 +448,16 @@ def main():
     # Check the primary screenshot's documented mode and the image selected by the pages.
     main_screen = next((screen for screen in screens if screen["id"] == "main"), {})
     captures = {capture["filename"]: capture for capture in provenance["selected_screenshots"]}
-    primary_path = main_screen.get("path", "")
-    capture = captures.get(Path(primary_path).name, {})
-    check(bool(capture), "Primary screen lacks capture provenance")
-    check(capture.get("ui_mode") == "scale", "Primary screen must show ordinary scale mode")
-    required_visuals = {"weight_chart", "flow_chart", "brew_controls", "time", "weight", "flow", "dose", "ratio"}
-    review = capture.get("visual_review", {})
-    check(required_visuals <= set(review.get("visible_features", [])),
-          "Primary screen review must confirm both nonempty charts, metrics and scale controls")
-    check(review.get("weight_chart_has_data") is True and review.get("flow_chart_has_data") is True,
-          "Primary screen needs nonempty weight and flow charts")
     selected_paths = {"assets/screenshot/" + filename for filename in captures}
+    referenced = {img["src"][len(base) + 1:] for doc in documents.values() for img in doc.images
+                  if img.get("src", "").startswith(base + "/assets/screenshot/")}
+    check(referenced == selected_paths, f"Screenshot inventory differs from pages: {referenced ^ selected_paths}")
+    for doc in documents.values():
+        for img in doc.images:
+            src = img.get("src", "")
+            if src.startswith(base + "/assets/screenshot/"):
+                capture = captures.get(Path(src).name, {})
+                check(capture.get("language") == doc.lang, f"Wrong screenshot language for {doc.lang}: {src}")
     for path in (root / "assets/screenshot").glob("*"):
         if not path.is_file():
             continue
@@ -463,6 +467,16 @@ def main():
         prefix = locale["prefix"].strip("/")
         prefix = prefix + "/" if prefix else ""
         home = documents.get(prefix + "index.html")
+        primary_path = screen_path(main_screen, locale["code"])
+        capture = captures.get(Path(primary_path).name, {})
+        check(bool(capture), "Primary screen lacks capture provenance")
+        check(capture.get("ui_mode") == "scale", "Primary screen must show ordinary scale mode")
+        required_visuals = {"weight_chart", "flow_chart", "brew_controls", "time", "weight", "flow", "dose", "ratio"}
+        review = capture.get("visual_review", {})
+        check(required_visuals <= set(review.get("visible_features", [])),
+              "Primary screen review must confirm both nonempty charts, metrics and scale controls")
+        check(review.get("weight_chart_has_data") is True and review.get("flow_chart_has_data") is True,
+              "Primary screen needs nonempty weight and flow charts")
         expected_src = base + "/" + primary_path
         if home:
             hero_images = [img for img in home.images if "iphoneScreen" in img.get("class", "").split()]

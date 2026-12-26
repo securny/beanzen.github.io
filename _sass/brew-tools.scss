@@ -8,8 +8,6 @@
   line-height: 1.5;
   a { padding: 8px 0; color: $accent-color; text-decoration: underline; }
 }
-.appInfo .brewTools { margin-top: 16px; font-weight: 600; }
-.brewTools + .downloadButtonsContainer { margin-top: 0; }
 .page.markdown-body {
   .brewTools { margin-bottom: 22px; }
   .brewTools a[aria-current] { font-weight: 700; color: $feature-title-color; text-decoration: none; }
