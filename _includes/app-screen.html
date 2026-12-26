@@ -1,5 +1,6 @@
 {% assign screen = site.data.screens | where: 'id', include.id | first %}{% if screen %}
+{% assign screen_path = screen[language].path | default: screen.path %}
 <figure class="appScreenFigure">
-  <a href="{{ screen.path | relative_url }}" aria-label="{{ screen[language].alt | escape }}"><img src="{{ screen.path | relative_url }}" width="{{ screen.width }}" height="{{ screen.height }}" alt="{{ screen[language].alt | escape }}" loading="lazy" decoding="async"></a>
+  <a href="{{ screen_path | relative_url }}" aria-label="{{ screen[language].alt | escape }}"><img src="{{ screen_path | relative_url }}" width="{{ screen.width }}" height="{{ screen.height }}" alt="{{ screen[language].alt | escape }}" loading="lazy" decoding="async"></a>
   {% unless include.hide_caption %}<figcaption>{{ screen[language].caption }}</figcaption>{% endunless %}
 </figure>{% endif %}

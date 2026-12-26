@@ -1,0 +1,4 @@
+{% assign language = page.lang %}
+<div class="toolScreen{% if include.id != 'recipe-wait' %} toolScreenSection{% endif %}">
+  {% include app-screen.html id=include.id hide_caption=true %}
+</div>

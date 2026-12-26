@@ -44,7 +44,7 @@
       "ru": {
         "title": "Вес в реальном времени",
         "description": "Экран заваривания показывает вес в граммах.",
-        "how": "Включите весы, нажмите FIND и разрешите доступ к Bluetooth.",
+        "how": "Включите весы, нажмите НАЙТИ и разрешите доступ к Bluetooth.",
         "note": ""
       },
       "sources": [
@@ -81,13 +81,13 @@
         "title": "Dose and tare",
         "description": "You can save your coffee dose and zero the scale before you brew.",
         "how": "Tap DOSE to weigh the coffee. Tap the dose in the header to enter it manually.",
-        "note": "TARE works only on scales that support the command."
+        "note": "If your scale cannot tare from the app, use the tare button on the scale."
       },
       "ru": {
         "title": "Доза и тара",
         "description": "Перед завариванием можно обнулить весы и сохранить дозу кофе.",
-        "how": "Нажмите DOSE, чтобы взвесить кофе. Для ручного ввода нажмите дозу в шапке.",
-        "note": "Команда TARE работает только на весах с её поддержкой."
+        "how": "Нажмите ДОЗА, чтобы взвесить кофе. Для ручного ввода нажмите дозу в шапке.",
+        "note": "Если весы не поддерживают обнуление из приложения, нажмите кнопку тары на самих весах."
       },
       "sources": [
         "Sources/BeanZen/BrewSession.swift",
@@ -128,7 +128,7 @@
       "ru": {
         "title": "Старт, пауза и продолжение",
         "description": "Таймер показывает, сколько длится заваривание. Это время сохраняется в журнале.",
-        "how": "START запускает таймер. PAUSE ставит на паузу. GO ON продолжает. FINISH завершает заваривание.",
+        "how": "Нажмите «СТАРТ», чтобы запустить таймер. После нажатия «ПАУЗА» выберите «ДАЛЬШЕ», чтобы продолжить, или «ФИНИШ», чтобы завершить заваривание.",
         "note": "В режиме GaggiMate началом и концом шота управляет машина."
       },
       "sources": [
@@ -159,19 +159,43 @@
       "icon": "chart"
     },
     {
+      "id": "recipe-library",
+      "group": "brewing",
+      "en": {
+        "title": "Your recipe collection",
+        "description": "Start with one of 38 templates or write your own recipe. Set the dose, temperature and steps. Beanzen adjusts the pours when you change the dose before brewing.",
+        "how": "Open History → + → Recipe. Choose a template or type a name and tap Add new recipe.",
+        "note": "Scan a code again to compare a saved recipe with the author’s latest version. You can keep yours or update it."
+      },
+      "ru": {
+        "title": "Коллекция рецептов",
+        "description": "Возьмите один из 38 шаблонов или создайте свой рецепт. Укажите дозу, температуру и шаги. Если перед стартом изменить вес кофе, Beanzen пересчитает вливания.",
+        "how": "Откройте «История → + → Рецепт». Выберите шаблон или введите название и нажмите «Добавить новый рецепт».",
+        "note": "При повторном сканировании кода можно сравнить сохранённый рецепт с версией автора и решить, какую оставить."
+      },
+      "sources": [
+        "Sources/BeanZen/Recipe/RecipeCatalog.swift",
+        "Sources/BeanZen/Recipe/RecipeLinksViews.swift",
+        "Sources/BeanZen/Recipe/RecipeBrewPreparation.swift",
+        "Sources/BeanZen/Integration/RoasterScanView.swift"
+      ],
+      "icon": "book",
+      "tool": "recipes"
+    },
+    {
       "id": "guided-brewing",
       "group": "brewing",
       "en": {
         "title": "Brew by recipe",
-        "description": "Follow the recipe’s timing and pour amounts with or without Bluetooth scales. Connect a scale to see your readings alongside the recipe targets on the charts.",
+        "description": "The circle shows how much to pour and how long to wait. With a Bluetooth scale, the prompt follows the weight reading. With a kitchen scale, follow the timer and targets.",
         "how": "Open a recipe and tap Brew. To brew without a connected scale, turn on NO BT SCALE. Tap START when you’re ready.",
         "note": "In NO BT SCALE mode, the weight and flow on screen come from the recipe. When you’re done, tap PAUSE, then FINISH."
       },
       "ru": {
         "title": "Заваривание по рецепту",
-        "description": "Beanzen подсказывает, когда и сколько воды влить, даже без Bluetooth-весов. Если подключить весы, на графиках появятся ваши замеры рядом с целями рецепта.",
-        "how": "Откройте рецепт и нажмите Brew. Для заваривания без подключённых весов включите NO BT SCALE. Когда будете готовы, нажмите START.",
-        "note": "В режиме NO BT SCALE вес и поток на экране берутся из рецепта. Чтобы завершить заваривание, нажмите PAUSE, затем FINISH."
+        "description": "В круге на графике видно, сколько воды долить и сколько ждать до следующего шага. С Bluetooth-весами подсказка учитывает показания весов. С обычными весами ориентируйтесь на таймер и план.",
+        "how": "Откройте рецепт и нажмите «Заварить». Если весы не подключены, включите «БЕЗ BLUETOOTH». Нажмите «СТАРТ».",
+        "note": "Без Bluetooth показания веса и потока берутся из рецепта. Чтобы завершить заваривание, нажмите «ПАУЗА», затем «ФИНИШ»."
       },
       "sources": [
         "Sources/BeanZen/ContentView.swift",
@@ -179,7 +203,8 @@
         "Sources/BeanZen/Recipe/RecipeGuideRun.swift"
       ],
       "icon": "book",
-      "screen": "recipe-guidance"
+      "screen": "recipe-guidance",
+      "tool": "recipes"
     },
     {
       "id": "one-hand-controls",
@@ -212,8 +237,8 @@
       },
       "ru": {
         "title": "Автозапуск",
-        "description": "AUTO START запускает таймер с началом пролива.",
-        "how": "Включите AUTO START. Следуйте подсказке на экране.",
+        "description": "АВТОСТАРТ запускает таймер с началом пролива.",
+        "how": "Включите АВТОСТАРТ. Следуйте подсказке на экране.",
         "note": "Подготовка зависит от весов. Автоматический режим самих весов может работать иначе."
       },
       "sources": [
@@ -235,7 +260,7 @@
         "title": "Автостоп при снятии чашки",
         "description": "Когда вы снимаете чашку, Beanzen ставит таймер на паузу. Графики заканчиваются в момент снятия.",
         "how": "Снимите чашку после заваривания.",
-        "note": "Для автостопа нужны показание не менее 20 г и отрицательный вес в течение пяти секунд. В режиме HOLD автостоп отключён. Машину он не останавливает."
+        "note": "Для автостопа нужны показание не менее 20 г и отрицательный вес в течение пяти секунд. В режиме ФИКС автостоп отключён. Машину он не останавливает."
       },
       "sources": [
         "Sources/BeanZen/Helpers/RemovalWatch.swift",
@@ -253,10 +278,10 @@
         "note": "HOLD is unavailable after cup removal and in GaggiMate mode. It does not freeze the scale’s display."
       },
       "ru": {
-        "title": "HOLD / LIVE",
-        "description": "Если нужно переставить чашку или добавить крышку, кнопка HOLD зафиксирует вес. Beanzen использует его в пропорции, на графиках и в записи.",
-        "how": "Нажмите HOLD во время заваривания. Нажмите LIVE, чтобы вернуть текущие показания.",
-        "note": "HOLD недоступен после снятия чашки и в режиме GaggiMate. Дисплей весов он не фиксирует."
+        "title": "ФИКС / СНЯТЬ",
+        "description": "Если нужно переставить чашку или добавить крышку, кнопка ФИКС зафиксирует вес. Beanzen использует его в пропорции, на графиках и в записи.",
+        "how": "Нажмите ФИКС во время заваривания. Нажмите СНЯТЬ, чтобы вернуть текущие показания.",
+        "note": "После снятия чашки и в режиме GaggiMate кнопка «ФИКС» недоступна. На дисплее весов показания продолжают меняться."
       },
       "sources": [
         "Sources/BeanZen/BrewSession.swift"
@@ -312,18 +337,19 @@
         "title": "Repeat a saved brew",
         "description": "When you repeat a brew, its recorded weight and flow become the targets for the next one.",
         "how": "Open a brew in History and tap Repeat Brew. To follow a recipe again, open that recipe and tap Brew.",
-        "note": ""
+        "note": "Choose Save as Recipe to turn your measurements into a separate recipe. You can edit each pour’s timing and weight."
       },
       "ru": {
         "title": "Повтор заваривания",
         "description": "Если хочется повторить заваривание, Beanzen возьмёт записанные вес и поток за ориентир для следующего.",
-        "how": "Откройте запись в истории и нажмите Repeat Brew. Чтобы снова пройти рецепт, откройте его и нажмите Brew.",
-        "note": ""
+        "how": "В истории откройте запись и нажмите «Повторить заваривание». Чтобы снова пройти рецепт, откройте его и нажмите «Заварить».",
+        "note": "Нажмите «Сохранить как рецепт», чтобы превратить замеры в отдельный рецепт. В нём можно изменить время и вес каждого вливания."
       },
       "sources": [
         "Sources/BeanZen/ContentView.swift",
         "Sources/BeanZen/History/HistoryView.swift",
-        "Sources/BeanZen/Recipe/RecipeGuidePlan.swift"
+        "Sources/BeanZen/Recipe/RecipeGuidePlan.swift",
+        "Sources/BeanZen/History/HistoryDetailPage.swift"
       ],
       "icon": "timer-start"
     },
@@ -333,20 +359,21 @@
       "en": {
         "title": "Create a brew image",
         "description": "A brew photo can include details about the coffee, equipment and water, along with your tasting score and brew parameters.",
-        "how": "Open a brew with a photo and tap Share image. Pick the sections to include, then tap Share to save or send the image.",
+        "how": "Open a brew with a photo and tap Share image. Select sections and tap Share. On Android, choose Save to gallery to keep the image on your phone.",
         "note": "Add a cover photo to the brew before creating the image."
       },
       "ru": {
         "title": "Создание картинки заваривания",
         "description": "К фото из записи можно добавить сведения о кофе, оборудовании и воде, оценку вкуса и параметры заваривания.",
-        "how": "В записи с фотографией нажмите Share image. Отметьте нужные разделы и нажмите Share, чтобы сохранить или отправить картинку.",
+        "how": "В записи с фотографией нажмите «Поделиться изображением». Отметьте разделы и нажмите «Поделиться». На Android в меню есть пункт «Сохранить в галерею».",
         "note": "Для создания картинки сначала добавьте фотографию к завариванию."
       },
       "sources": [
         "Sources/BeanZen/Share/ShareCardView.swift",
         "Sources/BeanZen/Share/ShareCardContent.swift",
         "Sources/BeanZen/Share/ShareRender.swift",
-        "Sources/BeanZen/Share/ShareCardPainter.swift"
+        "Sources/BeanZen/Share/ShareCardPainter.swift",
+        "Sources/BeanZen/Skip/SaveToGalleryActivity.kt"
       ],
       "icon": "photo"
     },
@@ -419,18 +446,19 @@
       "en": {
         "title": "Scan coffee and recipes",
         "description": "If your roaster publishes data for Beanzen, scan the QR code to open coffee details or a recipe catalog. Beanzen can also read the bag label on your phone and suggest details for the coffee card.",
-        "how": "Tap the QR icon on the brewing screen. Point the camera at the QR code or the label. Review the result before using it.",
+        "how": "Tap the QR icon. Point the camera at the code or label. Tap Library for a code in a photo or Link to open a copied address.",
         "note": "A recipe catalog can open on its own when the roaster provides recipes for several coffees."
       },
       "ru": {
         "title": "Сканирование кофе и рецептов",
         "description": "Если обжарщик опубликовал данные для Beanzen, по QR-коду можно открыть карточку кофе или каталог рецептов. Beanzen также читает этикетку прямо на телефоне и предлагает данные для карточки.",
-        "how": "Нажмите значок QR на экране заваривания. Наведите камеру на код или этикетку и проверьте результат.",
+        "how": "Нажмите значок QR. Наведите камеру на код или этикетку. Чтобы открыть код с фото, нажмите «Медиатека». Для скопированного адреса нажмите «Ссылка».",
         "note": "Каталог может открываться отдельно, когда обжарщик публикует рецепты для нескольких сортов кофе."
       },
       "sources": [
         "Sources/BeanZen/Integration/RoasterScanCoordinator.swift",
-        "Sources/BeanZen/Integration/CoffeeLabelRecognition.swift"
+        "Sources/BeanZen/Integration/CoffeeLabelRecognition.swift",
+        "Sources/BeanZen/Integration/RoasterScanView.swift"
       ],
       "icon": "tag"
     },
@@ -459,22 +487,25 @@
       "id": "grinders",
       "group": "coffee-gear",
       "en": {
-        "title": "Grinders, burrs and grind settings",
-        "description": "The journal has room for your grinder, burrs and grind setting.",
-        "how": "Add a grinder in Gear. Select it when editing a brew.",
-        "note": "Grind settings from different grinders are not directly comparable."
+        "title": "Grind settings for your grinder",
+        "description": "When a recipe specifies a grind for another model, Beanzen suggests the closest setting for each of your burr sets.",
+        "how": "Add your grinder in History → + → Grinder. Open Grind calculation in the recipe. To enter a setting yourself, open Grind Size Converter on your grinder card.",
+        "note": "Settings are approximate. Save the setting that worked with your grinder and burrs in the brew record."
       },
       "ru": {
-        "title": "Кофемолки, жернова и помол",
-        "description": "В журнале можно указать кофемолку, жернова и настройку помола.",
-        "how": "Добавьте кофемолку в разделе «Оборудование». Выберите её в записи заваривания.",
-        "note": "Значения помола у разных кофемолок нельзя сравнивать напрямую."
+        "title": "Расчёт помола для вашей кофемолки",
+        "description": "Если в рецепте указан помол для другой модели, Beanzen подберёт ближайшее деление для каждого комплекта ваших жерновов.",
+        "how": "Добавьте кофемолку через «История → + → Кофемолка». В рецепте откройте «Расчёт помола». Для ручного ввода откройте «Конвертер помола» в карточке кофемолки.",
+        "note": "Расчёт приблизительный. Сохраните удачное деление вместе с кофемолкой и жерновами в записи о заваривании."
       },
       "sources": [
         "Sources/BeanZen/History/GrinderCardView.swift",
-        "Sources/BeanZen/History/GrinderPartSQL.swift"
+        "Sources/BeanZen/History/GrinderPartSQL.swift",
+        "Sources/BeanZen/History/GrindConverterSection.swift",
+        "Sources/BeanZen/Recipe/RecipeGrind.swift"
       ],
-      "icon": "grinder"
+      "icon": "grinder",
+      "tool": "grind-calculator"
     },
     {
       "id": "brewers",
@@ -516,7 +547,8 @@
         "Sources/BeanZen/History/WaterCardView.swift",
         "Sources/BeanZen/History/WaterCalc.swift"
       ],
-      "icon": "water"
+      "icon": "water",
+      "tool": "water-calculator"
     },
     {
       "id": "extraction",

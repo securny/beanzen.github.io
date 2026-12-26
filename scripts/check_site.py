@@ -10,7 +10,7 @@ from collections import Counter
 from html import unescape
 from html.parser import HTMLParser
 from pathlib import Path
-from urllib.parse import unquote, urljoin, urlsplit
+from urllib.parse import quote, unquote, urljoin, urlsplit
 
 
 class Document(HTMLParser):
@@ -110,7 +110,8 @@ def main():
         check("mc.yandex.ru/" not in text, f"{relative}: Metrica must load through consent only")
 
     comparison = "compare/beanconqueror/"
-    required = ("", "features/", "scales/", "guide/", "support/", "recipe-builder/", comparison, "translations/", "privacy/", "delete-data/", "terms/", "cafes/", "roasters/", "roasters/profile-builder/", "roasters/developers/", "developers/")
+    tools = ("recipes/", "water-calculator/", "grind-calculator/")
+    required = (*tools, "", "features/", "scales/", "guide/", "support/", "recipe-builder/", comparison, "translations/", "privacy/", "delete-data/", "terms/", "cafes/", "roasters/", "roasters/profile-builder/", "roasters/developers/", "developers/")
     translation_asset = "assets/translations/catalog.json"
     translation_path = root / translation_asset
     check(translation_path.is_file(), "Missing application translation snapshot")
@@ -155,7 +156,7 @@ def main():
             audience_routes = ("", "cafes/", "roasters/", "developers/")
             active_audience = route if route in audience_routes else None
             app_resources = ("features/", "scales/", "guide/", "support/")
-            if route in app_resources or route in ("translations/", "recipe-builder/", comparison):
+            if route in app_resources or route in ("translations/", "recipe-builder/", comparison, *tools):
                 active_audience = ""
             elif route.startswith("roasters/"):
                 active_audience = "roasters/"
@@ -168,13 +169,30 @@ def main():
             expected_resources = [
                 (f"{base}/{prefix}{target}", "page" if route == target else None)
                 for target in app_resources
-            ] if route in ("", "recipe-builder/", comparison) or route in app_resources else None
+            ] if route in ("", "recipe-builder/", comparison, *tools) or route in app_resources else None
             check(document.nav_links.get("appResources") == expected_resources,
                   f"{relative}: incorrect app resources navigation")
             check((f"{base}/{prefix}support/", None) in document.nav_links.get("footerLinks", []),
                   f"{relative}: missing direct support link")
             check((f"{base}/{prefix}translations/", None) in document.nav_links.get("footerLinks", []),
                   f"{relative}: missing localized translation link")
+            if route in ("", "features/", *tools):
+                for tool in tools:
+                    check(f"{base}/{prefix}{tool}" in document.links, f"{relative}: missing localized link to {tool}")
+            if route in tools:
+                main_content = text.partition('<main ')[2].partition('</main>')[0]
+                check(not re.search(r"<(?:input|select|button|form|output|script)\b", main_content, re.I),
+                      f"{relative}: keep app feature descriptions readable without interactive controls")
+            if route in ("recipes/", "grind-calculator/"):
+                examples = ("recipe-wait",) if route == "recipes/" else ("recipe-grind", "grind-converter")
+                for key in examples:
+                    screen = screens_by_id[key]
+                    localized = screen[lang]
+                    src = f"{base}/" + localized.get("path", screen["path"])
+                    check(src in document.links and any(img.get("src") == src and img.get("alt") == localized["alt"]
+                                                        for img in document.images),
+                          f"{relative}: missing linked, localized screenshot {key}")
+                check(f"{base}/{prefix}guide/#recipes" in document.links, f"{relative}: missing sample recipes")
             if route == "translations/":
                 check({"translation-copy", "translation-language", "translation-screen", "translation-search",
                        "translation-results", "translation-draft-title", "translation-proposal"} <= document.ids,
@@ -185,11 +203,11 @@ def main():
             if route in ("developers/", "roasters/", "roasters/developers/"):
                 schema_suffix = ".ru" if lang == "ru" else ""
                 check(not re.search(r"\b0\.[56]\b", unescape(re.sub(r"<[^>]+>", "", text))),
-                      f"{relative}: instructions must use only schema 0.7")
+                      f"{relative}: instructions must use the current schema")
             if route == "developers/":
                 check({"format", "converter", "sources", "profile-converter-form", "profile-converter-copy"}
                       <= document.ids, f"{relative}: missing developer guide or profile converter")
-                for target in (f"assets/roasters/developer/brew-profile-0.7{schema_suffix}.schema.json",
+                for target in (f"assets/roasters/developer/brew-profile-0.8{schema_suffix}.schema.json",
                                "assets/developers/examples/beanzen.json",
                                "assets/developers/examples/filter.json",
                                "assets/developers/examples/brew-history.json",
@@ -226,13 +244,13 @@ def main():
                       f"{relative}: missing developer guide or checker elements")
                 check(f'data-example="{base}/assets/roasters/developer/coffee-with-recipes.json"' in text,
                       f"{relative}: the browser checker must load the version 0.7 JSON example")
-                schema_name = f"brew-profile-0.7{schema_suffix}.schema.json"
+                schema_name = f"brew-profile-0.8{schema_suffix}.schema.json"
                 quickstart = f"quickstart{schema_suffix}.md"
                 instructions = (root / "assets/roasters/developer" / quickstart).read_text()
-                check(schema_name in instructions and '"schemaVersion": "0.7"' in instructions
+                check(schema_name in instructions and '"schemaVersion": "0.8"' in instructions
                       and not re.search(r"\b0\.[56]\b", instructions),
-                      f"{quickstart}: use the localized 0.7 schema")
-                for target in (schema_name, "coffee-with-recipes.json", "recipes-only.json",
+                      f"{quickstart}: use the localized 0.8 schema")
+                for target in (schema_name, "mixed-profile-0.8.json", "coffee-with-recipes.json", "recipes-only.json",
                                "recipe-with-preparation.json", quickstart):
                     check(f"{base}/assets/roasters/developer/{target}" in document.links,
                           f"{relative}: missing developer download {target}")
@@ -311,6 +329,9 @@ def main():
                       f"{relative}: missing localized recipe builder link")
                 check({"scan", "recipe", "share-image"} <= document.ids,
                       f"{relative}: missing scanning, recipe or image creation guide")
+                expected_link = "beanzen://open?url=" + quote(site_url + "/" + prefix + route, safe="")
+                check([url for url in document.links if url.startswith("beanzen:")] == [expected_link],
+                      f"{relative}: the app link must open this guide in its own language")
                 check("recipes" in document.ids and any(
                     img.get("src") == f"{base}/assets/roasters/guide-{lang}.png" and img.get("alt")
                     for img in document.images), f"{relative}: missing localized recipe QR")
@@ -384,7 +405,7 @@ def main():
                                 (root / relative).read_text(), re.S)
             check(len(blocks) == 1 and json.loads(blocks[0]) == demo,
                   f"{relative}: expected one brew-profile 0.5 block with the demo data")
-    for version in ("0.5", "0.6", "0.7"):
+    for version in ("0.5", "0.6", "0.7", "0.8"):
         schema = developer / f"brew-profile-{version}.schema.json"
         validator = root / f"assets/js/brew-profile-{version}.validator.mjs"
         check(schema.is_file() and validator.is_file(), f"Missing browser schema or validator for {version}")

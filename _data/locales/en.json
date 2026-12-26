@@ -29,9 +29,9 @@
   "effective": "Effective date:",
   "on_this_page": "On this page",
   "platforms": "For iOS & Android",
-  "tagline": "A shortcut to a great cup of coffee",
+  "tagline": "Brew coffee one pour at a time",
   "description": "See when and how much to pour, even without Bluetooth scales. Use the measurements in your journal to repeat a brew.",
-  "recipe_guidance": "Set your phone beside your scale and start a recipe. Beanzen tells you when to pour, how much water to add and when to pause. A kitchen scale works too.",
+  "recipe_guidance": "Beanzen shows how much to pour and counts down to the next step. Listen for the signal to pick up the kettle again. A kitchen scale works too.",
   "recipe_example": "Try the V60, French press and drip bag recipes",
   "get_support": "Get support",
   "explore": "See how it works",
@@ -60,6 +60,24 @@
       "title": "Bluetooth scales",
       "description": "Connect a compatible scale. Functions depend on its model and firmware.",
       "anchor": "scale-timer-buttons"
+    },
+    {
+      "icon": "book",
+      "title": "Recipes",
+      "description": "Pick from 38 templates, open a recipe from a QR code or write your own.",
+      "anchor": "recipe-library"
+    },
+    {
+      "icon": "grinder",
+      "title": "Grind calculator",
+      "description": "See which setting to try on your grinder right in the recipe.",
+      "anchor": "grinders"
+    },
+    {
+      "icon": "water",
+      "title": "Water calculator",
+      "description": "Enter the minerals on the label to check water hardness and alkalinity.",
+      "anchor": "water"
     },
     {
       "icon": "photo",
@@ -98,7 +116,7 @@
   "compatibility_intro": "Find your scale to see which features it supports and whether it has been tested.",
   "compatibility_link": "View scale models",
   "guide_title": "Your first brew",
-  "guide_intro": "You can follow a roaster’s recipe with a drip bag, too. Enter the coffee weight printed on the packet and Beanzen will tell you when and how much to pour. Brew with a kitchen scale or a Bluetooth scale and save the result in your journal.",
+  "guide_intro": "Try a drip bag. For 12 g of coffee you’ll need 180 g of water. Open the recipe in Beanzen and follow the prompts.",
   "guide_link": "Read the guide",
   "screens_title": "App screens",
   "screens_intro": "",
@@ -148,12 +166,12 @@
         "description": "If your roaster has shared a Beanzen recipe, scan the QR code on the bag and enter your dose. No recipe? Scan the label to fill in the coffee details."
       },
       "recipe-guidance": {
-        "title": "Follow each pour",
-        "description": "Beanzen scales each pour to your dose. With a Bluetooth scale, you can see how much is left to pour and track your progress on the charts."
+        "title": "Watch the circle",
+        "description": "With a Bluetooth scale, Beanzen counts down the grams left to pour. As you reach the target, the circle switches to the time left until the next step."
       },
       "brew": {
         "title": "Remember what worked",
-        "description": "Save your grind setting and tasting notes in your journal to decide what to change next time."
+        "description": "Rate the cup and note your grind. If you like the result, turn the scale readings into a recipe."
       }
     }
   }

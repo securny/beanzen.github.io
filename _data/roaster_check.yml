@@ -46,16 +46,16 @@ en:
   inlineType: "Use one script with id beanzen-brew-profile and type application/json. Place the JSON inside the script."
   json: "The profile is not valid JSON. Check braces, quotes and trailing commas."
   document: The profile must be a JSON object.
-  version: 'Set schemaVersion to the string "0.7".'
+  version: Use a supported schema version up to 0.8.
   brews: Remove brews from the QR profile.
   gear: "Remove gear from the top level. Add brewer or grinder inside the recipe if needed."
-  coffeeScope: "Send one coffee for a product page. For a recipes-only catalog, leave coffee out."
-  bagScope: Send at most one known bag for the coffee.
+  archivePhoto: Use a public HTTPS URL for a QR photo.
+  bagScope: Include at most one bag per coffee.
   content: Include a coffee or at least one recipe.
-  duplicateID: Each recipe must have its own UUIDv7.
-  refs: "coffee[0].recipeIds must match the IDs of the recipes in this document, with no duplicates."
+  duplicateID: Use distinct UUIDv7 IDs within each list.
+  refs: Each recipeIds or coffeeIds entry must point to an existing item. Remove duplicate references.
   range: "The lower value must come first in a range."
-  preparation: "Before the timer starts, use only action and an optional comment. Steps without time after that require version 0.7."
+  preparation: "Before the timer starts, use only action and an optional comment. Steps without time after that require version 0.7 or later."
   schema: "The value fails JSON Schema."
   schemaRules:
     required: Required field is missing.
@@ -124,14 +124,14 @@ ru:
   inlineType: "Используйте один script с id beanzen-brew-profile и type application/json. Поместите JSON внутрь тега."
   json: "Ошибка синтаксиса JSON. Проверьте скобки, кавычки и запятые."
   document: Профиль должен быть объектом JSON.
-  version: 'В поле schemaVersion укажите строку "0.7".'
+  version: Укажите поддерживаемую версию схемы до 0.8 включительно.
   brews: Уберите поле brews из QR-профиля.
   gear: "Уберите gear из верхнего уровня. При необходимости добавьте brewer или grinder внутрь рецепта."
-  coffeeScope: "Отправьте один кофе на странице товара. Для каталога рецептов опустите coffee."
-  bagScope: Укажите не больше одной известной пачки.
+  archivePhoto: Для фото в QR укажите публичный адрес HTTPS.
+  bagScope: Укажите не более одной пачки для каждой позиции кофе.
   content: Добавьте кофе или хотя бы один рецепт.
-  duplicateID: У каждого рецепта должен быть свой UUIDv7.
-  refs: "Набор coffee[0].recipeIds должен совпадать с ID рецептов в документе. Уберите повторы."
+  duplicateID: Укажите уникальные UUIDv7 в каждом списке.
+  refs: Проверьте, что ссылки в recipeIds и coffeeIds ведут на объекты этого документа и не повторяются.
   range: "Меньшее значение диапазона должно стоять первым."
   preparation: "Для подготовки укажите только action и при желании comment. Шаги без time после запуска таймера доступны с версии 0.7."
   schema: "Значение не соответствует JSON Schema."

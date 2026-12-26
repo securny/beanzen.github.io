@@ -133,5 +133,47 @@
       "caption": "Кофе по QR-коду",
       "alt": "Карточка кофе, открытая по тестовому QR-коду. Видны пачка, обжарщик, название и обжарка."
     }
+  },
+  {
+    "id": "recipe-wait",
+    "path": "assets/screenshot/beanzen-recipe-wait-261225-ios-en.png",
+    "home": false,
+    "width": 1206,
+    "height": 2622,
+    "en": {
+      "alt": "One-Cup V60 with a kitchen scale. Step 2 of 7 ends at 0:45. The timer shows 27 seconds to wait."
+    },
+    "ru": {
+      "path": "assets/screenshot/beanzen-recipe-wait-261225-ios-ru.png",
+      "alt": "One-Cup V60 без Bluetooth-весов. Шаг 2 из 7 до 0:45. В круге осталось 27 секунд ожидания."
+    }
+  },
+  {
+    "id": "recipe-grind",
+    "path": "assets/screenshot/beanzen-recipe-grind-261226-ios-en.png",
+    "home": false,
+    "width": 1206,
+    "height": 2622,
+    "en": {
+      "alt": "Demo V60 specifies 569 µm. Beanzen suggests 21 clicks on a Comandante C40 MK4 or 1.3.3 on a Timemore C5 ESP."
+    },
+    "ru": {
+      "path": "assets/screenshot/beanzen-recipe-grind-261226-ios-ru.png",
+      "alt": "Для 569 мкм из Demo V60 Beanzen предлагает 21 щелчок на Comandante C40 MK4 или деление 1.3.3 на Timemore C5 ESP."
+    }
+  },
+  {
+    "id": "grind-converter",
+    "path": "assets/screenshot/beanzen-grind-converter-261226-ios-en.png",
+    "home": false,
+    "width": 1206,
+    "height": 2622,
+    "en": {
+      "alt": "The converter matches 20 clicks on a Comandante C40 MK4 to 1.3.0 on a Timemore C5 ESP."
+    },
+    "ru": {
+      "path": "assets/screenshot/beanzen-grind-converter-261226-ios-ru.png",
+      "alt": "Конвертер помола. Для 20 щелчков Comandante C40 MK4 ближайшее деление Timemore C5 ESP — 1.3.0."
+    }
   }
 ]

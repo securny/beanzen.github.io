@@ -13,11 +13,15 @@ permalink: /guide/
 
 Tap the QR icon on the brewing screen. A QR code can open a coffee card, recipes or both if the roaster has published them for Beanzen. You can also scan the label directly. Try that if the bag has no QR code or the linked page has no Beanzen profile. Check the suggested coffee details before saving.
 
-### Scan to brew {#recipes}
+Tap **Library** to select a photo of the code. If there are several codes, tap the one you want. Tap **Link** to open a copied address. Beanzen only reads the clipboard when you tap this button. You can switch between available rear cameras in the scanner.
 
-Open this page on a second screen. In Beanzen, tap the QR icon and point your camera at the code.
+You can also [choose from 38 templates or create your own recipe]({{ '/recipes/#library' | relative_url }}).
 
-{% include guide-recipes.html alt="QR code for this page with V60, French press and drip bag recipes" %}
+### Open a recipe in Beanzen {#recipes}
+
+On a phone with the app installed, tap “Open in Beanzen”. On a second screen, use the QR code below. Tap the QR icon in Beanzen and point the camera at the code.
+
+{% include guide-recipes.html open_label="Open in Beanzen" alt="QR code for this page with V60, French press and drip bag recipes" %}
 
 Choose **Demo V60**, **Demo French press** or **Demo Drip Bag** and tap **Brew**. Enter your coffee dose. Beanzen adjusts the water amounts and tells you when to pour. You can [use a regular kitchen scale](#without-bluetooth-scales).
 
@@ -44,11 +48,11 @@ If the scale is not found, restart it and check permissions in your phone settin
 
 ## 3. Set up your brew {#prepare}
 
-Place your brewing vessel on the scale. Tap **TARE**, or use the scale’s tare button if the app command is unavailable.
+Place your brewing vessel on the scale and press the tare button on the scale.
 
 To enter the coffee weight by hand, tap the dose at the top of the screen. To weigh it, tap **DOSE**. Beanzen uses the dose to calculate the brew ratio.
 
-Select your coffee, grinder, brewer and water. You can add these details later in History.
+Select your coffee, grinder, brewer and water. [Match your grind setting]({{ '/grind-calculator/' | relative_url }}) and [check your water composition]({{ '/water-calculator/' | relative_url }}). You can add these details later in History.
 
 For espresso, weigh the cup and beverage. For filter coffee, the measured weight depends on where you place the brewer.
 
@@ -70,12 +74,16 @@ HOLD is unavailable after cup removal and in GaggiMate mode. Auto-stop is disabl
 
 ### Follow a recipe {#recipe}
 
-Open a recipe from a scan or from History and tap **Brew**. With your Bluetooth scale connected, tap **START**. Follow the current action, its timer and the amount left to pour. The charts show the recipe targets alongside your measurements. When you’re done, tap **PAUSE**, then **FINISH**.
+Open a recipe, tap **Brew** and enter your dose. Complete any preparation steps before starting the timer. Connect your Bluetooth scale and tap **START**.
+
+While you pour, the circle on the chart shows the grams remaining. As you approach the target, the countdown to the next step appears. Two short tones give you advance notice. A longer tone marks the change. [How to read the prompts]({{ '/recipes/#guidance' | relative_url }})
+
+Pause to see the whole plan. Tap a step between the charts to check its details. When you’re done, tap **PAUSE**, then **FINISH**.
 
 ### Brew without Bluetooth scales {#without-bluetooth-scales}
 
 1. Open a recipe and tap **Brew**.
-2. With Bluetooth scales disconnected, turn on **NO BT SCALE** and tap **START**.
+2. With Bluetooth scales disconnected, turn on **NO BT SCALE**. You can also do this before selecting a recipe. Tap **START**.
 3. Follow the timer and pour prompts. When you’re done, tap **PAUSE**, then **FINISH**.
 
 The weight and flow on screen come from the recipe. If you’re using a regular kitchen scale, check its reading against the recipe target. The journal entry keeps a link to the recipe.
@@ -86,7 +94,7 @@ Tap the list control or swipe from the brewing screen to History. Open a brew to
 
 History has **Brews**, **Coffee**, **Recipes** and **Gear** tabs. The heading shows how many records are in the open tab. If you search, it shows the number of matches. A brew, coffee, equipment or water record can hold up to 10 photos.
 
-To brew again using the same measurements as targets, open the previous brew and tap **Repeat Brew**.
+To brew again using the same measurements as targets, open the previous brew and tap **Repeat Brew**. Tap [**Save as Recipe**]({{ '/recipes/#save' | relative_url }}) to create a separate plan with editable steps.
 
 To calculate extraction yield, enter the dose, beverage weight and measured TDS. Measure TDS with a refractometer.
 
@@ -111,7 +119,7 @@ Review the import preview. Repeated imports can add records. **Override** replac
 1. Open a saved brew with a cover photo.
 2. Tap **Share image** at the bottom of the brew card.
 3. Choose the sections: **Coffee**, **Brewer**, **Grinder**, **Water**, **Tasting** or **Brew**.
-4. Tap **Share** to save the picture or send it through another app.
+4. Tap **Share** to save the picture or send it through another app. On Android, choose **Save to gallery** in the share menu.
 
 The preview updates as you pick sections. If a section is empty, fill it in on the brew record before adding it to the image.
 

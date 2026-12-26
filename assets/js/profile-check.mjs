@@ -1,5 +1,6 @@
 import validate05 from "./brew-profile-0.5.validator.mjs";
 import validate06 from "./brew-profile-0.6.validator.mjs";
+import validate08 from "./brew-profile-0.8.validator.mjs";
 import validate07 from "./brew-profile-0.7.validator.mjs";
 import { renderPhonePreview } from "./profile-preview.mjs";
 
@@ -116,35 +117,34 @@ export function inspectProfile(text) {
     throw new CheckError("json");
   }
   if (!value || typeof value !== "object" || Array.isArray(value)) throw new CheckError("document");
-  const validateSchema = value.schemaVersion === "0.5" ? validate05 : value.schemaVersion === "0.6" ? validate06 : value.schemaVersion === "0.7" ? validate07 : null;
+  const validateSchema = value.schemaVersion === "0.5" ? validate05 : value.schemaVersion === "0.6" ? validate06 : value.schemaVersion === "0.7" ? validate07 : value.schemaVersion === "0.8" ? validate08 : null;
   if (!validateSchema) throw new CheckError("version");
   if (Object.hasOwn(value, "brews")) throw new CheckError("brews");
   if (Object.hasOwn(value, "gear")) throw new CheckError("gear");
-  if (Object.hasOwn(value, "coffee") && Array.isArray(value.coffee) && value.coffee.length !== 1) {
-    throw new CheckError("coffeeScope");
-  }
-
   if (!validateSchema(value)) return { errors: validateSchema.errors };
-  const coffee = value.coffee?.[0];
+  const coffees = value.coffee ?? [];
   const recipes = value.recipes ?? [];
-  if (!coffee && !recipes.length) throw new CheckError("content");
-  if ((coffee?.bags?.length ?? 0) > 1) throw new CheckError("bagScope");
-
-  const ids = new Set(recipes.map(recipe => recipe.id.toLowerCase()));
-  if (ids.size !== recipes.length) throw new CheckError("duplicateID");
-  if (coffee) {
-    const refs = (coffee.recipeIds ?? []).map(id => id.toLowerCase());
-    if (refs.length !== ids.size || new Set(refs).size !== refs.length || !refs.every(id => ids.has(id))) {
-      throw new CheckError("refs");
-    }
+  if (!coffees.length && !recipes.length) throw new CheckError("content");
+  const ids = rows => new Set(rows.map(item => item.id.toLowerCase()));
+  const coffeeIDs = ids(coffees), recipeIDs = ids(recipes);
+  if (coffeeIDs.size !== coffees.length || recipeIDs.size !== recipes.length) throw new CheckError("duplicateID");
+  function references(values, targets) {
+    const refs = (values ?? []).map(id => id.toLowerCase());
+    if (new Set(refs).size !== refs.length || !refs.every(id => targets.has(id))) throw new CheckError("refs");
   }
+  for (const coffee of coffees) {
+    if ((coffee.bags?.length ?? 0) > 1) throw new CheckError("bagScope");
+    if (coffee.photos?.some(photo => Object.hasOwn(photo, "file"))) throw new CheckError("archivePhoto");
+    references(coffee.recipeIds, recipeIDs);
+  }
+  for (const recipe of recipes) references(recipe.recommendedFor?.coffeeIds, coffeeIDs);
   for (let i = 0; i < recipes.length; i++) {
     const recipe = recipes[i];
     let hasTimedStep = false;
     for (const [index, step] of recipe.steps.entries()) {
       if (Object.hasOwn(step, "time")) {
         hasTimedStep = true;
-      } else if (hasTimedStep && value.schemaVersion === "0.7") {
+      } else if (hasTimedStep && ["0.7", "0.8"].includes(value.schemaVersion)) {
         continue;
       } else if (hasTimedStep || !step.action?.trim() || Object.keys(step).some(key => key !== "action" && key !== "comment")) {
         throw new CheckError("preparation", "/recipes/" + i + "/steps/" + index);
@@ -155,7 +155,7 @@ export function inspectProfile(text) {
       if (Array.isArray(range) && range[0] > range[1]) throw new CheckError("range", "/recipes/" + i + "/" + field);
     }
   }
-  return { coffee, recipes };
+  return { coffee: coffees.length === 1 ? coffees[0] : undefined, coffees, recipes };
 }
 
 async function fetchResponse(url, signal) {
@@ -266,7 +266,7 @@ function renderResult(output, copy, result, kind) {
   const origin = document.createElement("p");
   const coffee = result.coffee
     ? [copy.coffee, result.coffee.name || result.coffee.id].join(" · ")
-    : copy.catalog;
+    : result.coffees.length ? copy.coffee + " " + result.coffees.length : copy.catalog;
   summary.textContent = [copy.success, copy.sourceNames[kind]].join(" · ");
   origin.textContent = [coffee, copy.recipes + " " + result.recipes.length].join(" · ");
   output.replaceChildren(summary, origin);

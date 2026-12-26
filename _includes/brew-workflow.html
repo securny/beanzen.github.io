@@ -6,7 +6,8 @@
     {% assign step = t.workflow.steps[step_id] %}
     <li class="workflowStep" id="workflow-{{ step_id }}">
       <h3>{{ step.title }}</h3>
-      <p>{{ step.description }}</p>
+      <p>{{ step.description }}{% if step_id == 'recipe-guidance' %}
+        <a href="{{ prefix | append: '/recipes/#guidance' | relative_url }}">{% if language == 'ru' %}Как читать подсказки{% else %}How to read the prompts{% endif %}</a>{% endif %}</p>
       {% include app-screen.html id=step_id hide_caption=true %}
     </li>
     {% endfor %}

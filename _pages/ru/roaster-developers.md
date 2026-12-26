@@ -16,7 +16,7 @@ sections:
 ## Быстрый старт
 {: #start}
 
-1. <a href="{{ '/assets/roasters/developer/quickstart.ru.md' | relative_url }}" download>Скачайте инструкцию для IDE</a> и откройте её в проекте магазина. В ней есть <a href="{{ '/assets/roasters/developer/brew-profile-0.7.ru.schema.json' | relative_url }}" download>полная JSON Schema 0.7</a> и <a href="{{ '/assets/roasters/developer/coffee-with-recipes.json' | relative_url }}" download>рабочий пример кофе с двумя рецептами</a>.
+1. <a href="{{ '/assets/roasters/developer/quickstart.ru.md' | relative_url }}" download>Скачайте инструкцию для IDE</a> и откройте её в проекте магазина. В ней есть <a href="{{ '/assets/roasters/developer/brew-profile-0.8.ru.schema.json' | relative_url }}" download>полная JSON Schema 0.8</a> и <a href="{{ '/assets/roasters/developer/coffee-with-recipes.json' | relative_url }}" download>рабочий пример кофе с двумя рецептами</a>.
 2. Соберите JSON из карточки товара и связанных рецептов в вашем движке. Назначьте каждому кофе и рецепту постоянный UUIDv7. При редактировании сохраняйте прежние ID и адрес профиля.
 3. **Выберите один способ подключения.** Встройте JSON в исходный HTML страницы, которую открывает QR-код, через `<script type="application/json" id="beanzen-brew-profile">`. Отдельный URL для этого не нужен. Если удобнее отдавать JSON отдельным файлом или через API, укажите его публичный HTTPS-адрес в теге `<link>` в `<head>` или в HTTP-заголовке `Link`. Для ответа с JSON задайте `Content-Type: application/json`.
 
@@ -42,13 +42,13 @@ HTML оно должно найти данные о кофе и рецептах
 Товар или каталог: [название или ID]
 Утверждённые рецепты: [где найти в CMS или репозитории]
 
-Схема Beanzen Brew Profile 0.7:
-https://beanzen.ru/assets/roasters/developer/brew-profile-0.7.ru.schema.json
+Схема Beanzen Brew Profile 0.8:
+https://beanzen.ru/assets/roasters/developer/brew-profile-0.8.ru.schema.json
 Пример кофе с двумя рецептами:
 https://beanzen.ru/assets/roasters/developer/coffee-with-recipes.json
 
 Найди шаблон страницы и собери JSON из записей магазина.
-Укажи "schemaVersion": "0.7". Для товара передай один элемент
+Укажи "schemaVersion": "0.8". Для товара передай один элемент
 в coffee и связанные рецепты в recipes. В coffee[0].recipeIds
 перечисли их ID. Для каталога только с рецептами опусти coffee.
 Назначь каждому кофе и рецепту постоянный UUIDv7. Храни его
@@ -85,12 +85,20 @@ https://beanzen.ru/assets/roasters/developer/coffee-with-recipes.json
 
 | Поле | Что указать |
 | --- | --- |
-| `schemaVersion` | Укажите строку `"0.7"`. |
-| `coffee` | Один кофе с `id` и `beans`. Добавьте `name` и `roaster`, чтобы покупатель узнал кофе. Если происхождение неизвестно, укажите `beans: []`. |
-| `recipes` и `coffee[0].recipeIds` | Полные рецепты и их точные ID. Если рецептов для этого товара нет, опустите оба поля. |
-| `coffee[0].bags` | Необязательно. Добавьте одну пачку, если QR относится именно к ней и её данные известны. |
+| `schemaVersion` | Укажите строку `"0.8"`. |
+| `coffee` | Список позиций с `id` и `beans`. Если происхождение неизвестно, укажите `beans: []`. |
+| `recipes` | Рецепты могут существовать без ссылок на кофе. |
+| `coffee[].bags` | Необязательно. Добавьте одну пачку, если QR относится именно к ней и её данные известны. |
 | `brewer`, `grinder`, `water` | Необязательные поля внутри рецепта. Укажите сведения об оборудовании и воде, если они влияют на результат. |
 | `brews`, `gear` | Опустите оба. `brews` используется для обмена записями журнала. Отдельного поля `gear` в формате нет. |
+
+Чтобы Beanzen мог пересчитать помол для другой кофемолки, заполните `grinder.brand`, `grinder.model` и `grinder.grindSetting`. Если известен зазор между жерновами, укажите его числом в `grinder.grindSizeMicrons`. Он имеет приоритет над делением. [Как выглядит расчёт в рецепте]({{ '/ru/grind-calculator/#recipe' | relative_url }})
+
+Для смешанных публикаций, ссылок из рецепта на лоты и нескольких фильтров используйте 0.8. Для обычного профиля конструктор выбирает самую раннюю совместимую версию. Это позволяет открыть его в прежних версиях приложения.
+
+В одном профиле могут быть несколько лотов и независимых рецептов. Укажите в `coffee[].recipeIds` рецепты для конкретного лота. Для обратного направления используйте `recipes[].recommendedFor.coffeeIds`. Достаточно совпадения лота или любого из фильтров `recommendedFor.filters`. В фильтре должны совпасть все заданные поля одного кофе и одного зерна. Внутри поля достаточно любого значения. Пропустите `recommendedFor` для универсального рецепта. У каждой позиции и рецепта должен быть постоянный UUIDv7. Все ссылки должны разрешаться в текущем документе.
+
+[Скачать пример смешанного профиля]({{ '/assets/roasters/developer/mixed-profile-0.8.json' | relative_url }})
 
 Для **каталога только с рецептами** достаточно `schemaVersion` и `recipes`. Поле `coffee` опустите. Подходящее зерно можно описать в `recommendedFor` внутри рецепта. Полная схема нужна редактору и валидатору как справочник. В JSON магазина остаются поля вашего сценария. <a href="{{ '/assets/roasters/developer/recipes-only.json' | relative_url }}" download>Скачать пример каталога</a>.
 

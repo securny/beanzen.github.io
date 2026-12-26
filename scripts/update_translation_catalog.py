@@ -30,7 +30,7 @@ SCREENS = {
                *CARD_CONTROLS),
     "scanner": ("Integration/RoasterScan*.swift", "Integration/RoasterCapture*.swift",
                 "Integration/RoasterText.swift", "Integration/CoffeeLabelRecognition.swift"),
-    "gear": ("History/*Brewer*.swift", "History/*Grinder*.swift", "History/*Water*.swift",
+    "gear": ("History/*Brewer*.swift", "History/*Grind*.swift", "History/*Water*.swift",
              "History/PartSheet.swift", "History/ScaleCatalog.swift", "History/LookupDomain.swift",
              *CARD_CONTROLS),
     "connections": ("BluetoothManager.swift", "Scales/*", "GaggiMate/*", "Views/*Bluetooth*.swift",

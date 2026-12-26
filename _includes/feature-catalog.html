@@ -1,11 +1,15 @@
 {% assign language = page.lang | default: 'en' %}{% assign t = site.data.locales[language] %}{% assign locale = site.data.languages | where: 'code', language | first %}{% assign prefix = locale.prefix | default: '' %}
+{% include brew-tools.html %}
 <nav class="featureIndex" aria-label="{{ t.feature_index }}">{% for group in site.data.features.groups %}<a href="#{{ group.id }}">{{ group[language] }}</a>{% endfor %}</nav>
 {% for group in site.data.features.groups %}
 <section class="featureGroup" aria-labelledby="{{ group.id }}">
   <h2 id="{{ group.id }}">{{ group[language] }}</h2>
   <div class="featureGroupBody{% if group.screen %} withScreen{% endif %}"><div>
   {% assign items = site.data.features.items | where: 'group', group.id %}{% for item in items %}{% assign copy = item[language] %}
-    <article class="featureDetail" aria-labelledby="{{ item.id }}"><div class="featureIcon" aria-hidden="true">{% include icon.html name=item.icon %}</div><div class="featureDetailCopy"><h3 id="{{ item.id }}">{{ copy.title }}</h3><p>{{ copy.description }}</p>{% if copy.how != '' %}<p>{{ copy.how }}</p>{% endif %}{% if copy.note != '' %}<p class="featureNote">{{ copy.note }}</p>{% endif %}{% if item.screen %}{% include app-screen.html id=item.screen %}{% endif %}{% if item.id == 'share-brew' %}{% include brew-card.html id='filter' %}{% endif %}</div></article>
+    <article class="featureDetail" aria-labelledby="{{ item.id }}"><div class="featureIcon" aria-hidden="true">{% include icon.html name=item.icon %}</div><div class="featureDetailCopy"><h3 id="{{ item.id }}">{{ copy.title }}</h3><p>{{ copy.description }}</p>{% if copy.how != '' %}<p>{{ copy.how }}</p>{% endif %}{% if copy.note != '' %}<p class="featureNote">{{ copy.note }}</p>{% endif %}{% if item.tool %}
+      {% assign tool_page = site.documents | where: 'key', item.tool | where: 'lang', language | first %}
+      <p><a href="{{ tool_page.url | relative_url }}">{{ tool_page.title }}</a></p>
+    {% endif %}{% if item.screen %}{% include app-screen.html id=item.screen %}{% endif %}{% if item.id == 'share-brew' %}{% include brew-card.html id='filter' %}{% endif %}</div></article>
   {% endfor %}
   </div>{% if group.screen %}{% include app-screen.html id=group.screen %}{% endif %}</div>
 </section>{% endfor %}

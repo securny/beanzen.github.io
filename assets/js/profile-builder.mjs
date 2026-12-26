@@ -1,3 +1,7 @@
+import validate05 from "./brew-profile-0.5.validator.mjs";
+import validate06 from "./brew-profile-0.6.validator.mjs";
+import validate07 from "./brew-profile-0.7.validator.mjs";
+import validate08 from "./brew-profile-0.8.validator.mjs";
 import { formatTime, showRecipeCharts } from "./profile-charts.mjs";
 
 const UUID_V7 = /^[0-9a-f]{8}-[0-9a-f]{4}-7[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
@@ -154,17 +158,45 @@ function coffeeProfile(coffeeRow, origins) {
 }
 
 export function buildProfile(coffeeRow, origins, recipeRows) {
-  if (!coffeeRow && !recipeRows.length) throw new ProfileError("missingRecipe");
-  const coffee = coffeeRow ? coffeeProfile(coffeeRow, origins) : undefined;
-  const ids = new Set(coffee ? [coffee.id] : []);
-  const recipes = recipeRows.map(row => {
-    const recipe = recipeProfile(row);
-    need(!ids.has(recipe.id), "duplicateID", row, "id");
-    ids.add(recipe.id);
-    return recipe;
-  });
-  if (coffee && recipes.length) coffee.recipeIds = recipes.map(recipe => recipe.id);
-  return compact({ schemaVersion: "0.7", coffee: coffee ? [coffee] : undefined, recipes: recipes.length ? recipes : undefined });
+  const rows = Array.isArray(coffeeRow) ? coffeeRow : coffeeRow ? [{ ...coffeeRow, origins }] : [];
+  if (!rows.length && !recipeRows.length) throw new ProfileError("missingRecipe");
+  const ids = new Set();
+  function unique(item, row) {
+    need(!ids.has(item.id), "duplicateID", row, "id");
+    ids.add(item.id);
+    return item;
+  }
+  const coffees = rows.map(row => unique(coffeeProfile(row, row.origins), row));
+  const recipes = recipeRows.map(row => unique(recipeProfile(row), row));
+  for (const [index, recipe] of recipes.entries()) {
+    const row = recipeRows[index];
+    const coffeeIds = [];
+    coffees.forEach((coffee, i) => {
+      const direction = row.links?.[i] ?? (i === 0 ? "recipe" : "");
+      if (direction === "recipe" || direction === "both") (coffee.recipeIds ??= []).push(recipe.id);
+      if (direction === "coffee" || direction === "both") coffeeIds.push(coffee.id);
+    });
+    const filters = row.filters ?? [];
+    if (coffeeIds.length || filters.length) {
+      recipe.recommendedFor = compact({ coffeeIds: coffeeIds.length ? coffeeIds : undefined,
+        filters: filters.length ? filters : undefined });
+    }
+  }
+  const mixed = coffees.length > 1 || (coffees.length && (coffees[0].recipeIds?.length ?? 0) !== recipes.length);
+  const doc = compact({ schemaVersion: "0.8", coffee: coffees.length ? coffees : undefined,
+    recipes: recipes.length ? recipes : undefined });
+  // Old readers require every recipe to be linked from the single coffee.
+  if (!mixed && !recipes.some(({ recommendedFor: rec }) => rec?.coffeeIds || rec?.filters?.length > 1)) {
+    const legacyRecipes = recipes.map(recipe => recipe.recommendedFor
+      ? { ...recipe, recommendedFor: recipe.recommendedFor.filters[0] } : recipe);
+    for (const [schemaVersion, validate] of [["0.5", validate05], ["0.6", validate06], ["0.7", validate07]]) {
+      const candidate = { ...doc, schemaVersion };
+      if (legacyRecipes.length) candidate.recipes = legacyRecipes;
+      if (validate(candidate)) return candidate;
+    }
+  }
+  if (!validate08(doc)) throw new ProfileError("invalidProfile", rows[0]?.fields?.id ?? recipeRows[0]?.fields?.id);
+  return doc;
 }
 
 export function htmlBlock(profile) {
@@ -192,7 +224,7 @@ function mount(root, copy, catalogs) {
   const numbers = new Intl.NumberFormat(document.documentElement.lang, { maximumFractionDigits: 3 });
   const plurals = new Intl.PluralRules(document.documentElement.lang);
   const collator = new Intl.Collator(document.documentElement.lang);
-  const origins = [];
+  const lots = [];
   const recipes = [];
   let invalidField;
   let fieldID = 0;
@@ -286,47 +318,8 @@ function mount(root, copy, catalogs) {
   const notes = { type: "textarea", length: 4000 };
   const link = { type: "url", length: 2000, icon: "website" };
   const identity = { required: true, length: 36 };
-  const coffeeFields = form.querySelector(".profileCoffee");
-  const coffeeArea = root.querySelector("[data-coffee]");
-  const scoresArea = root.querySelector("[data-scores]");
-  const coffeeHeading = root.querySelector("[data-coffee-heading]");
-  const coffeeSubtitle = root.querySelector("[data-coffee-subtitle]");
-  const photo = field(root.querySelector("[data-coffee-photo]"), "photo", { ...link, icon: "photo" });
-
-  const coffee = {
-    ...fields(coffeeArea, {
-      roaster: { required: true, length: 200, icon: "roaster" },
-      name: { required: true, length: 200, icon: "tag", type: "textarea" },
-      roast: { choices: catalogs.roast, icon: "temperature" }
-    }),
-    ...fields(more(coffeeArea), { code: { ...optionalText, icon: "tag" }, url: link, id: { ...identity, value: createID() } }),
-    ...fields(scoresArea, {
-      scoreSystem: { choices: catalogs.scoreSystem, icon: "tag" },
-      score: { type: "number", min: 0, max: 999, icon: "score" },
-      description: { type: "textarea", length: 2000 }
-    }),
-    photo
-  };
-
   function hintAfter(control, text) {
     control.parentElement.after(element("p", { class: "profileHint profileRowHint" }, text));
-  }
-
-  hintAfter(coffee.id, copy.identityHint);
-  coffee.name.rows = 1;
-
-  function refreshCoffee() {
-    const { name, roast, roaster, description, score, scoreSystem } = data(coffee).values;
-    const roastName = catalogs.roast[roast] ?? "";
-    const roastLabel = roastName && !roastName.toLocaleLowerCase().endsWith(copy.roastSuffix)
-      ? roastName + " " + copy.roastSuffix : roastName;
-    const header = [roaster, roastLabel].filter(Boolean).join(" · ");
-    coffeeHeading.textContent = header || name || copy.newCoffee;
-    coffeeSubtitle.textContent = header ? name : "";
-    coffeeSubtitle.hidden = !coffeeSubtitle.textContent;
-    setRequired(coffee.scoreSystem, score !== undefined || description !== "");
-    setRequired(coffee.score, scoreSystem !== "" || description !== "");
-    coffee.score.max = scoreSystem === "sca-q" ? 100 : 999;
   }
 
   function removeButton(target, text, action) {
@@ -336,41 +329,178 @@ function mount(root, copy, catalogs) {
     return button;
   }
 
-  const addOrigin = root.querySelector("[data-add-origin]");
-  function refreshOrigins() {
-    origins.forEach((origin, i) => {
-      origin.summary.textContent = origins.length === 1 ? copy.origin : withIndex(copy.origin, i);
-    });
-  }
+  const firstLot = form.querySelector(".profileCoffee");
+  const emptyLot = firstLot.cloneNode(true);
+  const addCoffee = form.querySelector("[data-add-coffee]");
 
-  addOrigin.addEventListener("click", () => {
-    const origin = disclosure(root.querySelector("[data-origins]"), copy.origin, "profileSection", true);
-    const primary = rows(origin.body);
-    origin.fields = {
-      ...fields(primary, {
-        country: { choices: catalogs.country, sorted: true, icon: "country" },
-        processing: { choices: catalogs.processing, sorted: true },
-        variety: { choices: catalogs.variety, sorted: true, icon: "bean" }
+  function mountLot(box) {
+    const origins = [];
+    const coffeeArea = box.querySelector("[data-coffee]");
+    const scoresArea = box.querySelector("[data-scores]");
+    const coffeeHeading = box.querySelector("[data-coffee-heading]");
+    const coffeeSubtitle = box.querySelector("[data-coffee-subtitle]");
+    const photo = field(box.querySelector("[data-coffee-photo]"), "photo", { ...link, icon: "photo" });
+
+    const coffee = {
+      ...fields(coffeeArea, {
+        roaster: { required: true, length: 200, icon: "roaster" },
+        name: { required: true, length: 200, icon: "tag", type: "textarea" },
+        roast: { choices: catalogs.roast, icon: "temperature" }
       }),
-      ...fields(more(primary), {
-        region: optionalText, farm: optionalText, producer: optionalText, percentage: { ...positive, max: 100 }
-      })
+      ...fields(more(coffeeArea), { code: { ...optionalText, icon: "tag" }, url: link, id: { ...identity, value: createID() } }),
+      ...fields(scoresArea, {
+        scoreSystem: { choices: catalogs.scoreSystem, icon: "tag" },
+        score: { type: "number", min: 0, max: 999, icon: "score" },
+        description: { type: "textarea", length: 2000 }
+      }),
+      photo
     };
-    origin.varieties = varietySelection(origin.fields.variety);
-    origins.push(origin);
-    removeButton(primary, copy.removeOrigin, () => {
-      origins.splice(origins.indexOf(origin), 1);
-      origin.region.remove();
+
+    hintAfter(coffee.id, copy.identityHint);
+    coffee.name.rows = 1;
+
+    function refreshCoffee() {
+      const { name, roast, roaster, description, score, scoreSystem } = data(coffee).values;
+      const roastName = catalogs.roast[roast] ?? "";
+      const roastLabel = roastName && !roastName.toLocaleLowerCase().endsWith(copy.roastSuffix)
+        ? roastName + " " + copy.roastSuffix : roastName;
+      const header = [roaster, roastLabel].filter(Boolean).join(" · ");
+      coffeeHeading.textContent = header || name || copy.newCoffee;
+      coffeeSubtitle.textContent = header ? name : "";
+      coffeeSubtitle.hidden = !coffeeSubtitle.textContent;
+      setRequired(coffee.scoreSystem, score !== undefined || description !== "");
+      setRequired(coffee.score, scoreSystem !== "" || description !== "");
+      coffee.score.max = scoreSystem === "sca-q" ? 100 : 999;
+    }
+
+    const addOrigin = box.querySelector("[data-add-origin]");
+    function refreshOrigins() {
+      origins.forEach((origin, i) => {
+        origin.summary.textContent = origins.length === 1 ? copy.origin : withIndex(copy.origin, i);
+      });
+    }
+
+    addOrigin.addEventListener("click", () => {
+      const origin = disclosure(box.querySelector("[data-origins]"), copy.origin, "profileSection", true);
+      const primary = rows(origin.body);
+      origin.fields = {
+        ...fields(primary, {
+          country: { choices: catalogs.country, sorted: true, icon: "country" },
+          processing: { choices: catalogs.processing, sorted: true },
+          variety: { choices: catalogs.variety, sorted: true, icon: "bean" }
+        }),
+        ...fields(more(primary), {
+          region: optionalText, farm: optionalText, producer: optionalText, percentage: { ...positive, max: 100 }
+        })
+      };
+      origin.varieties = varietySelection(origin.fields.variety);
+      origins.push(origin);
+      removeButton(primary, copy.removeOrigin, () => {
+        origins.splice(origins.indexOf(origin), 1);
+        origin.region.remove();
+        refreshOrigins();
+        addOrigin.focus();
+        invalidate();
+      });
       refreshOrigins();
-      addOrigin.focus();
+      origin.fields.country.focus();
       invalidate();
     });
-    refreshOrigins();
-    origin.fields.country.focus();
+
+    const lot = { box, coffee, origins, refreshCoffee };
+    if (lots.length) removeButton(box, copy.removeCoffee, () => {
+      lots.splice(lots.indexOf(lot), 1);
+      box.remove();
+      refreshLinks();
+      invalidate();
+      addCoffee.focus();
+    });
+    lots.push(lot);
+    refreshCoffee();
+    return lot;
+  }
+
+  mountLot(firstLot);
+  addCoffee.addEventListener("click", () => {
+    const box = emptyLot.cloneNode(true);
+    addCoffee.before(box);
+    mountLot(box).coffee.roaster.focus();
+    refreshLinks();
     invalidate();
   });
 
-  function varietySelection(select) {
+  function refreshLinks() {
+    for (const recipe of recipes) {
+      const previous = recipe.links;
+      recipe.links = new Map();
+      recipe.linkArea.replaceChildren();
+      recipe.linkArea.hidden = firstLot.disabled;
+      lots.forEach((lot, i) => {
+        const title = [lot.coffee.name.value.trim(), lot.coffee.roaster.value.trim()].filter(Boolean).join(" · ");
+        const control = field(recipe.linkArea, "relation", { title: title || withIndex(copy.coffee, i),
+          choices: { recipe: copy.coffeeToRecipe, coffee: copy.recipeToCoffee, both: copy.bothWays } });
+        control.options[0].textContent = copy.independent;
+        control.value = previous.get(lot)?.value ?? (i === 0 ? "recipe" : "");
+        control.disabled = firstLot.disabled;
+        recipe.links.set(lot, control);
+      });
+    }
+  }
+
+  function recommendations(recipe) {
+    const region = section(recipe.body, copy.recommended, true);
+    recipe.links = new Map();
+    recipe.linkArea = element("div");
+    region.append(recipe.linkArea);
+    recipe.filters = [];
+    const add = element("button", { type: "button", class: "profileTextButton" }, copy.addFilter);
+    region.append(add);
+    add.addEventListener("click", () => {
+      const container = element("div");
+      add.before(container);
+      const inputs = fields(container, {
+        roaster: optionalText, roast: { choices: catalogs.roast }, country: { choices: catalogs.country, sorted: true },
+        processing: { choices: catalogs.processing, sorted: true }, variety: { choices: catalogs.variety, sorted: true },
+        region: optionalText, farm: optionalText, producer: optionalText,
+        elevationMin: { type: "number", min: 0, title: copy.elevationMin },
+        elevationMax: { type: "number", min: 0, title: copy.elevationMax }
+      });
+      const selections = new Map();
+      for (const key of ["roast", "country", "processing", "variety"]) {
+        selections.set(key, varietySelection(inputs[key], copy.addValue, copy.removeValue));
+      }
+      const item = { inputs, selections };
+      recipe.filters.push(item);
+      removeButton(container, copy.removeFilter, () => {
+        recipe.filters.splice(recipe.filters.indexOf(item), 1);
+        container.remove();
+        add.focus();
+        invalidate();
+      });
+      inputs.roaster.focus();
+      invalidate();
+    });
+  }
+
+  function readFilter({ inputs, selections }) {
+    const row = data(inputs), v = row.values;
+    const values = key => {
+      const list = selections.has(key) ? [...selections.get(key)] : [v[key]].filter(Boolean);
+      return list.length ? list : undefined;
+    };
+    const lower = v.elevationMin ?? v.elevationMax, upper = v.elevationMax ?? lower;
+    need(lower === undefined || upper >= lower, "filterRange", row, "elevationMax");
+    const filter = compact({
+      coffee: nested({ roaster: values("roaster"), roast: values("roast") }),
+      bean: nested({ country: values("country"), processing: values("processing"), variety: values("variety"),
+        region: values("region"), farm: values("farm"), producer: values("producer"),
+        elevation: lower === undefined ? undefined : [lower, upper] })
+    });
+    need(Object.keys(filter).length, "emptyFilter", row, "roaster");
+    return filter;
+  }
+
+  function varietySelection(select, addLabel = copy.addVariety, removeLabel = copy.removeVariety) {
     const values = new Set();
     const chips = element("ul", { class: "profileSelection", hidden: "" });
     const empty = select.options[0];
@@ -386,11 +516,11 @@ function mount(root, copy, catalogs) {
       select.value = "";
       option.disabled = true;
       chips.hidden = false;
-      empty.textContent = copy.addVariety;
+      empty.textContent = addLabel;
 
       const item = element("li");
       const button = element("button", {
-        type: "button", "aria-label": copy.removeVariety + " " + label
+        type: "button", "aria-label": removeLabel + " " + label
       }, label + " ×");
       button.addEventListener("click", () => {
         values.delete(code);
@@ -417,9 +547,11 @@ function mount(root, copy, catalogs) {
     return row;
   }
 
-  function readRecipe(recipe) {
+  function readRecipe(recipe, exporting = false) {
     return {
       ...data(recipe.fields),
+      links: [...recipe.links.values()].map(input => input.value),
+      filters: exporting ? recipe.filters.map(readFilter) : [],
       composition: recipe.composition.map(item => data(item.fields)),
       preparation: recipe.preparation.map(step => data(step.fields)),
       steps: recipe.steps.map(step => data(step.fields))
@@ -637,6 +769,7 @@ function mount(root, copy, catalogs) {
     Object.assign(recipe.fields, fields(section(recipe.body, copy.grinder), {
       grinderBrand: { ...optionalText, icon: "grinder" }, grinderModel: optionalText, grindSetting: { length: 100 }, grindInfo: notes
     }));
+    recommendations(recipe);
     const water = section(recipe.body, copy.water);
     Object.assign(recipe.fields, fields(water, {
       waterName: { ...optionalText, icon: "water" }, waterTDS: { type: "number", min: 0 }
@@ -684,6 +817,7 @@ function mount(root, copy, catalogs) {
     }
 
     recipes.push(recipe);
+    refreshLinks();
     appendStep();
     refreshRecipe(recipe, recipes.length - 1);
     addStep.addEventListener("click", () => {
@@ -728,8 +862,9 @@ function mount(root, copy, catalogs) {
 
   function updateMode() {
     const recipesOnly = form.elements.profileMode.value === "recipes";
-    coffeeFields.disabled = recipesOnly;
-    coffeeFields.hidden = recipesOnly;
+    for (const lot of lots) lot.box.disabled = lot.box.hidden = recipesOnly;
+    addCoffee.hidden = recipesOnly;
+    refreshLinks();
     root.querySelector("[data-instructions]").textContent = recipesOnly ? copy.recipeInstructions : copy.instructions;
     root.querySelector("[data-coffee-example]").hidden = recipesOnly;
     root.querySelector("[data-recipe-example]").hidden = !recipesOnly;
@@ -749,7 +884,9 @@ function mount(root, copy, catalogs) {
     invalidate();
     const container = event.target.closest(".profileRecipe");
     if (!container) {
-      refreshCoffee();
+      const lot = lots.find(item => item.box.contains(event.target));
+      lot?.refreshCoffee();
+      if (lot && [lot.coffee.name, lot.coffee.roaster].includes(event.target)) refreshLinks();
       return;
     }
     const index = recipes.findIndex(recipe => recipe.region === container);
@@ -764,10 +901,12 @@ function mount(root, copy, catalogs) {
     event.preventDefault();
     invalidate();
     try {
-      const profile = buildProfile(coffeeFields.disabled ? null : data(coffee),
-        coffeeFields.disabled ? [] : origins.map(readOrigin), recipes.map(readRecipe));
+      const sources = firstLot.disabled ? [] : lots.map(lot => ({
+        ...data(lot.coffee), origins: lot.origins.map(readOrigin)
+      }));
+      const profile = buildProfile(sources, [], recipes.map(recipe => readRecipe(recipe, true)));
       snippet.value = htmlBlock(profile);
-      status.textContent = copy.generated;
+      status.textContent = copy.generated + " · Beanzen Brew Profile " + profile.schemaVersion;
       copyButton.disabled = false;
       copyButton.focus();
     } catch (failure) {

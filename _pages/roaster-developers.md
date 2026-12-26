@@ -16,7 +16,7 @@ sections:
 ## Quick start
 {: #start}
 
-1. <a href="{{ '/assets/roasters/developer/quickstart.md' | relative_url }}" download>Download the IDE quick start</a> and open it in your project. It links to the <a href="{{ '/assets/roasters/developer/brew-profile-0.7.schema.json' | relative_url }}" download>full JSON Schema 0.7</a> and a <a href="{{ '/assets/roasters/developer/coffee-with-recipes.json' | relative_url }}" download>working coffee profile with two recipes</a>.
+1. <a href="{{ '/assets/roasters/developer/quickstart.md' | relative_url }}" download>Download the IDE quick start</a> and open it in your project. It links to the <a href="{{ '/assets/roasters/developer/brew-profile-0.8.schema.json' | relative_url }}" download>full JSON Schema 0.8</a> and a <a href="{{ '/assets/roasters/developer/coffee-with-recipes.json' | relative_url }}" download>working coffee profile with two recipes</a>.
 2. Map your product and recipe records to that JSON. Store one stable UUIDv7 per entity. Reuse the same IDs and profile URL when you update an existing coffee or recipe.
 3. **Choose one integration method.** Embed the JSON in the original HTML of the page the QR code opens using `<script type="application/json" id="beanzen-brew-profile">`. This requires no separate URL. If you prefer to serve a JSON file or use an API, put its public HTTPS URL in a `<link>` tag in `<head>` or in the HTTP `Link` header. Serve the JSON with `Content-Type: application/json`.
 
@@ -42,13 +42,13 @@ QR code URL: [exact URL]
 Product or catalog: [name or ID]
 Approved recipes: [where to find them in the CMS or repository]
 
-Beanzen Brew Profile 0.7 schema:
-https://beanzen.ru/assets/roasters/developer/brew-profile-0.7.schema.json
+Beanzen Brew Profile 0.8 schema:
+https://beanzen.ru/assets/roasters/developer/brew-profile-0.8.schema.json
 Example of a coffee with two recipes:
 https://beanzen.ru/assets/roasters/developer/coffee-with-recipes.json
 
 Find the page template and build JSON from existing store records.
-Set "schemaVersion": "0.7". For a product, include one entry
+Set "schemaVersion": "0.8". For a product, include one entry
 in coffee and its recipes in recipes. List their IDs in
 coffee[0].recipeIds. For a recipes-only catalog, omit coffee.
 Assign each coffee and recipe a stable UUIDv7. Store it with
@@ -85,12 +85,20 @@ Before publishing, [check the HTML or JSON](#check). After publishing, scan the 
 
 | Field | Use |
 | --- | --- |
-| `schemaVersion` | Use the string `"0.7"`. |
-| `coffee` | One coffee with `id` and `beans`. Add `name` and `roaster` so the user can identify it. Use `beans: []` if the origin is unknown. |
-| `recipes` and `coffee[0].recipeIds` | Every linked recipe in full. The list of IDs must match the recipe IDs exactly. If you have no recipes, omit both fields. |
-| `coffee[0].bags` | Optional. Include a single bag only when the QR identifies that bag and you know its details. |
+| `schemaVersion` | Use the string `"0.8"`. |
+| `coffee` | List each coffee with its `id` and `beans`. Use `beans: []` for unknown origins. |
+| `recipes` | Recipes can also stand alone. |
+| `coffee[].bags` | Optional. Include a single bag only when the QR identifies that bag and you know its details. |
 | `brewer`, `grinder`, `water` | Optional fields inside a recipe. Skip any equipment details you do not have. |
 | `brews`, `gear` | Leave both out. `brews` is for sharing recorded brews. The format has no top-level `gear` field. |
+
+To help Beanzen match the grind to another grinder, fill in `grinder.brand`, `grinder.model` and `grinder.grindSetting`. If you know the burr gap, enter it as a number in `grinder.grindSizeMicrons`. It takes precedence over the dial setting. [See the calculation in a recipe]({{ '/grind-calculator/#recipe' | relative_url }})
+
+Use 0.8 for mixed profiles, references from recipes to coffees, or multiple filters. For simple profiles, the builder chooses the earliest compatible version to support older apps.
+
+One profile can contain multiple coffees and independent recipes. Use `coffee[].recipeIds` to list recipes under a coffee. Use `recipes[].recommendedFor.coffeeIds` to list coffees under a recipe. Match any explicit coffee or any of the alternative `recommendedFor.filters`. Within a filter, match every specified field on the same coffee and bean. Any value within a field suffices. Omit `recommendedFor` for a universal recipe. Give each item a stable UUIDv7 and resolve all links within this document.
+
+[Download a mixed profile]({{ '/assets/roasters/developer/mixed-profile-0.8.json' | relative_url }})
 
 For a **recipes-only catalog**, send `schemaVersion` and `recipes` and omit `coffee`. Use `recommendedFor` inside a recipe to describe suitable beans. The full schema is a reference for the IDE and the validator. Choose the fields your integration needs. <a href="{{ '/assets/roasters/developer/recipes-only.json' | relative_url }}" download>Download a catalog example</a>.
 

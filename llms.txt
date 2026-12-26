@@ -9,12 +9,15 @@ permalink: /llms.txt
 ## English
 
 - [Beanzen]({{ '/' | absolute_url }}): App overview, [iPhone beta via TestFlight]({{ site.testflight_link }}) and Android alpha access.
+- [Coffee recipes]({{ '/recipes/' | absolute_url }}) — how Beanzen adjusts pours to your dose and guides you through a recipe.
+- [Coffee water calculator]({{ '/water-calculator/' | absolute_url }}) — how Beanzen estimates hardness, alkalinity and TDS from water composition.
+- [Grind setting calculator]({{ '/grind-calculator/' | absolute_url }}) — how Beanzen matches settings across grinders in a recipe or in the grinder card.
 - [Brewing guide]({{ '/guide/' | absolute_url }}#recipes): Open V60, French press and drip bag recipes in Beanzen.
 - [Bluetooth scales]({{ '/scales/' | absolute_url }}): Check model compatibility, tested features and limitations.
 - [Features]({{ '/features/' | absolute_url }}): Follow pours, record brews and review charts.
 - [Cafés]({{ '/cafes/' | absolute_url }})
 - [Coffee roasters]({{ '/roasters/' | absolute_url }}): Publish recipes on coffee bags using QR codes.
-- [Developers]({{ '/developers/' | absolute_url }}): Beanzen Brew Profile 0.7 schema and examples.
+- [Developers]({{ '/developers/' | absolute_url }}): Beanzen Brew Profile 0.8 schema and examples.
 - [Support]({{ '/support/' | absolute_url }})
 - [Privacy]({{ '/privacy/' | absolute_url }})
 
@@ -23,11 +26,14 @@ permalink: /llms.txt
 Beanzen — журнал завариваний кофе для iOS и Android. Если обжарщик опубликовал рецепт для Beanzen, отсканируйте QR-код на пачке. Заварите кофе с обычными или Bluetooth-весами и сохраните результат.
 
 - [Beanzen]({{ '/ru/' | absolute_url }}) — возможности приложения, [бета-версия для iPhone в TestFlight]({{ site.testflight_link }}) и альфа-версия для Android.
+- [Рецепты кофе]({{ '/ru/recipes/' | absolute_url }}) — как Beanzen пересчитывает воду под вес кофе и подсказывает время вливаний.
+- [Калькулятор воды]({{ '/ru/water-calculator/' | absolute_url }}) — как Beanzen рассчитывает жёсткость, щёлочность и TDS по составу воды.
+- [Калькулятор помола]({{ '/ru/grind-calculator/' | absolute_url }}) — как пересчитать помол в рецепте и в карточке кофемолки.
 - [Руководство]({{ '/ru/guide/' | absolute_url }}#recipes) — как открыть в Beanzen рецепты для V60, френч-пресса и дрип-пакета.
 - [Каталог Bluetooth-весов]({{ '/ru/scales/' | absolute_url }}) — совместимость моделей, проверенные функции и ограничения.
 - [Возможности приложения]({{ '/ru/features/' | absolute_url }}) — подсказки при заваривании, журнал и графики.
 - [Для кофеен]({{ '/ru/cafes/' | absolute_url }})
 - [Для обжарщиков]({{ '/ru/roasters/' | absolute_url }}) — как добавить рецепт по QR-коду на пачку кофе.
-- [Для разработчиков]({{ '/ru/developers/' | absolute_url }}) — схема Beanzen Brew Profile 0.7 и примеры.
+- [Для разработчиков]({{ '/ru/developers/' | absolute_url }}) — схема Beanzen Brew Profile 0.8 и примеры.
 - [Поддержка]({{ '/ru/support/' | absolute_url }})
 - [Конфиденциальность]({{ '/ru/privacy/' | absolute_url }})

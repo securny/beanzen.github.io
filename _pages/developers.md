@@ -2,13 +2,13 @@
 layout: page
 title: "Beanzen Brew Profile"
 seo_title: "Beanzen Brew Profile — a JSON format for coffee apps"
-description: "Exchange recipes, espresso machine profiles and brew history between apps. Download JSON Schema 0.7 and sample files or try the profile converter."
+description: "Exchange recipes, espresso machine profiles and brew history between apps. Download JSON Schema 0.8 and sample files or try the profile converter."
 intro: "An open JSON format for sharing recipes, espresso machine profiles and brew history. Apps can exchange files directly. Your users don’t need to install Beanzen."
 lang: en
 key: developers
 permalink: /developers/
 actions:
-  - { title: "Download JSON Schema", url: "/assets/roasters/developer/brew-profile-0.7.schema.json", download: true }
+  - { title: "Download JSON Schema", url: "/assets/roasters/developer/brew-profile-0.8.schema.json", download: true }
   - { title: "Open the profile converter", url: "/developers/#converter" }
 ---
 
@@ -66,7 +66,7 @@ Some settings change when you move between machines. For example, a Beanzen step
 ## How to integrate
 {: #integration}
 
-1. Download [JSON Schema 0.7]({{ '/assets/roasters/developer/brew-profile-0.7.schema.json' | relative_url }}). Set `"schemaVersion": "0.7"` in your document and include at least one of the three arrays below.
+1. Download [JSON Schema 0.8]({{ '/assets/roasters/developer/brew-profile-0.8.schema.json' | relative_url }}). Set `"schemaVersion": "0.8"` in your document and include at least one of the three arrays below.
 2. Assign each record a stable UUIDv7. Keep the same IDs and preserve unfamiliar fields in `extensions` when you export again.
 3. Validate the document with a JSON Schema Draft 2020-12 validator. Separately check that IDs are unique within each array and that every ID reference resolves to a record in the same file.
 
@@ -102,3 +102,7 @@ If the converter proposes changes, review and accept them before downloading. Ch
 - **Gaggiuino** — [SproFiler catalog](https://sprofiler.io/community-profiles).
 - **GaggiMate** — [examples in the profile guide](https://docs.gaggimate.eu/docs/profiles/#profile-recommendations).
 - **Decent Espresso** — open a shot in Visualizer and download its profile as JSON v2 if available. For API access, pass `format=json` to `/shots/{id}/profile`. [Visualizer API](https://apidocs.visualizer.coffee/) · [Source code](https://github.com/miharekar/visualizer).
+
+One profile can contain multiple coffees and independent recipes. Use `coffee[].recipeIds` to list recipes under a coffee. Use `recipes[].recommendedFor.coffeeIds` to list coffees under a recipe. Match any explicit coffee or any of the alternative `recommendedFor.filters`. Within a filter, match every specified field on the same coffee and bean. Any value within a field suffices. Omit `recommendedFor` for a universal recipe. Give each item a stable UUIDv7 and resolve all links within this document.
+
+[Download a mixed profile]({{ '/assets/roasters/developer/mixed-profile-0.8.json' | relative_url }})

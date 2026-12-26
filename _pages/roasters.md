@@ -97,12 +97,12 @@ The [coffee bag example]({{ '/roasters/examples/inline-profile/' | relative_url 
 
 [See a recipe with a pause and water targets based on the coffee dose]({{ '/roasters/developers/#fields' | relative_url }}).
 
-The builder uses `brew-profile 0.7`, a JSON format for coffee details and recipes. If you prepare the profile by hand, put it in one block in the source HTML of the coffee page.
+The builder picks the earliest compatible version of Beanzen Brew Profile. A mix of coffee-specific and standalone recipes requires version 0.8. If you prepare the profile by hand, put it in one block in the source HTML of the coffee page.
 
 ~~~html
 <script id="beanzen-brew-profile" type="application/json">
 {
-  "schemaVersion": "0.7",
+  "schemaVersion": "0.8",
   "coffee": [{
     "id": "019a55b0-0000-7000-8000-000000000001",
     "roaster": "Example Roaster",
@@ -113,7 +113,7 @@ The builder uses `brew-profile 0.7`, a JSON format for coffee details and recipe
 </script>
 ~~~
 
-Include one coffee and all of its linked recipes. Include bag details only when they describe that individual bag. A product's standard package size does not identify a particular bag. Use stable UUIDv7 identifiers for the coffee and recipes.
+For a product page, include the coffee and its linked recipes. For a collection, you can include several lots. Include bag details only when they describe that individual bag. A product's standard package size does not identify a particular bag. Use stable UUIDv7 identifiers for the coffee and recipes.
 
 Serialize the JSON and escape every `<` as `\u003c` before embedding it. Do not include customer details, private keys or raw Data Matrix marking data. Keep the profile in the initial HTML, without an iframe or a JavaScript fetch.
 

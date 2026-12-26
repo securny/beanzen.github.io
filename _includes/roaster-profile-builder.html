@@ -33,6 +33,7 @@
         <button class="profileTextButton" type="button" data-add-origin>{{ copy.addOrigin }}</button>
       </fieldset>
 
+      <button class="profileTextButton" type="button" data-add-coffee>{{ copy.addCoffee }}</button>
       <details class="profileSection profileRecipes" open>
         <summary>{{ copy.recipes }}</summary>
         <div data-recipes></div>
@@ -84,4 +85,4 @@
 <noscript><p>{{ copy.javascript }}</p></noscript>
 <script type="application/json" id="profile-builder-copy">{{ copy | jsonify }}</script>
 <script type="application/json" id="profile-builder-catalogs">{{ site.data.profile_catalogs[page.lang] | jsonify }}</script>
-<script type="module" src="{{ '/assets/js/profile-builder.mjs' | relative_url }}?v=0.7-water"></script>
+<script type="module" src="{{ '/assets/js/profile-builder.mjs' | relative_url }}?v=0.8"></script>

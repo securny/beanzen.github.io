@@ -466,6 +466,226 @@
         },
         "method": "Inspected the complete native PNG and measured the footer against the physical iPhone 15 Pro Max."
       }
+    },
+    {
+      "filename": "beanzen-recipe-wait-261225-ios-en.png",
+      "scenario": "Recipe timer between pours, no Bluetooth scale",
+      "sha256": "81a7c2823d2e2f6422859bb78980f61dfdc47e200071e45f57647d600c1e90c9",
+      "dimensions": [
+        1206,
+        2622
+      ],
+      "ui_mode": "recipe-wait",
+      "platform": "iPhone 17 Pro Simulator, iOS 26.4",
+      "language": "en",
+      "capture_date": "2026-12-25",
+      "build": "26122514 Release",
+      "capture_method": "Original simulator PNG from the running app with NO BT SCALE enabled.",
+      "data_source": "Bundled James Hoffmann One-Cup V60 15g template. Production timer, weight and flow are plan values, not recorded measurements. See BeanZen/progress/2026-12-25-live-steps.md.",
+      "physical_ble_connection": false,
+      "visual_review": {
+        "image_sha256": "81a7c2823d2e2f6422859bb78980f61dfdc47e200071e45f57647d600c1e90c9",
+        "visible_features": [
+          "timer 0:18.3",
+          "50 g",
+          "15 g dose",
+          "WAIT 0:27",
+          "step 2 of 7 until 0:45",
+          "weight and flow charts",
+          "pause button"
+        ],
+        "method": "Full PNG inspected for labels, units, results and personal data.",
+        "website_review": {
+          "engine": "Chromium",
+          "viewports_px": [
+            390,
+            1280
+          ],
+          "visible_features_confirmed": true,
+          "presentation": "Entire screen"
+        }
+      }
+    },
+    {
+      "filename": "beanzen-recipe-wait-261225-ios-ru.png",
+      "scenario": "Recipe timer between pours, no Bluetooth scale",
+      "sha256": "49a0046cc27028b3893d4b273909d87c15058bfe14e43b02e6137595eeed29d8",
+      "dimensions": [
+        1206,
+        2622
+      ],
+      "ui_mode": "recipe-wait",
+      "platform": "iPhone 17 Pro Simulator, iOS 26.4",
+      "language": "ru",
+      "capture_date": "2026-12-25",
+      "build": "26122514 Release",
+      "capture_method": "Original simulator PNG from the running app with NO BT SCALE enabled.",
+      "data_source": "Bundled James Hoffmann One-Cup V60 15g template. Production timer, weight and flow are plan values, not recorded measurements. See BeanZen/progress/2026-12-25-live-steps.md.",
+      "physical_ble_connection": false,
+      "visual_review": {
+        "image_sha256": "49a0046cc27028b3893d4b273909d87c15058bfe14e43b02e6137595eeed29d8",
+        "visible_features": [
+          "timer 0:18.3",
+          "50 g",
+          "15 g dose",
+          "WAIT 0:27",
+          "step 2 of 7 until 0:45",
+          "weight and flow charts",
+          "pause button"
+        ],
+        "method": "Full PNG inspected for labels, units, results and personal data.",
+        "website_review": {
+          "engine": "Chromium",
+          "viewports_px": [
+            390,
+            1280
+          ],
+          "visible_features_confirmed": true,
+          "presentation": "Entire screen"
+        }
+      }
+    },
+    {
+      "filename": "beanzen-recipe-grind-261226-ios-en.png",
+      "scenario": "Read-only recipe grinder and grind calculation",
+      "sha256": "b2e31614dc946702063223cdceee7a50cfdec658c5141c21b74bd0bcecd81f07",
+      "dimensions": [
+        1206,
+        2622
+      ],
+      "ui_mode": "recipe-grind",
+      "platform": "iPhone 17 Pro Simulator, iOS 26.4",
+      "language": "en",
+      "capture_date": "2026-12-26",
+      "build": "26.12.26 working source, isolated SwiftUI simulator host",
+      "capture_method": "Unedited simctl PNG. Temporary host renders the production SwiftUI section with injected selection and input state, outside the surrounding card. No app source changes.",
+      "data_source": "Demo V60 from _data/roaster_inline_example.json. RecipeEquipmentForm, two models added from the app catalog 0.27 in an in-memory store.",
+      "physical_ble_connection": false,
+      "visual_review": {
+        "image_sha256": "b2e31614dc946702063223cdceee7a50cfdec658c5141c21b74bd0bcecd81f07",
+        "visible_features": [
+          "Mahlkönig EK43 10.0, 569 µm",
+          "Comandante C40 MK4 ≈ 21 (576 µm)",
+          "Timemore C5 ESP ≈ 1.3.3 (572 µm)"
+        ],
+        "method": "Full PNG inspected for labels, units, results and personal data.",
+        "website_review": {
+          "engine": "Chromium",
+          "viewports_px": [
+            390,
+            1280
+          ],
+          "visible_features_confirmed": true,
+          "presentation": "Section shown through its final row, unused bottom space clipped by CSS. Link opens the original PNG."
+        }
+      }
+    },
+    {
+      "filename": "beanzen-recipe-grind-261226-ios-ru.png",
+      "scenario": "Read-only recipe grinder and grind calculation",
+      "sha256": "9f343bf80397be221d3827c4a3dc38d93089086283328e650da10e40702a003e",
+      "dimensions": [
+        1206,
+        2622
+      ],
+      "ui_mode": "recipe-grind",
+      "platform": "iPhone 17 Pro Simulator, iOS 26.4",
+      "language": "ru",
+      "capture_date": "2026-12-26",
+      "build": "26.12.26 working source, isolated SwiftUI simulator host",
+      "capture_method": "Unedited simctl PNG. Temporary host renders the production SwiftUI section with injected selection and input state, outside the surrounding card. No app source changes.",
+      "data_source": "Demo V60 from _data/roaster_inline_example.json. RecipeEquipmentForm, two models added from the app catalog 0.27 in an in-memory store.",
+      "physical_ble_connection": false,
+      "visual_review": {
+        "image_sha256": "9f343bf80397be221d3827c4a3dc38d93089086283328e650da10e40702a003e",
+        "visible_features": [
+          "Mahlkönig EK43 10.0, 569 µm",
+          "Comandante C40 MK4 ≈ 21 (576 µm)",
+          "Timemore C5 ESP ≈ 1.3.3 (572 µm)"
+        ],
+        "method": "Full PNG inspected for labels, units, results and personal data.",
+        "website_review": {
+          "engine": "Chromium",
+          "viewports_px": [
+            390,
+            1280
+          ],
+          "visible_features_confirmed": true,
+          "presentation": "Section shown through its final row, unused bottom space clipped by CSS. Link opens the original PNG."
+        }
+      }
+    },
+    {
+      "filename": "beanzen-grind-converter-261226-ios-en.png",
+      "scenario": "Manual conversion in grinder card",
+      "sha256": "fdfb23f809bae1c7a6530eaf9a51e8c6a67f1656cc7862982fd8b5848260dc24",
+      "dimensions": [
+        1206,
+        2622
+      ],
+      "ui_mode": "grind-converter",
+      "platform": "iPhone 17 Pro Simulator, iOS 26.4",
+      "language": "en",
+      "capture_date": "2026-12-26",
+      "build": "26.12.26 working source, isolated SwiftUI simulator host",
+      "capture_method": "Unedited simctl PNG. Temporary host renders the production SwiftUI section with injected selection and input state, outside the surrounding card. No app source changes.",
+      "data_source": "GrindConverterSection with catalog models 0.27, 20 clicks from the C40 MK4 example entered through GrindConverter.setSetting. No readings or personal calibrations.",
+      "physical_ble_connection": false,
+      "visual_review": {
+        "image_sha256": "fdfb23f809bae1c7a6530eaf9a51e8c6a67f1656cc7862982fd8b5848260dc24",
+        "visible_features": [
+          "Comandante C40 MK4 20, 548 µm",
+          "Timemore C5 ESP 1.3.0, 546 µm",
+          "computed fields in blue",
+          "approximate gap notice"
+        ],
+        "method": "Full PNG inspected for labels, units, results and personal data.",
+        "website_review": {
+          "engine": "Chromium",
+          "viewports_px": [
+            390,
+            1280
+          ],
+          "visible_features_confirmed": true,
+          "presentation": "Section shown through its final row, unused bottom space clipped by CSS. Link opens the original PNG."
+        }
+      }
+    },
+    {
+      "filename": "beanzen-grind-converter-261226-ios-ru.png",
+      "scenario": "Manual conversion in grinder card",
+      "sha256": "c095101c5e81b7974f3c015178ba80d495dbadf3f73599173ccb4bce5f0fdef4",
+      "dimensions": [
+        1206,
+        2622
+      ],
+      "ui_mode": "grind-converter",
+      "platform": "iPhone 17 Pro Simulator, iOS 26.4",
+      "language": "ru",
+      "capture_date": "2026-12-26",
+      "build": "26.12.26 working source, isolated SwiftUI simulator host",
+      "capture_method": "Unedited simctl PNG. Temporary host renders the production SwiftUI section with injected selection and input state, outside the surrounding card. No app source changes.",
+      "data_source": "GrindConverterSection with catalog models 0.27, 20 clicks from the C40 MK4 example entered through GrindConverter.setSetting. No readings or personal calibrations.",
+      "physical_ble_connection": false,
+      "visual_review": {
+        "image_sha256": "c095101c5e81b7974f3c015178ba80d495dbadf3f73599173ccb4bce5f0fdef4",
+        "visible_features": [
+          "Comandante C40 MK4 20, 548 µm",
+          "Timemore C5 ESP 1.3.0, 546 µm",
+          "computed fields in blue",
+          "approximate gap notice"
+        ],
+        "method": "Full PNG inspected for labels, units, results and personal data.",
+        "website_review": {
+          "engine": "Chromium",
+          "viewports_px": [
+            390,
+            1280
+          ],
+          "visible_features_confirmed": true,
+          "presentation": "Section shown through its final row, unused bottom space clipped by CSS. Link opens the original PNG."
+        }
+      }
     }
   ],
   "rejected_primary_screenshots": [

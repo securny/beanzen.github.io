@@ -1,0 +1,92 @@
+{
+  "schemaVersion": "0.8",
+  "coffee": [
+    {
+      "id": "019a55b0-0000-7000-8000-000000000001",
+      "name": "Sidamo",
+      "roaster": "Sample",
+      "beans": [
+        {
+          "country": "ET",
+          "processing": "washed"
+        }
+      ]
+    },
+    {
+      "id": "019a55b0-0000-7000-8000-000000000002",
+      "name": "Bensa",
+      "roaster": "Sample",
+      "beans": [
+        {
+          "country": "ET"
+        }
+      ]
+    }
+  ],
+  "recipes": [
+    {
+      "id": "019a55b0-0000-7000-8000-000000000003",
+      "name": "Pulsar",
+      "method": "filter",
+      "dose": 16,
+      "finalWeight": 250,
+      "brewTime": 150,
+      "steps": [
+        {
+          "time": 0,
+          "action": "pour",
+          "duration": 90,
+          "target": {
+            "weight": 250
+          }
+        }
+      ],
+      "recommendedFor": {
+        "coffeeIds": [
+          "019a55b0-0000-7000-8000-000000000002",
+          "019a55b0-0000-7000-8000-000000000001"
+        ],
+        "filters": [
+          {
+            "bean": {
+              "country": [
+                "ET"
+              ],
+              "processing": [
+                "washed"
+              ]
+            }
+          },
+          {
+            "bean": {
+              "country": [
+                "CO"
+              ],
+              "processing": [
+                "natural"
+              ]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "019a55b0-0000-7000-8000-000000000004",
+      "name": "Filter",
+      "method": "filter",
+      "dose": 15,
+      "finalWeight": 240,
+      "brewTime": 120,
+      "steps": [
+        {
+          "time": 0,
+          "duration": 85,
+          "action": "pour",
+          "target": {
+            "weight": 240
+          }
+        }
+      ]
+    }
+  ]
+}

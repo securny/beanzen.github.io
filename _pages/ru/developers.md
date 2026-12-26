@@ -2,13 +2,13 @@
 layout: page
 title: "Beanzen Brew Profile"
 seo_title: "Beanzen Brew Profile — формат JSON для кофейных приложений"
-description: "Передавайте рецепты, профили эспрессо-машин и историю завариваний между приложениями. Скачайте JSON Schema 0.7 и примеры или попробуйте конвертер профилей."
+description: "Передавайте рецепты, профили эспрессо-машин и историю завариваний между приложениями. Скачайте JSON Schema 0.8 и примеры или попробуйте конвертер профилей."
 intro: "Открытый формат JSON для обмена рецептами, профилями эспрессо-машин и историей завариваний. Два приложения могут обмениваться файлами напрямую. Устанавливать Beanzen для этого не нужно."
 lang: ru
 key: developers
 permalink: /ru/developers/
 actions:
-  - { title: "Скачать JSON Schema", url: "/assets/roasters/developer/brew-profile-0.7.ru.schema.json", download: true }
+  - { title: "Скачать JSON Schema", url: "/assets/roasters/developer/brew-profile-0.8.ru.schema.json", download: true }
   - { title: "Открыть конвертер профилей", url: "/ru/developers/#converter" }
 ---
 
@@ -66,7 +66,7 @@ actions:
 ## Как подключить формат
 {: #integration}
 
-1. Скачайте [JSON Schema 0.7]({{ '/assets/roasters/developer/brew-profile-0.7.ru.schema.json' | relative_url }}). Укажите в документе `"schemaVersion": "0.7"` и добавьте хотя бы один из трёх списков ниже.
+1. Скачайте [JSON Schema 0.8]({{ '/assets/roasters/developer/brew-profile-0.8.ru.schema.json' | relative_url }}). Укажите в документе `"schemaVersion": "0.8"` и добавьте хотя бы один из трёх списков ниже.
 2. Назначьте каждой записи постоянный UUIDv7. При повторном экспорте сохраняйте ID и все незнакомые поля внутри `extensions`.
 3. Проверьте документ валидатором JSON Schema Draft 2020-12. Отдельно проверьте уникальность ID в каждом списке и убедитесь, что все ссылки по ID ведут на записи в том же файле.
 
@@ -102,3 +102,7 @@ actions:
 - **Gaggiuino** — [каталог SproFiler](https://sprofiler.io/community-profiles).
 - **GaggiMate** — [примеры в руководстве по профилям](https://docs.gaggimate.eu/docs/profiles/#profile-recommendations).
 - **Decent Espresso** — в Visualizer откройте запись шота и скачайте профиль в формате JSON v2, если он доступен. Для запроса `/shots/{id}/profile` укажите `format=json`. [Документация Visualizer API](https://apidocs.visualizer.coffee/) · [Исходный код](https://github.com/miharekar/visualizer).
+
+В одном профиле могут быть несколько лотов и независимых рецептов. Укажите в `coffee[].recipeIds` рецепты для конкретного лота. Для обратного направления используйте `recipes[].recommendedFor.coffeeIds`. Достаточно совпадения лота или любого из фильтров `recommendedFor.filters`. В фильтре должны совпасть все заданные поля одного кофе и одного зерна. Внутри поля достаточно любого значения. Пропустите `recommendedFor` для универсального рецепта. У каждой позиции и рецепта должен быть постоянный UUIDv7. Все ссылки должны разрешаться в текущем документе.
+
+[Скачать пример смешанного профиля]({{ '/assets/roasters/developer/mixed-profile-0.8.json' | relative_url }})

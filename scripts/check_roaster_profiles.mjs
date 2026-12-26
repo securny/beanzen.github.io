@@ -13,7 +13,7 @@ test("accepts existing coffee and catalog QR profiles", () => {
   const catalog = inspectProfile(JSON.stringify({ schemaVersion: demo.schemaVersion, recipes }));
   assert.deepEqual(catalog.recipes.map(recipe => recipe.name), ["Demo V60", "Demo French press", "Demo Drip Bag"]);
   assert.equal(catalog.coffee, undefined);
-  for (const schemaVersion of ["0.5", "0.6", "0.7"]) {
+  for (const schemaVersion of ["0.5", "0.6", "0.7", "0.8"]) {
     const profile = inspectProfile(JSON.stringify({ ...demo, schemaVersion }));
     assert.equal(profile.coffee.name, "Beanzen Demo Coffee");
     assert.equal(profile.recipes.length, 2);
@@ -28,7 +28,7 @@ test("supports 0.7 profiles without inferring a timeline", () => {
   assert.equal(steps[2].time, undefined);
   assert.equal(steps[2].target.brewRatio, 16);
   assert.ok(inspectProfile(read("assets/developers/examples/beanzen.json")).recipes.length);
-  assert.throws(() => inspectProfile(filter.replace('"0.7"', '"0.8"')), /version/);
+  assert.throws(() => inspectProfile(filter.replace('"0.7"', '"0.9"')), /version/);
   const doc = JSON.parse(filter);
   delete doc.recipes[0].steps[1].duration;
   assert.ok(inspectProfile(JSON.stringify(doc)).errors);
@@ -88,10 +88,10 @@ test("water components require a substance, concentration and explicit unit", ()
   assert.throws(build, /compoundLimit/);
 });
 
-test("builder exports 0.7 preparation in order without changing timed steps", () => {
+test("builder exports 0.6 preparation in order without changing timed steps", () => {
   const { recipe, build } = builderRecipe();
   const profile = build();
-  assert.equal(profile.schemaVersion, "0.7");
+  assert.equal(profile.schemaVersion, "0.6");
   const html = htmlBlock(profile);
   assert.ok(!html.includes("<filter>"));
   const json = html.slice(html.indexOf("{"), html.lastIndexOf("}") + 1);
@@ -133,7 +133,7 @@ test("recipes-only HTML imports independent recipes, authors and preparation in 
   second.values.recipeName = "V60 iced";
   const profile = buildProfile(null, [], [recipe, second]);
   assert.deepEqual(Object.keys(profile), ["schemaVersion", "recipes"]);
-  assert.equal(profile.schemaVersion, "0.7");
+  assert.equal(profile.schemaVersion, "0.6");
   const html = htmlBlock(profile);
   assert.equal(html.match(/<\/script>/g).length, 1);
   const parsed = inspectProfile(html.slice(html.indexOf("{"), html.lastIndexOf("}") + 1));
@@ -168,4 +168,58 @@ test("coffee mode retains required details, optional recipes and exact reference
   for (const field of ["name", "roaster"]) {
     assert.throws(() => buildProfile({ ...coffee, values: { ...coffee.values, [field]: "" } }, [], [recipe]), /requiredField/);
   }
+});
+
+test("0.8 keeps ordered coffee references, independent recipes and alternative filters", () => {
+  const doc = JSON.parse(read("assets/roasters/developer/mixed-profile-0.8.json"));
+  const check = () => inspectProfile(JSON.stringify(doc));
+  const [a, b] = doc.coffee;
+  const [g, r] = doc.recipes;
+  assert.equal(check().coffees.length, 2);
+  assert.equal(check().coffee, undefined);
+  assert.deepEqual(check().recipes[0].recommendedFor.coffeeIds, [b.id, a.id]);
+  a.recipeIds = [g.id];
+  assert.equal(check().recipes.length, 2);
+  b.recipeIds = [r.id, r.id];
+  assert.throws(check, /refs/);
+  delete b.recipeIds;
+  g.recommendedFor.coffeeIds.push(a.id.toUpperCase());
+  assert.throws(check, /refs/);
+  g.recommendedFor.coffeeIds = [r.id];
+  assert.throws(check, /refs/);
+  delete g.recommendedFor.coffeeIds;
+  assert.equal(check().recipes[0].recommendedFor.filters.length, 2);
+  g.recommendedFor.filters = [{}];
+  assert.ok(check().errors);
+  g.recommendedFor = { bean: { country: ["ET"] } };
+  assert.ok(check().errors);
+  doc.schemaVersion = "0.7";
+  assert.equal(check().recipes.length, 2);
+  b.id = a.id;
+  assert.throws(check, /duplicateID/);
+});
+
+test("builder chooses the oldest compatible simple format and 0.8 for mixed documents", () => {
+  const { recipe } = builderRecipe();
+  const demo = JSON.parse(read("assets/roasters/developer/mixed-profile-0.8.json"));
+  const lots = demo.coffee.map(values => ({ values, origins: [] }));
+  recipe.preparation = [];
+  assert.equal(buildProfile(null, [], [recipe]).schemaVersion, "0.5");
+  recipe.filters = demo.recipes[0].recommendedFor.filters.slice(0, 1);
+  const legacy = buildProfile(null, [], [recipe]);
+  assert.equal(legacy.schemaVersion, "0.5");
+  assert.deepEqual(legacy.recipes[0].recommendedFor, recipe.filters[0]);
+  recipe.links = ["", "coffee"];
+  recipe.filters = demo.recipes[0].recommendedFor.filters;
+  const doc = buildProfile(lots, [], [recipe]);
+  assert.equal(doc.schemaVersion, "0.8");
+  assert.deepEqual(inspectProfile(JSON.stringify(doc)).recipes[0].recommendedFor,
+    { coffeeIds: [lots[1].values.id], filters: recipe.filters });
+  assert.ok(doc.coffee.every(lot => !lot.recipeIds));
+  recipe.links = ["both", "recipe"];
+  const both = buildProfile(lots, [], [recipe]);
+  assert.deepEqual(both.coffee.map(lot => lot.recipeIds), [[recipe.values.id], [recipe.values.id]]);
+  recipe.links = [""];
+  delete recipe.filters;
+  assert.equal(buildProfile([lots[0]], [], [recipe]).schemaVersion, "0.8");
 });

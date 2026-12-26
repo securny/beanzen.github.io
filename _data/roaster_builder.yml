@@ -1,4 +1,20 @@
 en:
+  addCoffee: + Add coffee
+  removeCoffee: Remove coffee
+  recommended: Recommended coffee
+  coffeeToRecipe: Recipe for this coffee
+  recipeToCoffee: Coffee in this recipe
+  bothWays: Link both ways
+  independent: No link
+  addFilter: + Add alternative filter
+  removeFilter: Remove filter
+  addValue: Add another value
+  removeValue: Remove
+  elevationMin: Elevation from, m
+  elevationMax: Elevation to, m
+  emptyFilter: Enter at least one condition or remove the filter.
+  filterRange: The second elevation must be at least the first.
+  invalidProfile: Check the profile fields against the schema.
   profileMode: What to include in the HTML
   withCoffee: Coffee and recipes
   recipesOnly: Recipes only
@@ -216,6 +232,22 @@ en:
     - title: "Equipment"
       fields: "Brewer and grinder models, grind settings for a selected grinder, and water templates."
 ru:
+  addCoffee: + Добавить кофе
+  removeCoffee: Убрать кофе
+  recommended: Рекомендуемый кофе
+  coffeeToRecipe: Рецепт внутри кофе
+  recipeToCoffee: Кофе внутри рецепта
+  bothWays: Связать в обе стороны
+  independent: Без связи
+  addFilter: + Добавить фильтр
+  removeFilter: Убрать фильтр
+  addValue: Добавить значение
+  removeValue: Убрать
+  elevationMin: Высота от, м
+  elevationMax: Высота до, м
+  emptyFilter: Задайте хотя бы одно условие или уберите фильтр.
+  filterRange: Верхняя граница высоты должна быть не ниже нижней.
+  invalidProfile: Проверьте поля по схеме профиля.
   profileMode: Что включить в HTML
   withCoffee: Кофе и рецепты
   recipesOnly: Только рецепты

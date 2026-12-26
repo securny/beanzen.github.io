@@ -2,15 +2,16 @@
 
 Use the existing product URL behind the bag QR code. Export the coffee and its recipes from the store’s records when rendering that page or serving a JSON endpoint.
 
-Set `"schemaVersion": "0.7"` in the profile. Use the same schema for coffee, recipes with preparation steps and machine profiles.
+Use 0.8 for mixed profiles, references from recipes to coffees, or multiple filters. For simple profiles, the builder chooses the earliest compatible version to support older apps. For a 0.8 profile, set `"schemaVersion": "0.8"`.
 
-- [Beanzen Brew Profile 0.7 schema](https://beanzen.ru/assets/roasters/developer/brew-profile-0.7.schema.json)
+- [Beanzen Brew Profile 0.8 schema](https://beanzen.ru/assets/roasters/developer/brew-profile-0.8.schema.json)
+- [Download a mixed profile](https://beanzen.ru/assets/roasters/developer/mixed-profile-0.8.json)
 - [Coffee with two recipes](https://beanzen.ru/assets/roasters/developer/coffee-with-recipes.json)
 - [Recipe with preparation steps](https://beanzen.ru/assets/roasters/developer/recipe-with-preparation.json)
 - Browser checker: https://beanzen.ru/roasters/developers/#check
 - Task for a coding agent — https://beanzen.ru/roasters/developers/#agent
 
-Return the complete profile as UTF-8 JSON over HTTPS. Associate the schema with the JSON file in your editor. For a product page, include exactly one coffee, its `beans` and its linked recipes. Store stable UUIDv7 identifiers in your data. The set of `coffee[0].recipeIds` must equal the set of recipe IDs in the document. If the product has no recipes, leave out both `recipes` and `recipeIds`. For a recipes-only catalog, leave out `coffee`.
+Serve the complete UTF-8 JSON over HTTPS. One profile can contain multiple coffees and independent recipes. Use `coffee[].recipeIds` to list recipes under a coffee. Use `recipes[].recommendedFor.coffeeIds` to list coffees under a recipe. Match any explicit coffee or any of the alternative `recommendedFor.filters`. Within a filter, match every specified field on the same coffee and bean. Any value within a field suffices. Omit `recommendedFor` for a universal recipe. Give each item a stable UUIDv7 and resolve all links within this document.
 
 List preparation steps first in `steps`, in the order they happen. Give each an `action` and an optional `comment`. Start the first brewing step at `"time": 0`.
 

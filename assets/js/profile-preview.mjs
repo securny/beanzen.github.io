@@ -46,7 +46,7 @@ function summaryText(...parts) {
   return parts.filter(part => part !== undefined && part !== "").join(" · ");
 }
 
-export function renderPhonePreview(screen, { coffee, recipes }, { copy, labels, catalogs, safeURL, loadPhoto }) {
+export function renderPhonePreview(screen, { coffee, coffees = coffee ? [coffee] : [], recipes }, { copy, labels, catalogs, safeURL, loadPhoto }) {
   const { fields } = copy;
   const numbers = new Intl.NumberFormat(document.documentElement.lang, { maximumSignificantDigits: 8 });
   const plurals = new Intl.PluralRules(document.documentElement.lang);
@@ -66,7 +66,7 @@ export function renderPhonePreview(screen, { coffee, recipes }, { copy, labels, 
     return anchor;
   }
 
-  function renderCoffee(card) {
+  function renderCoffee(card, coffee) {
     const roast = lookup(catalogs.roast, coffee.roast);
     card.append(heading(coffee.name || copy.coffee, summaryText(coffee.roaster, roast)));
 
@@ -226,33 +226,94 @@ export function renderPhonePreview(screen, { coffee, recipes }, { copy, labels, 
   }
 
   const profile = element("div");
-  if (coffee) renderCoffee(profile);
-  else profile.append(heading(labels.catalog));
-
-  const list = element("div", undefined, "profileRows");
-  if (!recipes.length) list.append(element("p", labels.noRecipes, "profilePhoneEntry"));
+  const lots = new Map(coffees.map(item => [item.id.toLowerCase(), item]));
+  const plans = new Map(recipes.map(item => [item.id.toLowerCase(), item]));
+  const isCoffee = item => lots.get(item.id.toLowerCase()) === item;
+  const children = item => isCoffee(item)
+    ? (item.recipeIds ?? []).map(id => plans.get(id.toLowerCase()))
+    : (item.recommendedFor?.coffeeIds ?? []).map(id => lots.get(id.toLowerCase()));
+  const all = [...coffees, ...recipes];
+  const nested = new Set(all.flatMap(children));
+  const mutual = new Set();
   for (const recipe of recipes) {
-    const button = element("button", undefined, "profilePhoneRecipe");
-    button.type = "button";
-    button.append(element("span", name(recipe)));
-    button.append(element("small", recipeSubtitle(recipe)));
-    button.addEventListener("click", () => {
-      const scroll = screen.scrollTop;
-      const page = renderRecipe(recipe, () => {
-        screen.replaceChildren(profile);
-        button.focus({ preventScroll: true });
-        screen.scrollTop = scroll;
-      });
-      screen.replaceChildren(page);
-      screen.scrollTop = 0;
-      const title = page.querySelector("h4");
-      title.tabIndex = -1;
-      title.focus({ preventScroll: true });
-    });
-    list.append(button);
+    const recommended = new Set(children(recipe));
+    for (const lot of recommended) {
+      if (children(lot).includes(recipe)) {
+        mutual.add(recipe);
+        mutual.add(lot);
+      }
+    }
   }
-  if (coffee) profile.append(section(copy.recipes, list));
-  else profile.append(list);
+  const roots = all.filter(item => !nested.has(item) || mutual.has(item));
+  const visited = new Set();
+  function show(item, origin, ancestors) {
+    const path = new Set(ancestors).add(item);
+    const previous = screen.firstElementChild;
+    const scroll = screen.scrollTop;
+    const back = () => {
+      screen.replaceChildren(previous);
+      origin.focus({ preventScroll: true });
+      screen.scrollTop = scroll;
+    };
+    let page;
+    if (isCoffee(item)) {
+      page = element("div");
+      const action = element("button", labels.back, "profilePhoneBack");
+      action.type = "button";
+      action.addEventListener("click", back);
+      page.append(action);
+      renderCoffee(page, item);
+    } else {
+      page = renderRecipe(item, back);
+      const rec = item.recommendedFor;
+      const filters = rec?.filters ?? (rec?.bean || rec?.coffee ? [rec] : []);
+      filters.forEach((filter, i) => {
+        const entries = Object.entries({ ...filter.coffee, ...filter.bean }).map(([key, values]) =>
+          [fields[key] ?? copy.elevationMin, key === "elevation" ? range(values) + " m" :
+            values.map(v => lookup(catalogs[key] ?? {}, v)).join(", ")]);
+        appendRows(page, copy.recommended + (filters.length > 1 ? " " + (i + 1) : ""), entries);
+      });
+    }
+    const related = children(item).filter(child => !path.has(child));
+    if (related.length) page.append(section(isCoffee(item) ? copy.recipes : copy.recommended, list(related, path)));
+    screen.replaceChildren(page);
+    screen.scrollTop = 0;
+    const title = page.querySelector("h4");
+    title.tabIndex = -1;
+    title.focus({ preventScroll: true });
+  }
+  function list(items, ancestors = []) {
+    const body = element("div", undefined, "profileRows");
+    for (const item of items) {
+      const button = element("button", undefined, "profilePhoneRecipe");
+      button.type = "button";
+      button.append(element("span", isCoffee(item) ? item.name || copy.coffee : name(item)));
+      button.append(element("small", isCoffee(item) ? summaryText(copy.coffee, item.roaster) : recipeSubtitle(item)));
+      button.addEventListener("click", () => show(item, button, ancestors));
+      body.append(button);
+    }
+    return body;
+  }
+  if (coffee && roots.length === 1 && roots[0] === coffee && children(coffee).length === recipes.length) {
+    renderCoffee(profile, coffee);
+    const rows = list(children(coffee));
+    if (!recipes.length) rows.append(element("p", labels.noRecipes, "profilePhoneEntry"));
+    profile.append(section(copy.recipes, rows));
+  } else {
+    profile.append(heading(coffees.length ? summaryText(copy.coffee, copy.recipes) : labels.catalog));
+    const groups = element("div");
+    function group(item) {
+      const related = children(item);
+      const block = list([item]);
+      if (related.length) block.append(section(isCoffee(item) ? copy.recipes : copy.recommended, list(related)));
+      groups.append(block);
+      visited.add(item);
+      related.forEach(child => visited.add(child));
+    }
+    for (const item of roots) group(item);
+    for (const item of all) if (!visited.has(item)) group(item);
+    profile.append(groups);
+  }
   screen.replaceChildren(profile);
   screen.scrollTop = 0;
 }
