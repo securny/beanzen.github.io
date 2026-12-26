@@ -104,9 +104,9 @@
       }
     },
     {
-      "filename": "beanzen-recipe-guidance-261226-ios-en.png",
-      "scenario": "Running filter brew with the recorded four-step plan and weight samples.",
-      "sha256": "bdb43ab639ae284f5a201e0f80d48f45b4b77369c26aaae927b1cfe73d419029",
+      "filename": "beanzen-recipe-guidance-step3-261226-ios-en.png",
+      "scenario": "Third pour of four in a recorded filter brew. The circular prompt is centered on the screen.",
+      "sha256": "95c6c5aa41d7fa11d443274c03ae7d926e08597a2b82e94039d5ca87234d423b",
       "dimensions": [
         1206,
         2622
@@ -117,17 +117,17 @@
       "capture_date": "2026-12-26",
       "build": "26.12.26 working source, isolated SwiftUI simulator host",
       "capture_method": "Unedited simctl PNG from native production views in a temporary host.",
-      "data_source": "Authorized iPhone journal backup from 2026-12-02, filtered to five records and their photos. Production BrewView. Simulated scale connection, controlled clock and recorded weight samples passed through BluetoothManager.recordWeight and BrewSession.onWeightTick.",
+      "data_source": "Authorized filter record and recipe from the 2026-12-02 iPhone journal via the four-brew fixture. Production BrewView, simulated connection and clock. Original samples replayed through BluetoothManager.recordWeight and BrewSession.onWeightTick.",
       "playback": true,
       "physical_ble_connection": false,
       "visual_review": {
-        "image_sha256": "bdb43ab639ae284f5a201e0f80d48f45b4b77369c26aaae927b1cfe73d419029",
+        "image_sha256": "95c6c5aa41d7fa11d443274c03ae7d926e08597a2b82e94039d5ca87234d423b",
         "visible_features": [
           "pour_circle",
-          "+42.7g",
-          "step_2_of_4",
-          "57.3g",
-          "100g_target",
+          "+30.4g",
+          "step_3_of_4",
+          "144.6g",
+          "175g_target",
           "plan_and_actual_weight",
           "flow_chart",
           "pause"
@@ -144,9 +144,9 @@
       }
     },
     {
-      "filename": "beanzen-recipe-guidance-261226-ios-ru.png",
-      "scenario": "Running filter brew with the recorded four-step plan and weight samples.",
-      "sha256": "d939dc173a50202ef1b573276e138c209cb7bff241fc1122d33e5b661dcd64ce",
+      "filename": "beanzen-recipe-guidance-step3-261226-ios-ru.png",
+      "scenario": "Third pour of four in a recorded filter brew. The circular prompt is centered on the screen.",
+      "sha256": "956709cccd8132f7e7bdbf3754beb47960df8a6c121615f5e1050cc7b77736b9",
       "dimensions": [
         1206,
         2622
@@ -157,17 +157,17 @@
       "capture_date": "2026-12-26",
       "build": "26.12.26 working source, isolated SwiftUI simulator host",
       "capture_method": "Unedited simctl PNG from native production views in a temporary host.",
-      "data_source": "Authorized iPhone journal backup from 2026-12-02, filtered to five records and their photos. Production BrewView. Simulated scale connection, controlled clock and recorded weight samples passed through BluetoothManager.recordWeight and BrewSession.onWeightTick.",
+      "data_source": "Authorized filter record and recipe from the 2026-12-02 iPhone journal via the four-brew fixture. Production BrewView, simulated connection and clock. Original samples replayed through BluetoothManager.recordWeight and BrewSession.onWeightTick.",
       "playback": true,
       "physical_ble_connection": false,
       "visual_review": {
-        "image_sha256": "d939dc173a50202ef1b573276e138c209cb7bff241fc1122d33e5b661dcd64ce",
+        "image_sha256": "956709cccd8132f7e7bdbf3754beb47960df8a6c121615f5e1050cc7b77736b9",
         "visible_features": [
           "pour_circle",
-          "+42.7g",
-          "step_2_of_4",
-          "57.3g",
-          "100g_target",
+          "+30.4g",
+          "step_3_of_4",
+          "144.6g",
+          "175g_target",
           "plan_and_actual_weight",
           "flow_chart",
           "pause"
@@ -931,5 +931,5 @@
       "reason": "Bookoo weight-only replay rendered in GaggiMate machine mode. The ordinary-scale flow chart is absent. Reject as the primary scale scenario even if renamed."
     }
   ],
-  "updated_at_utc": "2026-12-26T14:49:38.713081+00:00"
+  "updated_at_utc": "2026-12-26T14:58:10.380660+00:00"
 }
