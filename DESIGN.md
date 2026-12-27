@@ -186,8 +186,8 @@ Raw hero screenshots use hero-screen, gallery screenshots gallery-screen, with t
 
 ## Components
 
-- **Android Alpha:** use a native disclosure, collapsed by default. Inside it, show the Google Play account guidance above a numbered list of three underlined links. Use the same order in both languages. Keep the workflow link below the list.
-- **Secondary exploration link:** underlined blue link with no filled container; leads to the illustrated brewing workflow immediately after the hero. Public App Store and Google Play badges remain conditional on verified configured URLs; both are currently absent.
+- The Android button opens Beanzen in Google Play. Keep it alongside the iPhone TestFlight button, with the same size and external link icon.
+- **Secondary exploration link:** underlined blue link with no filled container; leads to the illustrated brewing workflow immediately after the hero. Show the App Store badge only when its public URL is verified.
 - **Navigation:** The header links to the app, roasters and third-party developers. The homepage and app information pages also provide links to Features, Scales, Guide and Support. The active audience and current page use an underline; the current language also uses weight (800). Home defaults use Navigation text; reading pages use Muted text. Language links target equivalent pages.
 - **Audience actions:** The roaster and developer pages place their main tools next to the introductory text. Each uses the existing blue primary action with a secondary text link.
 - **Native captures:** preserve the original PNGs. The primary ordinary-scale image and the recipe guidance image render recorded measurements through the same native brewing views. The saved espresso uses the same journal entry as the ordinary-scale image and the homepage share JPEG. Dimensions, sample counts, simulator injection and image checks are recorded per asset in docs/screenshot-provenance.json.
@@ -209,7 +209,7 @@ All keyboard targets use a visible outline (3px solid Focus, offset 5px). Links 
 - **Do** keep English and Russian layouts equivalent and allow navigation to wrap.
 - **Do** preserve visible focus, the skip link, meaningful alt text and reduced-motion behavior.
 - **Do** keep screenshot provenance accurate in docs/screenshot-provenance.json. Use short captions only when they help identify the screen or mode.
-- **Do** keep Android testing, support and conditional store badges distinct.
+- **Do** keep installation and support links distinct.
 
 ### Don't:
 

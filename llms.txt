@@ -8,7 +8,7 @@ permalink: /llms.txt
 
 ## English
 
-- [Beanzen]({{ '/' | absolute_url }}): App overview, [iPhone beta via TestFlight]({{ site.testflight_link }}) and Android alpha access.
+- [Beanzen]({{ '/' | absolute_url }}): App overview, [iPhone beta via TestFlight]({{ site.testflight_link }}) and [Android on Google Play]({{ site.playstore_link }}).
 - [Coffee recipes]({{ '/recipes/' | absolute_url }}) — how Beanzen adjusts pours to your dose and guides you through a recipe.
 - [Coffee water calculator]({{ '/water-calculator/' | absolute_url }}) — how Beanzen estimates hardness, alkalinity and TDS from water composition.
 - [Grind setting calculator]({{ '/grind-calculator/' | absolute_url }}) — how Beanzen matches settings across grinders in a recipe or in the grinder card.
@@ -25,7 +25,7 @@ permalink: /llms.txt
 
 Beanzen — журнал завариваний кофе для iOS и Android. Если обжарщик опубликовал рецепт для Beanzen, отсканируйте QR-код на пачке. Заварите кофе с обычными или Bluetooth-весами и сохраните результат.
 
-- [Beanzen]({{ '/ru/' | absolute_url }}) — возможности приложения, [бета-версия для iPhone в TestFlight]({{ site.testflight_link }}) и альфа-версия для Android.
+- [Beanzen]({{ '/ru/' | absolute_url }}) — возможности приложения, [бета-версия для iPhone в TestFlight]({{ site.testflight_link }}) и [версия для Android в Google Play]({{ site.playstore_link }}).
 - [Рецепты кофе]({{ '/ru/recipes/' | absolute_url }}) — как Beanzen пересчитывает воду под вес кофе и подсказывает время вливаний.
 - [Калькулятор воды]({{ '/ru/water-calculator/' | absolute_url }}) — как Beanzen рассчитывает жёсткость, щёлочность и TDS по составу воды.
 - [Калькулятор помола]({{ '/ru/grind-calculator/' | absolute_url }}) — как пересчитать помол в рецепте и в карточке кофемолки.

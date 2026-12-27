@@ -297,12 +297,13 @@ def main():
                       f"{relative}: retain the import details and link to the comparison")
                 check(document.links.count("https://testflight.apple.com/join/rT7jxR2U") == 1,
                       f"{relative}: expected one Beanzen TestFlight invitation")
-                alpha = ["https://groups.google.com/g/beanzen-alpha",
-                         "https://play.google.com/apps/testing/ru.beanzen.app",
-                         "https://play.google.com/store/apps/details?id=ru.beanzen.app"]
-                check([url for url in document.links if url in alpha] == alpha
+                play = "https://play.google.com/store/apps/details?id=ru.beanzen.app"
+                check(document.links.count(play) == 1
                       and "https://github.com/securny/beanzen/releases" not in document.links,
-                      f"{relative}: expected Android Alpha group, opt-in and installation links in order")
+                      f"{relative}: expected one direct Beanzen installation link to Google Play")
+                check("android-alpha" not in document.ids and not any(
+                    url.startswith(("https://groups.google.com/g/beanzen-alpha", "https://play.google.com/apps/testing/"))
+                    for url in document.links), f"{relative}: remove Android testing links")
                 check('class="playStoreLink"' not in text and 'class="appStoreLink"' not in text,
                       f"{relative}: unverified store badge")
                 check("brew-image" in document.ids and "assets/share/beanzen-share-espresso.jpg" in text,
