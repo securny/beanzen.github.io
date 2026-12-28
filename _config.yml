@@ -4,12 +4,11 @@ page_title: Beanzen — Your brewing journal
 app_name: Beanzen
 app_icon: assets/appicon.png
 app_description: Connect your Bluetooth scale and keep a brewing journal.
-# Add only verified public store URLs. Empty values hide store badges.
+# Use verified public store URLs for both installation buttons.
 ios_app_id: ""
 ios_app_country: us
-appstore_link: ""
+appstore_link: "https://apps.apple.com/app/id6843057649"
 playstore_link: "https://play.google.com/store/apps/details?id=ru.beanzen.app"
-testflight_link: "https://testflight.apple.com/join/rT7jxR2U"
 enable_smart_app_banner: false
 your_name: Dmitry Berezkin
 email_address: hello@beanzen.ru

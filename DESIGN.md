@@ -186,8 +186,8 @@ Raw hero screenshots use hero-screen, gallery screenshots gallery-screen, with t
 
 ## Components
 
-- The Android button opens Beanzen in Google Play. Keep it alongside the iPhone TestFlight button, with the same size and external link icon.
-- **Secondary exploration link:** underlined blue link with no filled container; leads to the illustrated brewing workflow immediately after the hero. Show the App Store badge only when its public URL is verified.
+- The Android and iPhone buttons open Beanzen in Google Play and the App Store respectively. Keep them side by side with the same size and external link icon.
+- **Secondary exploration link:** underlined blue link with no filled container; leads to the illustrated brewing workflow immediately after the hero.
 - **Navigation:** The header links to the app, roasters and third-party developers. The homepage and app information pages also provide links to Features, Scales, Guide and Support. The active audience and current page use an underline; the current language also uses weight (800). Home defaults use Navigation text; reading pages use Muted text. Language links target equivalent pages.
 - **Audience actions:** The roaster and developer pages place their main tools next to the introductory text. Each uses the existing blue primary action with a secondary text link.
 - **Native captures:** preserve the original PNGs. The primary ordinary-scale image and the recipe guidance image render recorded measurements through the same native brewing views. The saved espresso uses the same journal entry as the ordinary-scale image and the homepage share JPEG. Dimensions, sample counts, simulator injection and image checks are recorded per asset in docs/screenshot-provenance.json.

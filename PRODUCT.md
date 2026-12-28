@@ -24,7 +24,7 @@ The website repository is https://github.com/securny/beanzen.github.io and is de
 
 ## Evidence on Hand
 
-Read-only inspection of /Users/berezkin/development/BeanZen shows local brew records and photos, Bluetooth scales, GaggiMate local-network connectivity, optional Xiaomi authentication to retrieve Hoto device tokens, Beanconqueror imports and user-initiated brew-image sharing. These are repository observations, not a completed release privacy audit. The existing app icon is available in Darwin/Assets.xcassets/AppIcon.appiconset/AppIcon~ios-marketing.png. Current native iOS captures are now available with source provenance; no Android capture or public store URLs are claimed.
+Read-only inspection of /Users/berezkin/development/BeanZen shows local brew records and photos, Bluetooth scales, GaggiMate local-network connectivity, optional Xiaomi authentication to retrieve Hoto device tokens, Beanconqueror imports and user-initiated brew-image sharing. These are repository observations, not a completed release privacy audit. The existing app icon is available in Darwin/Assets.xcassets/AppIcon.appiconset/AppIcon~ios-marketing.png. Current native iOS captures are now available with source provenance; both public store listings have been verified.
 
 ## Open Decisions
 
@@ -47,7 +47,7 @@ The product name is **Beanzen**, with a lowercase z. Use this spelling in all we
 
 ## Approved expansion (2026-11-06)
 
-Add equivalent English/Russian detailed feature, scale compatibility and brewing guide pages. Use current native screenshots with source provenance kept internally. The Android installation button opens the Beanzen listing on Google Play directly. Distinguish protocol implementation from model/platform/command hardware tests. Do not advertise the unused profile serializer as a user-facing export.
+Add equivalent English/Russian detailed feature, scale compatibility and brewing guide pages. Use current native screenshots with source provenance kept internally. The installation buttons open Beanzen directly in Google Play and the App Store. Distinguish protocol implementation from model/platform/command hardware tests. Do not advertise the unused profile serializer as a user-facing export.
 
 The owner rejected the brown/cream palette and finally selected variant 1: a fully light native palette with white and light-gray surfaces, dark text and blue accents. The briefly selected graphite header/hero is superseded. Keep the chosen upstream template structure, the app icon and Jekyll/GitHub Pages compatibility. Pages artifact retention remains one day.
 

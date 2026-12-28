@@ -86,6 +86,8 @@ def main():
     screens_by_id = {screen["id"]: screen for screen in screens}
     workflow_steps = ("scan-result", "recipe-guidance", "brew")
 
+    app_store = "https://apps.apple.com/app/id6843057649"
+
     def check(condition, message):
         if not condition:
             errors.append(message)
@@ -295,8 +297,8 @@ def main():
                 check(f"{base}/{prefix}{comparison}" in document.links
                       and f"{base}/{prefix}features/#beanconqueror-import" in document.links,
                       f"{relative}: retain the import details and link to the comparison")
-                check(document.links.count("https://testflight.apple.com/join/rT7jxR2U") == 1,
-                      f"{relative}: expected one Beanzen TestFlight invitation")
+                check(document.links.count(app_store) == 1 and "testflight" not in text.lower(),
+                      f"{relative}: expected one direct Beanzen installation link to the App Store")
                 play = "https://play.google.com/store/apps/details?id=ru.beanzen.app"
                 check(document.links.count(play) == 1
                       and "https://github.com/securny/beanzen/releases" not in document.links,
@@ -305,7 +307,7 @@ def main():
                     url.startswith(("https://groups.google.com/g/beanzen-alpha", "https://play.google.com/apps/testing/"))
                     for url in document.links), f"{relative}: remove Android testing links")
                 check('class="playStoreLink"' not in text and 'class="appStoreLink"' not in text,
-                      f"{relative}: unverified store badge")
+                      f"{relative}: unexpected duplicate store badge")
                 check("brew-image" in document.ids and "assets/share/beanzen-share-espresso.jpg" in text,
                       f"{relative}: missing brew image section or native output")
                 workflow_ids = ("brew-workflow", *(f"workflow-{step}" for step in workflow_steps), "brew-image")
@@ -425,6 +427,9 @@ def main():
     for relative, document in documents.items():
         if document.canonicals and document.canonicals[0] not in expected_sitemap:
             check(document.noindex, f"{relative}: indexable page missing from sitemap")
+    llms = (root / "llms.txt").read_text()
+    check(llms.count(app_store) == 2 and "testflight" not in llms.lower(),
+          "llms.txt must link both languages to Beanzen on the App Store")
     robots = (root / "robots.txt").read_text().splitlines()
     check(f"Sitemap: {site_url}/sitemap.xml" in robots, "robots.txt must reference the public sitemap")
     entries = ET.parse(root / "sitemap.xml").findall("{*}url")
