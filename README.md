@@ -72,7 +72,7 @@ The workflow retains the `github-pages` build artifact for **1 day**. Retrying o
 - `assets/share/` and `_data/share_images.json`: unchanged native brew-image JPEGs and translated alternatives; provenance in `docs/share-image-provenance.json`.
 - `_sass/share.scss` and `_includes/share-image.html`: the prominent brew-image section after the home hero.
 
-The two installation buttons use `playstore_link` for Android and `appstore_link` for iPhone in `_config.yml`. Keep one direct link to each public store listing on each homepage. To enable Apple's Smart App Banner, fill `ios_app_id` with Beanzen's numeric ID and set `enable_smart_app_banner: true`.
+The installation badges use `appstore_link` for iPhone and `playstore_link` for Android in `_config.yml`. The localized SVGs in `assets/badges/` come from [Apple Marketing Tools](https://toolbox.marketingtools.apple.com/) and [Google Play Partner Marketing Hub](https://partnermarketinghub.withgoogle.com/brands/google-play/google-play/lockups-icons-badges/?folder=65627). Keep one direct link to each public store listing on each homepage. To enable Apple's Smart App Banner, fill `ios_app_id` with Beanzen's numeric ID and set `enable_smart_app_banner: true`.
 
 ### Add a language
 

@@ -186,7 +186,7 @@ Raw hero screenshots use hero-screen, gallery screenshots gallery-screen, with t
 
 ## Components
 
-- The Android and iPhone buttons open Beanzen in Google Play and the App Store respectively. Keep them side by side with the same size and external link icon.
+- Use the official localized black badges for the App Store and Google Play, in that order. Keep the original proportions, equal heights of 40–50 px and at least a quarter of the badge height clear around each badge.
 - **Secondary exploration link:** underlined blue link with no filled container; leads to the illustrated brewing workflow immediately after the hero.
 - **Navigation:** The header links to the app, roasters and third-party developers. The homepage and app information pages also provide links to Features, Scales, Guide and Support. The active audience and current page use an underline; the current language also uses weight (800). Home defaults use Navigation text; reading pages use Muted text. Language links target equivalent pages.
 - **Audience actions:** The roaster and developer pages place their main tools next to the introductory text. Each uses the existing blue primary action with a secondary text link.

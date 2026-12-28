@@ -306,8 +306,18 @@ def main():
                 check("android-alpha" not in document.ids and not any(
                     url.startswith(("https://groups.google.com/g/beanzen-alpha", "https://play.google.com/apps/testing/"))
                     for url in document.links), f"{relative}: remove Android testing links")
-                check('class="playStoreLink"' not in text and 'class="appStoreLink"' not in text,
-                      f"{relative}: unexpected duplicate store badge")
+                install = text.partition('class="installActions">')[2].partition("</div>")[0]
+                badges = Document(install)
+                expected_links = []
+                for store, link in (("app-store", app_store), ("google-play", play)):
+                    src = f"{base}/assets/badges/{store}-{lang}.svg"
+                    expected_links.extend([link, src])
+                    check(any(img.get("src") == src and img.get("alt") for img in badges.images)
+                          and (root / f"assets/badges/{store}-{lang}.svg").is_file()
+                          and document.links.count(src) == 1,
+                          f"{relative}: expected one labelled {store} badge for {lang}")
+                check(badges.links == expected_links,
+                      f"{relative}: check store badge order and destinations")
                 check("brew-image" in document.ids and "assets/share/beanzen-share-espresso.jpg" in text,
                       f"{relative}: missing brew image section or native output")
                 workflow_ids = ("brew-workflow", *(f"workflow-{step}" for step in workflow_steps), "brew-image")

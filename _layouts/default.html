@@ -18,13 +18,11 @@
         <section class="appInstall">
           <h2>{{ t.install_title }}</h2>
           <div class="installActions">
-            <a class="primaryButton" href="{{ site.playstore_link }}" aria-label="{{ t.google_play }}" title="{{ t.google_play }}">
-              {{ t.install_android }}
-              <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg>
+            <a href="{{ site.appstore_link }}">
+              <img src="{{ '/assets/badges/app-store-' | append: language | append: '.svg' | relative_url }}" alt="{{ t.app_store }}" width="150" height="50">
             </a>
-            <a class="primaryButton" href="{{ site.appstore_link }}" aria-label="{{ t.app_store }}" title="{{ t.app_store }}">
-              {{ t.install_iphone }}
-              <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg>
+            <a href="{{ site.playstore_link }}">
+              <img src="{{ '/assets/badges/google-play-' | append: language | append: '.svg' | relative_url }}" alt="{{ t.google_play }}" width="169" height="50">
             </a>
           </div>
         </section>
