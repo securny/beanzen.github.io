@@ -22,7 +22,7 @@ Baristas who are still learning to build a recipe can start with the roaster’s
 
 ## What does a test brew cost? {#cost}
 
-At $100 per kilogram, an 18 g test brew costs **$1.80** in beans alone. If you need two test brews instead of four, you save 36 g of coffee, or **$3.60**.
+Suppose you’re dialing in a rare or limited-release coffee that costs $100 per kilogram. Each 18 g test brew uses **$1.80** worth of coffee. If you need two test brews instead of four, you save 36 g of coffee, or **$3.60**.
 
 Try it with your own numbers. Multiply the number of test brews by the dose in grams and the price per kilogram, then divide by 1,000. Compare that with your usual cost to dial in a coffee.
 
