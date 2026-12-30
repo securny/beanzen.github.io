@@ -4,7 +4,7 @@ permalink: /llms.txt
 ---
 # Beanzen
 
-> Beanzen is a coffee brewing journal for iOS and Android. Scan a participating roaster’s QR code, follow a recipe with a kitchen scale or Bluetooth scale, and save the brew.
+> Beanzen is a coffee brewing journal for iOS and Android. {{ site.data.locales.en.brew_methods }} Scan a participating roaster’s QR code, follow a recipe with a kitchen scale or Bluetooth scale, and save the brew.
 
 ## English
 
@@ -23,7 +23,7 @@ permalink: /llms.txt
 
 ## Русский
 
-Beanzen — журнал завариваний кофе для iOS и Android. Если обжарщик опубликовал рецепт для Beanzen, отсканируйте QR-код на пачке. Заварите кофе с обычными или Bluetooth-весами и сохраните результат.
+Beanzen — журнал завариваний кофе для iOS и Android. {{ site.data.locales.ru.brew_methods }} Если обжарщик опубликовал рецепт для Beanzen, отсканируйте QR-код на пачке. Заварите кофе с обычными или Bluetooth-весами и сохраните результат.
 
 - [Beanzen]({{ '/ru/' | absolute_url }}) — возможности приложения, [версия для iPhone в App Store]({{ site.appstore_link }}) и [версия для Android в Google Play]({{ site.playstore_link }}).
 - [Рецепты кофе]({{ '/ru/recipes/' | absolute_url }}) — как Beanzen пересчитывает воду под вес кофе и подсказывает время вливаний.

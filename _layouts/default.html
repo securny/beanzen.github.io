@@ -12,6 +12,7 @@
         <div class="appNamePriceContainer"><h1 class="appName">{{ site.app_name }}</h1><p class="appPrice">{{ t.platforms }}</p></div>
         <div class="appDescriptionContainer">
           <p class="appDescription">{{ t.tagline }}</p>
+          <p class="appDetail">{{ t.brew_methods }}</p>
           <p class="appDetail">{{ t.recipe_guidance }}</p>
           <a class="secondaryButton" href="{{ prefix | append: '/guide/#recipes' | relative_url }}">{{ t.recipe_example }}</a>
         </div>
