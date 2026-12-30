@@ -9,7 +9,7 @@ key: roasters
 permalink: /roasters/
 contact:
   title: Need help connecting your website to Beanzen?
-  offer: We can update your site so customers can open your recipes by scanning the QR code on the bag.
+  offer: Beanzen can help you update your site so customers can open your recipes by scanning the QR code on the bag.
   hint: Add a link to your coffee’s product page and send the message from your email app.
   subject: Adding Beanzen to our website
   body: |-
@@ -22,6 +22,16 @@ actions:
   - { title: "Open the profile builder", url: "/roasters/profile-builder/" }
   - { title: "Check a QR destination", url: "/roasters/developers/#check" }
 ---
+
+## How **Beanzen** helps you {#benefits}
+
+- **Saves you the work of building your own app**, publishing it on the App Store and Google Play, and providing ongoing technical support.
+- **Handles integration with [more than 25 Bluetooth scale models]({{ '/scales/' | relative_url }})** and adds support for new models as they come out.
+- **Spares you the work of building and maintaining a [grind calculator]({{ '/grind-calculator/#recipe' | relative_url }})** for 292 grinder models from 89 brands.
+- **Helps small roasteries compete with larger ones** by giving their customers the same tools — a mobile app, interactive recipes and a grind calculator.
+- **Lets you keep the QR codes you’ve already printed.** If they point to pages on your website, you can add recipes even for bags you’ve already sold.
+- **Helps the cafés you supply standardize their brewing**, [use fewer beans to dial in new lots]({{ '/cafes/#cost' | relative_url }}) and keep the flavor consistent across shifts.
+- **Lets you guide customers long after they buy a bag.** Beanzen walks them through every step of your recipe, even if they’ve never brewed a pour-over before.
 
 ## Brewing picks up where roasting leaves off
 
