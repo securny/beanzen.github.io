@@ -41,7 +41,7 @@
   "app_store": "Download on the App Store",
   "google_play": "Get it on Google Play",
   "local_title": "Your journal stays on your device",
-  "local_description": "Beanzen has no accounts, analytics or cloud sync. Read the privacy policy for optional connections and device backups.",
+  "local_description": "No sign-up or cloud sync for your journal. See what Fellow and Xiaomi receive if you connect your equipment.",
   "read_privacy": "Read the privacy policy",
   "features": [
     {
@@ -66,7 +66,8 @@
       "icon": "book",
       "title": "Recipes",
       "description": "Pick from 38 templates, open a recipe from a QR code or write your own.",
-      "anchor": "recipe-library"
+      "anchor": "recipe-library",
+      "aiden": "Export to Fellow Aiden"
     },
     {
       "icon": "grinder",

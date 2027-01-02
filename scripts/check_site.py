@@ -271,7 +271,13 @@ def main():
                       f"{relative}: missing profile builder elements")
                 check(any(urlsplit(link).path == f"{base}/assets/js/profile-builder.mjs" for link in document.links),
                       f"{relative}: missing profile builder script")
+            if route in ("recipes/", "features/", "privacy/", "support/", "delete-data/"):
+                check("fellow-aiden" in document.ids and "Fellow Aiden" in text,
+                      f"{relative}: missing Fellow Aiden section")
             if route == "privacy/":
+                check("https://fellowproducts.com/policies/privacy-policy" in document.links
+                      and f"{base}/{prefix}delete-data/#fellow-aiden" in document.links,
+                      f"{relative}: missing Fellow policy or sign-out instructions")
                 check("Dmitry Berezkin" in text and "Xiaomi" in text and "GitHub" in text,
                       f"{relative}: missing operator or integration disclosure")
                 policy_sections = {"about", "local-data", "integrations", "permissions", "website",

@@ -59,3 +59,17 @@ Scan the code again. If your saved recipe differs from the author’s version, B
 Open a brew with recorded scale readings in History. Tap **Save as Recipe**. Beanzen identifies pours from changes in weight and opens a new recipe. Check the timing and targets for each step. You can edit them without changing the original brew.
 
 To follow the same measurements straight away, tap **Repeat Brew** in the original record.
+
+## How do I send a recipe to Fellow Aiden? {#fellow-aiden}
+
+In Beanzen 27.01.02 or later, you can adapt a pour-over recipe for Aiden. Choose the water volume on the brewer when you’re ready to brew.
+
+1. Open **History → Recipes**. Choose one of your recipes with a coffee dose and water targets for each pour.
+2. Tap **Export to Fellow Aiden**. If Aiden isn’t in Gear yet, Beanzen will offer to add it.
+3. Compare the two lines. The gray line shows the original recipe. The dashed red line shows the Aiden profile. The right axis shows the ratio after each pour. For example, 1:3 means 3 g of water per gram of coffee.
+4. Check the bloom, temperatures and pauses. You can set up the trapezoid and flat-bottom baskets separately.
+5. Tap **Send to Aiden**. If prompted, sign in to Fellow and choose your brewer. Check the profile name and confirm.
+
+**Why might the pours change?** After the bloom, Aiden divides the remaining water into equal pours. It uses one pause length per basket. For example, if your recipe has pauses of 15 and 25 seconds, Beanzen suggests two 20-second pauses. In this example the total wait stays the same. Pouring time depends on the volume you choose.
+
+[Find your profiles and brewer statistics]({{ '/support/#fellow-aiden' | relative_url }})

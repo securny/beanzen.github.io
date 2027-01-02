@@ -13,6 +13,8 @@ sections:
     title: "Connect a scale"
   - id: hoto
     title: "Hoto / Xiaomi"
+  - id: fellow-aiden
+    title: "Fellow Aiden"
   - id: machine
     title: "GaggiMate"
   - id: history
@@ -33,7 +35,7 @@ Describe the problem and how to reproduce it. Include your Beanzen version, OS v
 
 Found a phrase you’d translate differently? [Help translate Beanzen]({{ prefix | append: '/translations/' | relative_url }}).
 
-Remove personal information from logs. Never send passwords, verification codes or Xiaomi tokens. Read the [Privacy Policy]({{ prefix | append: '/privacy/' | relative_url }}) for how we handle support messages.
+Remove personal information from logs. Never send passwords, verification codes or tokens for Xiaomi or Fellow. Read the [Privacy Policy]({{ prefix | append: '/privacy/' | relative_url }}) for how we handle support messages.
 
 ## Connect a Bluetooth scale {#scales}
 
@@ -49,6 +51,16 @@ If the scale is not found, restart it and check app permissions. Check your mode
 When Beanzen asks for Xiaomi sign-in, use the account and region where your Hoto scale is registered. Complete Xiaomi’s verification.
 
 If the token stops working, press and hold **RESET** on the brewing screen. This clears saved Hoto tokens. Sign in again to reconnect.
+
+## Connect Fellow Aiden {#fellow-aiden}
+
+First connect your brewer in the Fellow app. In Beanzen 27.01.02 or later, open **History → Gear → Fellow Aiden**. Tap **Sign in to Fellow**. If you have more than one brewer, choose the one you want.
+
+Under **My recipes**, add a recipe or edit one of your own. For cold brew, set the brew duration. You can also browse read-only profiles under **Fellow** and **Fellow Drops**.
+
+The brewer page shows brew cycles and water use. Open a profile to see when you last used it and how much water you used, if Fellow provides those details.
+
+[What Fellow receives]({{ '/privacy/#fellow-aiden' | relative_url }}) · [Send a recipe to Aiden]({{ '/recipes/#fellow-aiden' | relative_url }}) · [Sign out of Fellow or delete a profile]({{ '/delete-data/#fellow-aiden' | relative_url }})
 
 ## Connect GaggiMate {#machine}
 

@@ -6,6 +6,7 @@
     <div class="featureText">
       <h3><a href="{{ prefix | append: '/features/#' | append: feature.anchor | relative_url }}">{{ feature.title }}</a></h3>
       <p>{{ feature.description }}</p>
+      {% if feature.aiden %}<p><a href="{{ prefix | append: '/recipes/#fellow-aiden' | relative_url }}">{{ feature.aiden }}</a></p>{% endif %}
       {% if feature.comparison %}<p><a href="{{ prefix | append: '/compare/beanconqueror/' | relative_url }}">{{ feature.comparison }}</a></p>{% endif %}
     </div>
   </div>

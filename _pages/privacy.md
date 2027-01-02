@@ -7,7 +7,7 @@ lang: en
 key: privacy
 permalink: /privacy/
 policy: true
-policy_date: "2026-12-04"
+policy_date: "2027-01-02"
 sections:
   - id: about
     title: "Who is responsible"
@@ -15,6 +15,8 @@ sections:
     title: "Data on your device"
   - id: integrations
     title: "Connections and sharing"
+  - id: fellow-aiden
+    title: "Fellow Aiden"
   - id: permissions
     title: "Permissions"
   - id: website
@@ -40,7 +42,7 @@ sections:
 
 For support and privacy requests, write to **[{{ site.email_address }}](mailto:{{ site.email_address }}?subject=Beanzen%20privacy%20request)**.
 
-Beanzen has no Beanzen accounts, developer-operated journal servers, cloud synchronization, advertising or subscriptions. Your coffee journal is stored on your device. The developer does not automatically receive your journal, photos, scale readings or Xiaomi credentials. Optional connections, Android recognition library diagnostics, sharing, website hosting and support email involve the recipients described below.
+Beanzen has no accounts of its own, advertising or subscriptions. Your journal stays on your device. The developer does not operate a server to store or sync your journal. The developer does not automatically receive your journal, photos, scale readings or credentials for Xiaomi or Fellow. Optional connections, Android recognition library diagnostics, sharing, website hosting and support email involve the recipients described below.
 
 ## Data on your device {#local-data}
 
@@ -48,7 +50,7 @@ Beanzen processes the data you enter, select, import or receive from your equipm
 
 - **Brew records:** dates, time, weight, flow, dose, ratio, temperature, recipes, ratings, notes and other recorded measurements.
 - **Your coffee journal:** coffee, water, grinder, brewer and scale details, photographs and preferences.
-- **Connections:** nearby Bluetooth device names and identifiers, local machine addresses, equipment measurements, connection settings and a saved Hoto scale token if you use that integration.
+- **Connections:** nearby Bluetooth device names and identifiers, local machine addresses, equipment measurements, connection settings and, if you use these integrations, a Hoto scale token and a Fellow refresh token.
 - **Import files:** the Beanconqueror folder or ZIP file you select and its supported records and images.
 - **Record metadata:** the app version and platform saved with a brew.
 
@@ -71,6 +73,20 @@ Some Hoto scales need a Xiaomi device token. If you use this setup, Beanzen send
 The scale token is saved locally in **Keychain on iOS** or **encrypted preferences on Android**. Your Xiaomi password is not saved as a persistent Beanzen setting. The developer does not receive your password, codes, account information or token. Xiaomi handles its service data under the [Xiaomi Privacy Policy](https://privacy.mi.com/all/en_US/) and any notice for the service you use.
 
 This sign-in is optional. It is not needed for scales that do not require Xiaomi authentication. Clearing the token in Beanzen does not delete your Xiaomi account or information held by Xiaomi.
+
+### Optional Fellow Aiden connection {#fellow-aiden}
+
+Beanzen converts recipes on your device. Connecting to Fellow is optional. Sign in to view your brewer’s profiles and counters or to send a recipe to the brewer.
+
+When you sign in, Beanzen sends the email address and password you enter and your device’s time zone directly to Fellow over HTTPS. Fellow also receives network information, including your IP address. The Beanzen developer does not receive this information or your Fellow tokens.
+
+Beanzen requests the devices on your Fellow account. It uses the selected brewer’s identifier, name, time zone, counters and brew profiles to display recipes and statistics. Profiles may include the date of last use and the water volume.
+
+When you confirm a new profile or an update, Beanzen sends the profile name and settings to Fellow for the selected brewer. Update and deletion requests identify the profile by its ID. Deletion requires separate confirmation. Beanzen does not send your photos, notes or brew journal to Fellow.
+
+Beanzen does not save your Fellow password. It keeps the access token in memory. To restore your session, it stores a refresh token in Keychain on iOS or encrypted storage on Android. When you reopen the brewer page, Beanzen may automatically send the refresh token to Fellow to restore your session. Signing out of Fellow removes the saved token. [How to sign out or delete a brewer profile]({{ '/delete-data/#fellow-aiden' | relative_url }}).
+
+The [Fellow Privacy Policy](https://fellowproducts.com/policies/privacy-policy) explains how Fellow handles data on its services.
 
 ### Coffee bag labels and published profiles
 
@@ -107,7 +123,7 @@ You can decline access or revoke it in your device settings. The corresponding f
 
 ### Support email
 
-If you write to {{ site.email_address }}, the developer receives your email address, the sender name and message headers supplied by your email service, your message and any attachments. This information is used to reply, investigate the issue you describe and handle privacy requests. Send only what is needed. Do not send passwords, verification codes or scale tokens.
+If you write to {{ site.email_address }}, the developer receives your email address, the sender name and message headers supplied by your email service, your message and any attachments. This information is used to reply, investigate the issue you describe and handle privacy requests. Send only what is needed. Do not send passwords, verification codes or tokens for Hoto or Fellow.
 
 Support mail is handled through **Google's Gmail service**. Google processes mail and related service information under its terms and [Google Privacy Policy](https://policies.google.com/privacy). Your own mail provider also handles the message you send. Your journal is not sent to support unless you choose to include information from it.
 
@@ -145,15 +161,15 @@ Beanzen does not sell personal information, share it for cross-context behaviora
 
 **Support correspondence** is kept while needed to resolve your request and related follow-up. It is then deleted unless a legal obligation or the establishment, exercise or defense of a legal claim requires retention. Any such retained information is limited to that purpose. You can request deletion at {{ site.email_address }}.
 
-**Provider-held data**, including GitHub security logs, Xiaomi service records and device backups, follow that provider's retention rules. The developer cannot delete those records for you.
+**Provider-held data**, including GitHub security logs, service records held by Xiaomi or Fellow, and device backups, follow that provider's retention rules. The developer cannot delete those records for you.
 
-See **[Delete Beanzen data]({{ prefix | append: '/delete-data/' | relative_url }})** for deleting local data and clearing a Hoto token. There is no Beanzen account to delete or developer-hosted journal to erase. Uninstalling the app does not remove images you saved or sent, system backups, support messages or credentials that remain in the platform's protected storage.
+See **[Delete Beanzen data]({{ prefix | append: '/delete-data/' | relative_url }})** for deleting local data, clearing Hoto tokens and signing out of Fellow. There is no Beanzen account to delete or developer-hosted journal to erase. Uninstalling the app does not remove images you saved or sent, system backups, support messages or credentials that remain in the platform's protected storage.
 
-Beanzen uses app-local storage, platform-protected token storage and HTTPS for Xiaomi authentication. Website connections use HTTPS. GaggiMate's unencrypted local connection is described above. Protect your device and backups with the security controls provided by your platform. No storage or transmission method can guarantee absolute security.
+Beanzen uses app-local storage, platform-protected token storage and HTTPS for Xiaomi authentication and communication with Fellow. Website connections use HTTPS. GaggiMate's unencrypted local connection is described above. Protect your device and backups with the security controls provided by your platform. No storage or transmission method can guarantee absolute security.
 
 ## International processing {#international}
 
-The developer handles support requests from **Russia**. If you contact support from another country, the information in your email is made available to the developer there. Gmail, GitHub and Xiaomi may process information in other countries under their respective policies. Google's and GitHub's services include processing in the United States; Xiaomi's processing locations depend on the service and region you select. The laws in those countries may differ from those in your country.
+The developer handles support requests from **Russia**. If you contact support from another country, the information in your email is made available to the developer there. Gmail, GitHub, Xiaomi and Fellow may process information in other countries under their respective policies. Google, GitHub and Fellow may process data in the United States. Xiaomi's processing locations depend on the service and region you select. The laws in those countries may differ from those in your country.
 
 Your local journal is not transferred to the developer merely because you install or use Beanzen. Transfers arise from the optional services, hosting, email or sharing described in this policy. The linked provider policies explain their processing locations and applicable transfer safeguards. Contact {{ site.email_address }} for questions about information held by the developer and any safeguards applicable to your request.
 
@@ -173,7 +189,7 @@ To make a request about information the developer holds, including support corre
 - **Canada:** where applicable, you may request access and correction, challenge our privacy practices and withdraw consent, subject to legal restrictions. Any effect on a requested service will be explained. You may contact the relevant federal or provincial privacy authority, including the [Office of the Privacy Commissioner of Canada](https://www.priv.gc.ca/en/).
 - **Russia and other countries:** applicable law may give you rights to information, access, correction, blocking or deletion, withdrawal of consent and a complaint to a supervisory authority or court. In Russia, the relevant supervisory authority is Roskomnadzor. Contact {{ site.email_address }} to exercise rights concerning information held by the developer.
 
-These regional descriptions do not limit rights available under other applicable laws. Providers such as Xiaomi, Google and GitHub handle requests concerning information they hold through their own privacy channels.
+These regional descriptions do not limit rights available under other applicable laws. Providers such as Fellow, Xiaomi, Google and GitHub handle requests concerning information they hold through their own privacy channels.
 
 ## Children {#children}
 

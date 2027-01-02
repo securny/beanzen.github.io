@@ -593,6 +593,29 @@
       "icon": "machine"
     },
     {
+      "id": "fellow-aiden",
+      "group": "connections",
+      "en": {
+        "title": "Recipes for Fellow Aiden",
+        "description": "Turn a pour-over recipe into an Aiden profile. Compare the two on one chart, then set the bloom and adjust temperatures and pauses for each basket.",
+        "how": "Open Fellow Aiden in Gear to view the brew count and water use. You can create, edit and delete your own profiles, including cold brew. Fellow and Fellow Drops profiles are read-only.",
+        "note": "Requires Beanzen 27.01.02 or later. Sign in to Fellow to send profiles to your brewer."
+      },
+      "ru": {
+        "title": "Fellow Aiden",
+        "description": "Адаптируйте рецепт для воронки под кофеварку Aiden. Сравните исходный рецепт и профиль Aiden на одном графике. Настройте смачивание, температуру и паузы между вливаниями.",
+        "how": "В «Оборудовании» откройте Fellow Aiden, чтобы узнать число завариваний и расход воды. Свои рецепты, включая колд брю, можно создавать, менять и удалять. Рецепты Fellow и Fellow Drops доступны для просмотра.",
+        "note": "Для экспорта нужна версия Beanzen 27.01.02 или новее. Чтобы отправить рецепт в кофеварку, войдите в Fellow."
+      },
+      "sources": [
+        "Sources/BeanZen/Aiden/AidenConversion.swift",
+        "Sources/BeanZen/Aiden/AidenGear.swift",
+        "Sources/BeanZen/Aiden/AidenPage.swift",
+        "Sources/BeanZen/Aiden/AidenSession.swift"
+      ],
+      "icon": "brewer"
+    },
+    {
       "id": "beanconqueror-import",
       "group": "connections",
       "en": {
@@ -620,13 +643,13 @@
         "title": "Local by design",
         "description": "Your journal stays on your device. Beanzen has no accounts, cloud sync, analytics, ads or subscriptions.",
         "how": "",
-        "note": "Optional Xiaomi connections and device backups are described in the privacy policy."
+        "note": "The privacy policy explains device backups and optional connections to Fellow and Xiaomi."
       },
       "ru": {
         "title": "Локальное хранение",
         "description": "Дневник хранится на вашем устройстве. У Beanzen нет аккаунтов, облачной синхронизации, аналитики, рекламы и подписок.",
         "how": "",
-        "note": "Подключение Xiaomi и резервные копии устройства описаны в политике конфиденциальности."
+        "note": "В политике конфиденциальности описаны резервные копии и подключение к сервисам Fellow и Xiaomi."
       },
       "sources": [
         "Sources/BeanZen/History/BrewHistoryStore.swift",
