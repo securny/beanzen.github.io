@@ -599,13 +599,13 @@
         "title": "Recipes for Fellow Aiden",
         "description": "Turn a pour-over recipe into an Aiden profile. Compare the two on one chart, then set the bloom and adjust temperatures and pauses for each basket.",
         "how": "Open Fellow Aiden in Gear to view the brew count and water use. You can create, edit and delete your own profiles, including cold brew. Fellow and Fellow Drops profiles are read-only.",
-        "note": "Requires Beanzen 27.01.02 or later. Sign in to Fellow to send profiles to your brewer."
+        "note": "Sign in to Fellow to send profiles to your brewer."
       },
       "ru": {
         "title": "Fellow Aiden",
         "description": "Адаптируйте рецепт для воронки под кофеварку Aiden. Сравните исходный рецепт и профиль Aiden на одном графике. Настройте смачивание, температуру и паузы между вливаниями.",
         "how": "В «Оборудовании» откройте Fellow Aiden, чтобы узнать число завариваний и расход воды. Свои рецепты, включая колд брю, можно создавать, менять и удалять. Рецепты Fellow и Fellow Drops доступны для просмотра.",
-        "note": "Для экспорта нужна версия Beanzen 27.01.02 или новее. Чтобы отправить рецепт в кофеварку, войдите в Fellow."
+        "note": "Чтобы отправить рецепт в кофеварку, войдите в Fellow."
       },
       "sources": [
         "Sources/BeanZen/Aiden/AidenConversion.swift",

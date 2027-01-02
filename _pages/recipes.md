@@ -62,7 +62,7 @@ To follow the same measurements straight away, tap **Repeat Brew** in the origin
 
 ## How do I send a recipe to Fellow Aiden? {#fellow-aiden}
 
-In Beanzen 27.01.02 or later, you can adapt a pour-over recipe for Aiden. Choose the water volume on the brewer when you’re ready to brew.
+In Beanzen, you can adapt a pour-over recipe for Aiden. Choose the water volume on the brewer when you’re ready to brew.
 
 1. Open **History → Recipes**. Choose one of your recipes with a coffee dose and water targets for each pour.
 2. Tap **Export to Fellow Aiden**. If Aiden isn’t in Gear yet, Beanzen will offer to add it.

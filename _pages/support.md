@@ -54,7 +54,7 @@ If the token stops working, press and hold **RESET** on the brewing screen. This
 
 ## Connect Fellow Aiden {#fellow-aiden}
 
-First connect your brewer in the Fellow app. In Beanzen 27.01.02 or later, open **History → Gear → Fellow Aiden**. Tap **Sign in to Fellow**. If you have more than one brewer, choose the one you want.
+First connect your brewer in the Fellow app. In Beanzen, open **History → Gear → Fellow Aiden**. Tap **Sign in to Fellow**. If you have more than one brewer, choose the one you want.
 
 Under **My recipes**, add a recipe or edit one of your own. For cold brew, set the brew duration. You can also browse read-only profiles under **Fellow** and **Fellow Drops**.
 
