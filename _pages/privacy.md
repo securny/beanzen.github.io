@@ -50,7 +50,7 @@ Beanzen processes the data you enter, select, import or receive from your equipm
 
 - **Brew records:** dates, time, weight, flow, dose, ratio, temperature, recipes, ratings, notes and other recorded measurements.
 - **Your coffee journal:** coffee, water, grinder, brewer and scale details, photographs and preferences.
-- **Connections:** nearby Bluetooth device names and identifiers, local machine addresses, equipment measurements, connection settings and, if you use these integrations, a Hoto scale token and a Fellow refresh token.
+- **Connections:** nearby Bluetooth device names and identifiers, local machine addresses, equipment measurements, connection settings and, if you use these integrations, a Hoto scale token and Fellow access and refresh tokens.
 - **Import files:** the Beanconqueror folder or ZIP file you select and its supported records and images.
 - **Record metadata:** the app version and platform saved with a brew.
 
@@ -84,7 +84,7 @@ Beanzen requests the devices on your Fellow account. It uses the selected brewer
 
 When you confirm a new profile or an update, Beanzen sends the profile name and settings to Fellow for the selected brewer. Update and deletion requests identify the profile by its ID. Deletion requires separate confirmation. Beanzen does not send your photos, notes or brew journal to Fellow.
 
-Beanzen does not save your Fellow password. It keeps the access token in memory. To restore your session, it stores a refresh token in Keychain on iOS or encrypted storage on Android. When you reopen the brewer page, Beanzen may automatically send the refresh token to Fellow to restore your session. Signing out of Fellow removes the saved token. [How to sign out or delete a brewer profile]({{ '/delete-data/#fellow-aiden' | relative_url }}).
+Beanzen does not save your Fellow password. Beanzen stores your Fellow access token and refresh token together in Keychain on iOS or encrypted storage on Android. When your access token expires, Beanzen sends both tokens directly to Fellow over HTTPS to renew your session automatically. Signing out of Fellow in Beanzen removes both tokens from your device. [How to sign out or delete a brewer profile]({{ '/delete-data/#fellow-aiden' | relative_url }}).
 
 The [Fellow Privacy Policy](https://fellowproducts.com/policies/privacy-policy) explains how Fellow handles data on its services.
 

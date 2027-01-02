@@ -38,7 +38,7 @@ Clearing a token means you may need to repeat Xiaomi setup before connecting to 
 
 **To remove a profile from the brewer**, open **History → Gear → Fellow Aiden → My recipes** in Beanzen. Choose the recipe and tap **Delete**. Check the profile and brewer names before confirming. Beanzen sends the deletion request to Fellow. Your original Beanzen recipe and brew records stay in your journal.
 
-**To sign out of Fellow**, tap **Sign out** on the brewer page. Beanzen removes the refresh token from your device. Your Fellow account and Aiden profiles remain. If you connected Fellow, sign out before uninstalling Beanzen. On iOS, a token in Keychain can survive app removal.
+**To sign out of Fellow**, tap **Sign out** on the brewer page. Beanzen removes both Fellow tokens from your device. Your Fellow account and Aiden profiles remain. If you connected Fellow, sign out before uninstalling Beanzen. On iOS, a token in Keychain can survive app removal.
 
 Fellow manages other account data. See the [Fellow Privacy Policy](https://fellowproducts.com/policies/privacy-policy).
 
